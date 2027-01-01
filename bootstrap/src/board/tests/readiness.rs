@@ -438,6 +438,12 @@ fn link_levels_order_a_first_extraction_only() {
         board.readiness[b].reason(),
         Some("a first extraction: level 0 documents reconcile first")
     );
+    // Nor does a goal that somebody names.
+    let mut control = control_auto();
+    control.named.insert(b.to_string());
+    let board = Board::derive(&fresh(), &project_for(&fresh()), &control);
+    assert!(board.is_ready(b), "{:?}", board.readiness[b]);
+    assert!(board.batches.iter().any(|batch| batch.goals == [b]));
     // An edit to a document the graph knows waits for no level.
     let mut s = fresh();
     mark(&mut s, "b.md", "/b", 1);

@@ -45,7 +45,7 @@ impl Board {
     // does not know yet. Mirrors docs/compiler/reconciler.md#link-levels.
     pub fn waits_for_level(&self, goal: &Goal) -> Option<usize> {
         let doc = target_doc(&goal.target)?;
-        if self.known_docs.contains(&doc) {
+        if self.known_docs.contains(&doc) || self.named.contains(&goal.id) {
             return None;
         }
         let mine = *self.doc_levels.get(&doc)?;

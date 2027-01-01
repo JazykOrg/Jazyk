@@ -205,8 +205,8 @@ impl Store {
         }
         let recovery_before = self.clone();
         self.scope_legacy_reevaluation();
-        // What the ops start from: the documents of the write, taken in.
-        // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+        // What the ops start from: the text of the write, taken in.
+        // Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
         let as_read = opened
             .zip(read)
             .map(|(opened, read)| self.as_read(read, opened));
@@ -3294,7 +3294,7 @@ impl Store {
             BTreeSet::new()
         };
         let part: Option<BTreeSet<String>> =
-            about.map(|about| about.union(&doc_sync.docs).cloned().collect());
+            about.map(|about| about.union(&doc_sync.took_in.sections).cloned().collect());
         let swept = self.sweep_locked(&kept, part.as_ref());
         // The copies a revert restores, taken after the sweep so they cover it.
         // Mirrors docs/compiler/follow-ups.md#undo.
@@ -3323,7 +3323,7 @@ impl Store {
                 .collect(),
             read_back: read_back.filter(|_| swept.is_empty()),
             swept,
-            took_in: doc_sync.docs,
+            took_in: doc_sync.took_in,
             wrote,
         }
     }

@@ -216,7 +216,7 @@ struct OpenBatch {
     known_open: Arc<BTreeSet<String>>,
     // A batch of a conversation opens in memory: the store it found, and every goal on the
     // board that waited to read a section. Its commit takes in what it worked on.
-    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    // Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
     #[serde(default)]
     opened: Option<crate::store::Opened>,
     #[serde(default)]

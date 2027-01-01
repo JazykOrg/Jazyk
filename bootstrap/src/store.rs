@@ -589,8 +589,8 @@ impl Commit {
         }
     }
 
-    // A write that is about no document: it takes in none, and the sweep behind it leaves
-    // their facts alone. Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    // A write that is about no text: it takes in none, and the sweep behind it leaves the facts
+    // of the text alone. Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
     pub fn without_docs(mut self) -> Commit {
         self.intake = Some(Intake::part(BTreeSet::new()));
         self
@@ -711,9 +711,9 @@ pub struct CommitReport {
     // dissolutions, and settled diagnostics, one line each), empty when nothing was
     // due. Mirrors docs/compiler/graph.md#the-sweep.
     pub swept: Vec<String>,
-    // The documents the commit took in, and the nodes and sections it wrote.
-    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
-    pub took_in: BTreeSet<String>,
+    // The text the commit took in, and the nodes and sections it wrote.
+    // Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
+    pub took_in: TookIn,
     pub wrote: BTreeSet<String>,
     // The files as the commit read them back, when nothing was written after that.
     pub(crate) read_back: Option<Box<Store>>,

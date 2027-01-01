@@ -143,6 +143,7 @@ pub struct Board {
     // Mirrors docs/compiler/reconciler.md#link-levels.
     known_docs: BTreeSet<String>,
     never_read: sources::Unread,
+    named: BTreeSet<String>,
     bind_open_by_entity: BTreeMap<String, usize>,
     cone_blockers: BTreeMap<String, Vec<String>>,
     // The level each split-view target belongs to (a level view's own target, a

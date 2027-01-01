@@ -716,6 +716,7 @@ impl Board {
                 })
                 .collect(),
             known_docs: sources::known_docs(store),
+            named: control.named.clone(),
             bind_open_by_entity,
             cone_blockers,
             view_levels,

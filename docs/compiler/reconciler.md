@@ -666,6 +666,8 @@ on disk at every derivation and never stamped into the store.
   never waits for old edits elsewhere.
 - A document somebody asked for waits for no document that
   [nobody asked for](./control-plane.md#compiling-needs-no-approval).
+- A goal that an agent [names](../frontends/mcp.md#compilation-over-mcp) waits for no level. One
+  agent wanted to write down a section of its own, was sent to the root documents, and gave up.
 - Documents unreachable by links run last, in path order.
 
 ### Selection

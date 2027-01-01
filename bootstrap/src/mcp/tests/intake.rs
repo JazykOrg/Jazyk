@@ -1,5 +1,5 @@
-// What the commits of a conversation take in while other changes wait.
-// Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+// What commits take in while other changes wait.
+// Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
 use super::follow_ups::refused;
 use super::graph_edits::call;
 use super::lifecycle::{served, TALK};
@@ -101,6 +101,20 @@ impl Site {
             true,
             BridgeFlags {
                 all_tools: true,
+                ephemeral: true,
+                ..Default::default()
+            },
+        )
+    }
+
+    // A serving for the compiler alone.
+    fn worker(&self) -> McpServer {
+        McpServer::with_bridge(
+            self.project.clone(),
+            self.project.out.clone(),
+            vec!["compile".to_string()],
+            false,
+            BridgeFlags {
                 ephemeral: true,
                 ..Default::default()
             },
@@ -227,30 +241,31 @@ fn a_graph_edit_takes_in_what_it_quotes() {
 }
 
 // A serving for the compiler alone keeps to a part as well. It once left the argument out of
-// its answer and opened text that the agent had not asked for.
+// its answer and opened text that the agent had not asked for, and its opening took every
+// changed document in.
 // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
 #[test]
 fn a_compile_serving_keeps_to_a_part() {
     let site = Site::compiled("intake-worker");
-    let bridge = BridgeFlags {
-        ephemeral: true,
-        ..Default::default()
-    };
-    let modes = vec!["compile".to_string()];
-    let (project, out) = (site.project.clone(), site.project.out.clone());
-    let worker = McpServer::with_bridge(project, out, modes, false, bridge);
+    let worker = site.worker();
     site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
     site.write("docs/orders.md", &ORDERS.replace(HELD, PAID));
     let held = site.stated(HELD);
 
+    let before = site.files();
     let v = refused(&worker, "begin_goals", json!({"select": ["nowhere.md"]}));
     assert_eq!(v["error"]["rule"], "unknown-selection", "{v}");
     let v = call(&worker, "begin_goals", json!({"select": ["orders.md"]}));
     let goals = v["goals"].as_array().unwrap();
     assert_eq!(goals.len(), 1, "{v}");
     assert_eq!(goals[0]["target"], HOLDS, "{v}");
+    assert_eq!(site.files(), before);
     let v = call(&worker, "done", revised(&held, HOLDS, PAID));
     assert_eq!(v["committed"], true, "{v}");
+    assert!(site.text(PAGE).unwrap().contains("shows"));
+    let written = site.changed(&before);
+    let own = |file: &String| !file.contains(&record_of("docs/shop.md"));
+    assert!(written.iter().all(own), "{written:?}");
     assert!(v.get("verdict").is_none(), "{v}");
     let next = v["next"]["note"].as_str().unwrap();
     assert!(next.contains("1 section(s) elsewhere"), "{v}");
@@ -258,6 +273,68 @@ fn a_compile_serving_keeps_to_a_part() {
     assert!(v.get("batch").is_none() && v["next"].is_string(), "{v}");
     let v = call(&worker, "begin_goals", json!({"select": []}));
     assert_eq!(v["goals"][0]["target"], PAGE, "{v}");
+}
+
+// Who names a goal wants to read that text, also in a serving that compiles everything.
+// Mirrors docs/frontends/mcp.md#what-a-commit-writes.
+#[test]
+fn a_named_goal_leaves_the_other_text_alone() {
+    let site = Site::compiled("intake-named");
+    let worker = site.worker();
+    site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
+    site.write("docs/orders.md", &ORDERS.replace(HELD, PAID));
+    let before = site.files();
+    let goal = format!("g:reconcile-section:{HOLDS}");
+    let v = call(&worker, "begin_goals", json!({"goals": [goal]}));
+    assert_eq!(v["goals"].as_array().unwrap().len(), 1, "{v}");
+    assert_eq!(site.files(), before);
+    let held = site.stated(HELD);
+    let v = call(&worker, "done", revised(&held, HOLDS, PAID));
+    assert!(v["committed"] == true && v.get("verdict").is_none(), "{v}");
+    assert_eq!(
+        site.changed(&before),
+        [file_of(&held), record_of("docs/orders.md")]
+    );
+    // Without a name the serving goes on with everything.
+    let v = call(&worker, "begin_goals", json!({}));
+    assert_eq!(v["goals"][0]["target"], PAGE, "{v}");
+    assert!(site.text(PAGE).unwrap().contains("lists"));
+}
+
+// The next batch of a part opens like the first one.
+// Mirrors docs/frontends/mcp.md#what-a-commit-writes.
+#[test]
+fn the_next_batch_of_a_part_writes_nothing_either() {
+    let site = Site::compiled("intake-worker-next");
+    let worker = site.worker();
+    site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
+    site.write("docs/orders.md", &ORDERS.replace(HELD, PAID));
+    site.write("docs/bills.md", &BILLS.replace("one Order.", "each Order."));
+    let v = call(
+        &worker,
+        "begin_goals",
+        json!({"select": ["orders.md", "bills.md"]}),
+    );
+    let first = v["goals"][0]["target"].as_str().unwrap().to_string();
+    let read = |target: &str| match target {
+        HOLDS => revised(&site.stated(HELD), HOLDS, PAID),
+        _ => {
+            let bill = "A Bill lists each Order.";
+            revised(&site.stated("A Bill lists one Order."), target, bill)
+        }
+    };
+    let mut last = read(&first);
+    last["beginNext"] = json!(true);
+    let v = call(&worker, "done", last);
+    let second = v["began"]["goals"][0]["target"].as_str().unwrap();
+    assert_ne!(second, first, "{v}");
+    let text = |at: &str| site.text(at).unwrap();
+    assert!(text(PAGE).contains("shows"));
+    let unread = text(second);
+    let v = call(&worker, "done", read(second));
+    assert_eq!(v["committed"], true, "{v}");
+    assert_ne!(text(second), unread);
+    assert!(text(PAGE).contains("shows"));
 }
 
 // A sentence that moved belongs to both pages, so they go together.
@@ -306,6 +383,14 @@ fn a_question_about_a_selected_fact_comes_first() {
     site.write("docs/bills.md", &moved);
     let part = json!({"stage": "compile", "select": ["orders.md#holds"]});
     site.call("release_work", part);
+    // The section itself cannot open yet, and the refusal says what it waits for.
+    let goal = format!("g:reconcile-section:{HOLDS}");
+    let v = refused(&site.server, "begin_goals", json!({"goals": [goal]}));
+    assert_eq!(v["error"]["rule"], "named-goals-unavailable", "{v}");
+    let unavailable = &v["error"]["unavailableGoals"][0];
+    assert_eq!(unavailable["id"], goal.as_str(), "{v}");
+    let waits = unavailable["blockedBy"].as_str().unwrap();
+    assert!(waits.contains("anchors first"), "{waits}");
     let v = site.call("begin_goals", json!({}));
     assert_eq!(v["goals"][0]["id"], "g:place-anchors:docs/bills.md", "{v}");
     let place = json!({"tool": "place_anchor", "arguments":
@@ -389,31 +474,29 @@ fn two_batches_commit_their_own_pages() {
     );
 }
 
-// Another writer can take the page of an open batch in first.
+// Another writer can take the section of an open batch in first.
 #[test]
-fn a_page_can_come_in_before_its_batch_commits() {
+fn a_section_can_come_in_before_its_batch_commits() {
     let site = Site::compiled("intake-first");
     site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
     site.write("docs/orders.md", &ORDERS.replace(HELD, PAID));
     let held = site.stated(HELD);
     site.call("begin_goals", json!({"select": ["orders.md"]}));
-    let named = site.stated("An Order names its Cart.");
+    let day = "Nobody pays a held Order after a day.";
     let v = call(
         &site.beside(),
-        "update_requirement",
-        json!({"id": named, "statement": "Each Order names its Cart."}),
+        "upsert_requirement",
+        json!({"statement": day, "entities": ["ent:order"], "section": HOLDS, "quote": PAID}),
     );
     assert_eq!(v["committed"], true, "{v}");
+    let another = v["id"].as_str().unwrap().to_string();
     assert!(site.text(HOLDS).unwrap().contains(PAID));
     let v = site.call("done", revised(&held, HOLDS, PAID));
     assert_eq!(v["committed"], true, "{v}");
     assert!(v.get("changedSince").is_none(), "{v}");
     let store = site.store();
     assert_eq!(store.graph.requirements[&held].statement, PAID);
-    assert_eq!(
-        store.graph.requirements[&named].statement,
-        "Each Order names its Cart."
-    );
+    assert_eq!(store.graph.requirements[&another].statement, day);
     assert!(store.docs["docs/orders.md"]
         .coverage
         .contains_key("/orders/holds"));
@@ -647,9 +730,8 @@ fn a_commit_names_the_questions_the_text_answers() {
     reads("Nobody ships a held Order.");
     let moved = BILLS.replace("one Order.", &format!("one Order.\n\n{HELD}"));
     site.write("docs/bills.md", &moved);
-    let named = site.stated("An Order names its Cart.");
-    let each = json!({"id": named, "statement": "Each Order names its Cart."});
-    site.call("update_requirement", each);
+    let waits = json!({"id": held, "statement": "A held Order waits until somebody pays."});
+    site.call("update_requirement", waits);
     assert_eq!(site.store().status.alignment.len(), 1);
     // The question itself is no section that waits to be read.
     let v = site.call("goals", json!({"select": ["shop.md"]}));
@@ -724,6 +806,245 @@ fn a_part_files_only_its_own_findings() {
     let v = site.call("done", json!({"summary": "read it", "edits": [last]}));
     let settled = json!(["findings that no longer hold: unused-entity on ent:payment"]);
     assert_eq!(v["alsoWrote"], settled, "{v}");
+}
+
+// Somebody else changed the same page, took a section away, and wrote new ones. A commit once
+// took the whole page in, and its agent could not tell its own files from the others.
+// Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
+#[test]
+fn a_commit_leaves_the_rest_of_its_page() {
+    let site = Site::compiled("intake-rest");
+    let waiting = "## Returns\n\nA returned Order goes back to the Cart.\n";
+    site.write("docs/orders.md", &format!("{ORDERS}\n{waiting}"));
+    let v = site.call("begin_goals", json!({}));
+    assert_eq!(v["goals"].as_array().unwrap().len(), 1, "{v}");
+    let returns = "docs/orders.md#/orders/returns";
+    let back = "A returned Order goes back to the Cart.";
+    let read = states(returns, back, "Order");
+    site.call("done", json!({"summary": "read it", "edits": [read]}));
+    let (named, returned) = (site.stated("An Order names its Cart."), site.stated(back));
+    let before = site.files();
+
+    let page = ORDERS.replace("names its Cart", "shows its Cart");
+    let page = page.replace(HELD, PAID);
+    let page = format!(
+        "## Late\n\nA late Order is free.\n\n{}",
+        "## Later\n\nIt is.\n"
+    )
+    .replace("## Late\n", &format!("{page}\n## Late\n"));
+    site.write("docs/orders.md", &page);
+    site.call("begin_goals", json!({"select": ["orders.md#holds"]}));
+    let id = site.stated(HELD);
+    let v = site.call("done", revised(&id, HOLDS, PAID));
+    assert_eq!(v["committed"], true, "{v}");
+    for quiet in ["tookIn", "swept", "alsoWrote", "openDiagnostics", "verdict"] {
+        assert!(v.get(quiet).is_none(), "{quiet}: {v}");
+    }
+    let record = record_of("docs/orders.md");
+    assert_eq!(site.changed(&before), [file_of(&id), record.clone()]);
+    // The record has the new text of the section, and the old text and marks of the others.
+    let now = site.files();
+    let lines = |files: &BTreeMap<String, String>| -> Vec<String> {
+        files[&record].lines().map(str::to_string).collect()
+    };
+    let (was, is) = (lines(&before), lines(&now));
+    let new: Vec<&String> = is.iter().filter(|line| !was.contains(line)).collect();
+    let kept = |line: &&&String| !line.contains("hash:") && !line.contains("claimedBy:");
+    let text = new.iter().filter(kept);
+    let text: Vec<&str> = text.map(|line| line.trim()).collect();
+    assert_eq!(text, [PAID]);
+    assert_eq!(was.len(), is.len());
+    assert!(site.store().graph.requirements.contains_key(&returned));
+    assert_eq!(site.place(&named).1, "An Order names its Cart.");
+
+    // The others wait, and a reader sees what changed in them.
+    let v = site.call("goals", json!({"select": []}));
+    assert_eq!(v["counts"]["by_kind"]["reconcile-section"], 3, "{v}");
+    let v = site.call("load", json!({"target": "docs/orders.md#/orders"}));
+    let pack = v["pack"].as_str().unwrap();
+    assert!(pack.contains("- An Order names its Cart."), "{pack}");
+}
+
+// Two agents compile their own sections of one page at the same time, and the last one leaves
+// the store as a single commit of the whole page would.
+#[test]
+fn two_batches_commit_their_own_sections_of_a_page() {
+    let (first, second) = ("An Order shows its Cart.", "An Order names its Cart.");
+    let page = ORDERS.replace(HELD, PAID).replace(second, first);
+    let whole = Site::compiled("intake-page");
+    whole.write("docs/orders.md", &page);
+    whole.call("begin_goals", json!({}));
+    let mut read = revised(&whole.stated(HELD), HOLDS, PAID);
+    let other = revised(&whole.stated(second), "docs/orders.md#/orders", first);
+    let more = other["edits"].as_array().unwrap().clone();
+    read["edits"].as_array_mut().unwrap().extend(more);
+    let v = whole.call("done", read);
+    assert!(v["verdict"].is_string(), "{v}");
+
+    let site = Site::compiled("intake-halves");
+    site.write("docs/orders.md", &page);
+    let (held, named) = (site.stated(HELD), site.stated(second));
+    let other = site.beside();
+    let v = site.call("begin_goals", json!({"select": ["orders.md#holds"]}));
+    assert_eq!(v["goals"].as_array().unwrap().len(), 1, "{v}");
+    let top = crate::selection::Item::alone("docs/orders.md", "/orders");
+    *other.selection.lock().unwrap() = Some(vec![top]);
+    let v = call(&other, "begin_goals", json!({}));
+    assert_eq!(v["goals"].as_array().unwrap().len(), 1, "{v}");
+    let v = site.call("done", revised(&held, HOLDS, PAID));
+    assert!(v.get("verdict").is_none(), "{v}");
+    assert!(site
+        .text("docs/orders.md#/orders")
+        .unwrap()
+        .contains(second));
+    let v = call(
+        &other,
+        "done",
+        revised(&named, "docs/orders.md#/orders", first),
+    );
+    assert_eq!(v["committed"], true, "{v}");
+    assert!(v.get("overwrites").is_none(), "{v}");
+    assert!(v["verdict"].is_string(), "{v}");
+    let record = |site: &Site| -> Vec<String> {
+        let record = site.files()[&record_of("docs/orders.md")].clone();
+        let lines = record.lines().filter(|line| !line.contains("claimedBy:"));
+        lines.map(str::to_string).collect()
+    };
+    assert_eq!(record(&site), record(&whole));
+    let hash = |site: &Site| site.store().docs["docs/orders.md"].content_hash.clone();
+    assert_eq!(hash(&site), hash(&whole));
+}
+
+// A heading that got another name takes along what stands under it, and nothing else.
+#[test]
+fn a_renamed_heading_brings_what_is_under_it() {
+    let site = Site::compiled("intake-heading");
+    let text = |holds: &str, fees: &str| {
+        let short = "A short Hold is free.";
+        format!("{ORDERS}\n### Fees\n\n{fees}\n\n## Late\n\n{short}\n").replace("## Holds", holds)
+    };
+    let (fee, free) = ("A Hold costs a fee.", "A short Hold is free.");
+    site.write("docs/orders.md", &text("## Holds", fee));
+    site.call("begin_goals", json!({}));
+    let reads = [
+        states("docs/orders.md#/orders/holds/fees", fee, "Hold"),
+        states("docs/orders.md#/orders/late", free, "Hold"),
+    ];
+    let v = site.call("done", json!({"summary": "read it", "edits": reads}));
+    assert!(v["verdict"].is_string(), "{v}");
+    let (held, cost) = (site.stated(HELD), site.stated(fee));
+
+    let page = text("## Waiting", fee).replace(free, "A late Hold is free.");
+    site.write("docs/orders.md", &page);
+    let v = site.call("begin_goals", json!({"select": ["orders.md#waiting"]}));
+    assert_eq!(v["goals"].as_array().unwrap().len(), 1, "{v}");
+    let waiting = "docs/orders.md#/orders/waiting";
+    let read = json!({"section": waiting, "coverage": "covered",
+        "justification": "Only the heading has another name."});
+    let v = site.call("done", json!({"summary": "read it", "edits": [read]}));
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(site.place(&held).0, waiting);
+    assert_eq!(site.place(&cost).0, format!("{waiting}/fees"));
+    let sections = site.store().docs["docs/orders.md"].sections.clone();
+    let names: Vec<&String> = sections.keys().collect();
+    let under = [
+        "/orders",
+        "/orders/late",
+        "/orders/waiting",
+        "/orders/waiting/fees",
+    ];
+    assert_eq!(names, under);
+    assert!(sections["/orders/late"].raw.contains(free));
+    let order = |at: &str| sections[at].order;
+    assert_eq!((order("/orders/waiting"), order("/orders/late")), (0, 1));
+    assert_eq!(sections["/orders/late"].lines[0], 12);
+}
+
+// The first text of a page that the graph does not know brings its headings along.
+#[test]
+fn a_new_page_comes_in_section_by_section() {
+    let site = Site::compiled("intake-new");
+    let fee = "A Fee is paid once.";
+    let page = format!(
+        "# Fees\n\nThis page is new.\n\n## Kinds\n\nThere are two kinds.\n\n### Single\n\n{fee}\n\n\
+         ```\nonce\n```\n\n### Double\n\nA Fee is paid twice.\n\n## Limits\n\nNo Fee is negative.\n"
+    );
+    site.write("docs/fees.md", &page);
+    let before = site.files();
+    site.call("begin_goals", json!({"select": ["fees.md#single"]}));
+    let single = "docs/fees.md#/fees/kinds/single";
+    let read = states(single, fee, "Fee");
+    let v = site.call("done", json!({"summary": "read it", "edits": [read]}));
+    assert_eq!(v["committed"], true, "{v}");
+    let changed = site.changed(&before);
+    let pages = changed.iter().filter(|file| file.starts_with("sources/"));
+    assert_eq!(pages.collect::<Vec<_>>(), [&record_of("docs/fees.md")]);
+    let store = site.store();
+    let rec = &store.docs["docs/fees.md"];
+    let names: Vec<&String> = rec.sections.keys().collect();
+    let block = "/fees/kinds/single/code-block-1";
+    assert_eq!(names, ["/fees", "/fees/kinds", "/fees/kinds/single", block]);
+    assert_eq!(
+        rec.coverage.keys().collect::<Vec<_>>(),
+        ["/fees/kinds/single"]
+    );
+    // Every other section waits, the two headings as well.
+    let v = site.call("goals", json!({"select": []}));
+    assert_eq!(v["counts"]["by_kind"]["reconcile-section"], 4, "{v}");
+}
+
+// A change that only took a section away leaves the other ones of its page to their readers.
+#[test]
+fn a_removed_section_goes_alone() {
+    let site = Site::compiled("intake-gone");
+    let id = site.stated(HELD);
+    let named = "An Order shows its Cart.";
+    let kept = ORDERS.split("## Holds").next().unwrap();
+    let kept = kept.replace("An Order names its Cart.", named);
+    site.write("docs/orders.md", &kept);
+    let gone = crate::selection::Item::alone("docs/orders.md", "/orders/holds");
+    *site.server.selection.lock().unwrap() = Some(vec![gone]);
+    let v = site.call("begin_goals", json!({}));
+    assert_eq!(v["committed"], true, "{v}");
+    assert_eq!(v["tookIn"], json!(["docs/orders.md"]), "{v}");
+    assert!(v["swept"].to_string().contains(&id), "{v}");
+    assert!(site.text(HOLDS).is_none());
+    let top = site.text("docs/orders.md#/orders").unwrap();
+    assert!(top.contains("An Order names its Cart."), "{top}");
+    // It is done, and the other one still has a reader.
+    let v = site.call("begin_goals", json!({}));
+    assert!(v.get("committed").is_none(), "{v}");
+    let v = site.call("goals", json!({"select": []}));
+    assert_eq!(v["counts"]["by_kind"]["reconcile-section"], 1, "{v}");
+}
+
+// The sentence went to another section of the same page. Both come in, the third one waits.
+#[test]
+fn a_sentence_that_moved_brings_its_old_place() {
+    let site = Site::compiled("intake-within");
+    let id = site.stated(HELD);
+    let monday = "Parcels leave on Mondays.";
+    let page = ORDERS.replace("its Cart.", &format!("its Cart.\n\n{HELD}"));
+    let page = page.replace(
+        &format!("## Holds\n\n{HELD}"),
+        &format!("## Holds\n\n{monday}"),
+    );
+    site.write(
+        "docs/orders.md",
+        &format!("{page}\n## Late\n\nA late Order is free.\n"),
+    );
+    site.call("begin_goals", json!({"select": ["orders.md#holds"]}));
+    let read = states(HOLDS, monday, "Parcel");
+    let v = site.call("done", json!({"summary": "read it", "edits": [read]}));
+    assert!(v.get("tookIn").is_none(), "{v}");
+    assert_eq!(site.place(&id).0, "docs/orders.md#/orders");
+    let sections = site.store().docs["docs/orders.md"].sections.clone();
+    assert_eq!(
+        sections.keys().collect::<Vec<_>>(),
+        ["/orders", "/orders/holds"]
+    );
+    let v = site.call("goals", json!({"select": []}));
+    assert_eq!(v["counts"]["by_kind"]["reconcile-section"], 2, "{v}");
 }
 
 #[test]

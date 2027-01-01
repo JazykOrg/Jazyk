@@ -646,8 +646,9 @@ impl Store {
         self.sweep_part(None)
     }
 
-    // The sweep behind a write that took in some documents: the facts of the others stay.
-    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    // The sweep behind a write that took in some sections, or documents as a whole: the facts of
+    // the others stay.
+    // Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
     pub(crate) fn sweep_part(&mut self, part: Option<&BTreeSet<String>>) -> Vec<String> {
         let _flock = FileLock::acquire(&self.out);
         if self.refuse("sweep").is_some() {
@@ -705,7 +706,12 @@ impl Store {
         part: Option<&BTreeSet<String>>,
     ) -> Vec<String> {
         let before = self.graph.clone();
-        let left_alone = |doc: &String| part.is_some_and(|part| !part.contains(doc));
+        let left_alone = |s: &SourceRef| {
+            let holds = |part: &BTreeSet<String>| {
+                part.contains(&s.doc) || part.contains(&format!("{}#{}", s.doc, s.section))
+            };
+            part.is_some_and(|part| !holds(part))
+        };
         let mut actions = Vec::new();
         let generation = self.status.generation + 1;
         let mut batch = RecordBatch::new(generation);
@@ -723,7 +729,7 @@ impl Store {
             let before = r.sources.len();
             let was_quoted = before > 0;
             r.sources.retain(|s| {
-                left_alone(&s.doc)
+                left_alone(s)
                     || proposed_sources.contains(&(
                         id.clone(),
                         format!("{}#{}", s.doc, s.section),
@@ -764,7 +770,7 @@ impl Store {
                     return Some((cid.clone(), "requirement gone"));
                 }
                 let section_gone = c.source.as_ref().is_some_and(|s| {
-                    !left_alone(&s.doc)
+                    !left_alone(s)
                         && !self.has_section(&s.doc, &s.section)
                         && !self.waits_for_placement(cid, s)
                 });
@@ -806,7 +812,7 @@ impl Store {
                 let Provenance::Quote(s) = &a.provenance else {
                     continue;
                 };
-                if !left_alone(&s.doc)
+                if !left_alone(s)
                     && !self.has_section(&s.doc, &s.section)
                     && !self.waits_for_placement(id, s)
                 {
@@ -824,7 +830,7 @@ impl Store {
             // is stale prose: left in place it leaks statements the documents no longer
             // make into later loaded sets.
             e.mentions.retain(|m| {
-                left_alone(&m.doc)
+                left_alone(m)
                     || protected.contains(m)
                     || docs
                         .get(&m.doc)

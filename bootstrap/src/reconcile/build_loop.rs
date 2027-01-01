@@ -1238,19 +1238,15 @@ pub fn sweep_tasks(
     removed
 }
 
-// The checks of a commit that took in a part: what they find about the nodes, sections, and
-// documents it wrote. Answers with the open findings about them, by rule.
+// The checks of a commit that took in a part: what they find about the nodes and sections it
+// wrote, and the documents it finished. Answers with the open findings about them, by rule.
 // Mirrors docs/compiler/compilation.md#checks.
 pub(crate) fn check_written(
     s: &mut Store,
     proj: &Project,
     wrote: &BTreeSet<String>,
 ) -> BTreeMap<String, u64> {
-    let written = |id: &String| {
-        let doc = crate::model::split_section_ref(id).map(|(doc, _)| doc);
-        wrote.contains(id) || doc.is_some_and(|doc| wrote.contains(&doc))
-    };
-    let mine = |subjects: &[String]| subjects.iter().any(written);
+    let mine = |subjects: &[String]| subjects.iter().any(|id| wrote.contains(id));
     s.reconcile_findings(checks(s, proj), &mine);
     s.open_rules(|d| mine(&d.subjects))
 }

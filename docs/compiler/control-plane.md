@@ -89,8 +89,8 @@ In `auto` mode nothing is gated. In `manual` mode the goals of the generate stag
   release once approved generation 31 while four deleted documents waited to be
   journaled; the next serving wrote the entry, the store moved to 32, and every bind
   goal re-gated one command after its release. In a conversation `release_work` approves the
-  graph as it stands and takes in no document, because what the agent does next
-  [writes only what it is about](./graph.md#the-documents-a-commit-takes-in).
+  graph as it stands and takes in no text, because what the agent does next
+  [writes only what it is about](./graph.md#the-sections-a-commit-takes-in).
 - A `bind` goal gates with generation: it writes test files into the deliverable, so
   the same `released.generate` opens it
   ([binding](../consumers/bind.md#when-binding-runs)).

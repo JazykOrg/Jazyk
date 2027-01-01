@@ -73,8 +73,8 @@ pub struct AlignPlan {
     pub along: Vec<Went>,
     // New sections whose reference and hash are unchanged.
     pub unchanged: BTreeSet<Full>,
-    // Sections that only lost sentences to other sections, with the documents of those.
-    pub thinned: BTreeMap<Full, BTreeSet<String>>,
+    // Sections that only lost sentences to other sections, with those.
+    pub thinned: BTreeMap<Full, BTreeSet<Full>>,
     // Anchors the model must place.
     pub proposals: Vec<AnchorProposal>,
     // Anchors with no candidate at all: stale anchors on their old document.
@@ -82,60 +82,51 @@ pub struct AlignPlan {
 }
 
 impl AlignPlan {
-    // The documents that exchanged something with the named ones, and these.
-    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    // Some sections, and every one that exchanged something with one of them that `changed`.
+    // `beside` names the ones that cannot stand without it.
+    // Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
     pub(crate) fn reach(
         &self,
         refreshed: &Refreshed,
-        about: &BTreeSet<String>,
-    ) -> BTreeSet<String> {
-        let doc = |at: &String| split_section_ref(at).map(|(doc, _)| doc);
+        about: impl IntoIterator<Item = Full>,
+        changed: &BTreeSet<Full>,
+        beside: impl Fn(&Full) -> Vec<Full>,
+    ) -> BTreeSet<Full> {
+        let full = |at: &String| split_section_ref(at).map(|(doc, at)| Full::new(&doc, &at));
         let sections = [&self.exact_moves, &self.renames, &self.carried];
         let sections = sections.into_iter().flatten();
         let went = [&self.placed, &self.along, &refreshed.placed];
         let went = went.into_iter().flatten().map(|w| (&w.from, &w.to));
         let pairs = sections.map(|(from, to)| (from, to)).chain(went);
-        let pairs = pairs.map(|(from, to)| vec![from.doc.clone(), to.doc.clone()]);
+        let pairs = pairs.map(|(from, to)| vec![from.clone(), to.clone()]);
         let matched = self.ops.iter().map(|op| {
             let sections = op.from.iter().chain(&op.to);
-            sections.filter_map(doc).collect()
+            sections.filter_map(full).collect()
         });
         let asked = self.proposals.iter().chain(&refreshed.proposals).map(|p| {
             let sections = p.candidates.iter().map(|c| &c.section);
-            sections.chain([&p.from]).filter_map(doc).collect()
+            sections.chain([&p.from]).filter_map(full).collect()
         });
         let thinned = self.thinned.iter();
-        let thinned = thinned.map(|(from, to)| to.iter().chain([&from.doc]).cloned().collect());
-        let mut groups: Vec<Vec<String>> =
-            pairs.chain(matched).chain(asked).chain(thinned).collect();
-        let mut reached = about.clone();
-        loop {
-            let (near, far): (Vec<_>, Vec<_>) =
-                (groups.into_iter()).partition(|docs| docs.iter().any(|doc| reached.contains(doc)));
-            if near.is_empty() {
-                return reached;
+        let thinned = thinned.map(|(from, to)| to.iter().chain([from]).cloned().collect());
+        let groups: Vec<Vec<Full>> = pairs.chain(matched).chain(asked).chain(thinned).collect();
+        let mut exchanged: BTreeMap<&Full, Vec<&Vec<Full>>> = BTreeMap::new();
+        for group in &groups {
+            for at in group {
+                exchanged.entry(at).or_default().push(group);
             }
-            reached.extend(near.into_iter().flatten());
-            groups = far;
         }
-    }
-
-    // Leave out what lies outside a scope that `reach` found.
-    pub(crate) fn keep(&mut self, scope: &BTreeSet<String>) {
-        let inside =
-            |at: &String| split_section_ref(at).is_some_and(|(doc, _)| scope.contains(&doc));
-        let sections = [&mut self.exact_moves, &mut self.renames, &mut self.carried];
-        for pairs in sections {
-            pairs.retain(|(from, _)| scope.contains(&from.doc));
+        let mut reached = BTreeSet::new();
+        let mut next: Vec<Full> = about.into_iter().collect();
+        while let Some(at) = next.pop() {
+            if changed.contains(&at) && !reached.contains(&at) {
+                let groups = exchanged.remove(&at).into_iter().flatten();
+                next.extend(groups.flatten().cloned());
+                next.extend(beside(&at));
+            }
+            reached.insert(at);
         }
-        for went in [&mut self.placed, &mut self.along] {
-            went.retain(|w| scope.contains(&w.from.doc));
-        }
-        self.ops
-            .retain(|op| op.from.iter().chain(&op.to).any(inside));
-        self.proposals.retain(|p| inside(&p.from));
-        self.thinned.retain(|at, _| scope.contains(&at.doc));
-        self.homeless.retain(|(_, at)| scope.contains(&at.doc));
+        reached
     }
 }
 
@@ -542,7 +533,7 @@ fn written<'a>(
 // The sections that are what they were without the sentences that left them. Each of those
 // stands in a section now that did not have it, and nor did any other.
 // Mirrors docs/compiler/alignment.md#what-applies-and-what-is-proposed.
-fn thinned(old_pool: &[Print], new_pool: &[Print]) -> BTreeMap<Full, BTreeSet<String>> {
+fn thinned(old_pool: &[Print], new_pool: &[Print]) -> BTreeMap<Full, BTreeSet<Full>> {
     let mut out = BTreeMap::new();
     if old_pool.is_empty() {
         return out;
@@ -582,8 +573,7 @@ fn thinned(old_pool: &[Print], new_pool: &[Print]) -> BTreeMap<Full, BTreeSet<St
             let there = gone
                 .filter_map(|sentence| after.get(sentence.as_str()))
                 .flatten();
-            let docs = there.map(|full| full.doc.clone()).collect();
-            out.insert(was.full.clone(), docs);
+            out.insert(was.full.clone(), there.map(|at| (*at).clone()).collect());
         }
     }
     out
@@ -834,6 +824,13 @@ pub(crate) fn stands(rec: &DocRecord, hash: &str, sections: &BTreeMap<String, Se
     hash == rec.content_hash
         && rec.sections.keys().all(|at| same(at))
         && (sections.iter()).all(|(at, s)| rec.sections.contains_key(at) || held(s))
+}
+
+// Whether two texts of one section leave nothing to read: another heading level or other
+// blank space moves no statement.
+pub(crate) fn says_the_same(a: &Section, b: &Section) -> bool {
+    let identity = |s: &Section| print(Full::new("", ""), s).identity;
+    a.hash == b.hash || (a.kind != "blob" && identity(a) == identity(b))
 }
 
 // Match the stored trees against the fresh parse. `old` is every stored record; `parsed`
@@ -1375,16 +1372,6 @@ pub(crate) struct Refreshed {
     pub placed: Vec<Went>,
 }
 
-impl Refreshed {
-    // The same as `AlignPlan::keep`.
-    pub(crate) fn keep(&mut self, scope: &BTreeSet<String>) {
-        let inside =
-            |at: &String| split_section_ref(at).is_some_and(|(doc, _)| scope.contains(&doc));
-        self.proposals.retain(|p| inside(&p.from));
-        self.placed.retain(|w| scope.contains(&w.from.doc));
-    }
-}
-
 // The section an earlier question can only mean by now, and whether it says the sentence in
 // other words. What the documents said before the edit that asked is not known any more, so
 // a section with an anchor of its own on the sentence leaves the question open.
@@ -1693,27 +1680,30 @@ mod tests {
     }
 
     // A sentence went from one page to the next, and a section from there to a third. The
-    // fourth page only changed at the same time.
-    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    // other changes only happened at the same time, one of them in the first page.
+    // Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
     #[test]
-    fn documents_that_exchanged_something_go_together() {
+    fn sections_that_exchanged_something_go_together() {
         let sentence = "Items stay in the cart until checkout.";
         let page = |title: &str, text: &str| format!("# {title}\n\n{title} is a page.\n\n{text}\n");
+        let orders = format!("## Orders\n\n{BODY_B}");
+        let beside = "## Beside\n\nNobody moved this.";
         let before = docs(&[
-            ("a.md", &page("A", sentence)),
-            ("b.md", &page("B", &format!("## Orders\n\n{BODY_B}"))),
+            ("a.md", &page("A", &format!("{sentence}\n\n{beside}"))),
+            ("b.md", &page("B", &orders)),
             ("c.md", &page("C", "The third page says little.")),
             ("d.md", &page("D", "The fourth page is short.")),
         ]);
+        let edited = beside.replace("moved", "touched");
         let after = docs(&[
-            ("a.md", &page("A", "Nothing else is here.")),
+            (
+                "a.md",
+                &page("A", &format!("Nothing else is here.\n\n{edited}")),
+            ),
             ("b.md", &page("B", sentence)),
             (
                 "c.md",
-                &page(
-                    "C",
-                    &format!("The third page says little.\n\n## Orders\n\n{BODY_B}"),
-                ),
+                &page("C", &format!("The third page says little.\n\n{orders}")),
             ),
             ("d.md", &page("D", "The fourth page is long.")),
         ]);
@@ -1721,18 +1711,41 @@ mod tests {
             ("req:1", "a.md", "/a", sentence),
             ("req:4", "d.md", "/d", "The fourth page is short."),
         ]);
-        let mut plan = align(&stored(&before), &after, &g, &Thresholds::default());
+        let plan = align(&stored(&before), &after, &g, &Thresholds::default());
         assert_eq!(places(&plan.placed), [("req:1", "b.md#/b".to_string())]);
-        let docs = |names: &[&str]| names.iter().map(|n| n.to_string()).collect::<BTreeSet<_>>();
-        let near = |about: &str| plan.reach(&Refreshed::default(), &docs(&[about]));
-        for about in ["a.md", "b.md", "c.md"] {
-            assert_eq!(near(about), docs(&["a.md", "b.md", "c.md"]), "{about}");
+        let set = |places: &[&str]| -> BTreeSet<Full> {
+            let places = places.iter().map(|at| split_section_ref(at).unwrap());
+            places.map(|(doc, at)| Full::new(&doc, &at)).collect()
+        };
+        let changed = set(&[
+            "a.md#/a",
+            "a.md#/a/beside",
+            "b.md#/b",
+            "b.md#/b/orders",
+            "c.md#/c/orders",
+            "d.md#/d",
+        ]);
+        let alone = |_: &Full| Vec::new();
+        let near = |pending: &Refreshed, about: &str| -> Vec<String> {
+            let reached = plan.reach(pending, set(&[about]), &changed, alone);
+            reached.iter().map(Full::render).collect()
+        };
+        let none = Refreshed::default();
+        for about in ["a.md#/a", "b.md#/b"] {
+            assert_eq!(near(&none, about), ["a.md#/a", "b.md#/b"], "{about}");
         }
-        assert_eq!(near("d.md"), docs(&["d.md"]));
-        // An open question holds two pages together as well.
-        let question = |at: &str| AnchorProposal {
+        let moved = ["b.md#/b/orders", "c.md#/c/orders"];
+        for about in moved {
+            assert_eq!(near(&none, about), moved, "{about}");
+        }
+        for about in ["a.md#/a/beside", "d.md#/d", "c.md#/c"] {
+            assert_eq!(near(&none, about), [about]);
+        }
+        // An open question holds two places together as well. What nobody changed leads
+        // nowhere else.
+        let question = |from: &str, at: &str| AnchorProposal {
             anchor: "req:4".into(),
-            from: "d.md#/d".into(),
+            from: from.into(),
             quote: "The fourth page is short.".into(),
             excerpt: String::new(),
             candidates: vec![AnchorCandidate {
@@ -1744,23 +1757,39 @@ mod tests {
             }],
         };
         let asked = Refreshed {
-            proposals: vec![question("e.md#/e")],
+            proposals: vec![
+                question("d.md#/d", "e.md#/e"),
+                question("a.md#/a", "e.md#/e"),
+            ],
             ..Default::default()
         };
-        assert_eq!(
-            plan.reach(&asked, &docs(&["d.md"])),
-            docs(&["d.md", "e.md"])
-        );
+        assert_eq!(near(&asked, "d.md#/d"), ["d.md#/d", "e.md#/e"]);
+        assert_eq!(near(&asked, "e.md#/e"), ["e.md#/e"]);
+        // A section can need another one, and only what changed asks for it.
+        let needs = |at: &Full| match at.render().as_str() {
+            "d.md#/d" | "c.md#/c" => vec![Full::new("a.md", "/a/beside")],
+            _ => Vec::new(),
+        };
+        let reached = |about: &str| plan.reach(&none, set(&[about]), &changed, needs).len();
+        assert_eq!((reached("d.md#/d"), reached("c.md#/c")), (2, 1));
+    }
 
-        plan.keep(&docs(&["d.md"]));
-        assert!(plan.placed.is_empty() && plan.exact_moves.is_empty());
-        let edited: Vec<&str> = plan
-            .ops
-            .iter()
-            .flat_map(|op| &op.to)
-            .map(|at| at.as_str())
-            .collect();
-        assert_eq!(edited, ["d.md#/d"]);
+    #[test]
+    fn blank_space_leaves_nothing_to_read() {
+        let text = |body: &str| parse_sections(&format!("# T\n\n## Cart\n{body}"));
+        let same = |a: &str, b: &str| {
+            let (a, b) = (text(a), text(b));
+            says_the_same(&a["/t/cart"], &b["/t/cart"])
+        };
+        assert!(same("Items stay.\n", "\nItems\nstay.\n\n## Next\nMore.\n"));
+        assert!(!same("Items stay.\n", "Items go.\n"));
+        let blob = |hash: &str| Section {
+            kind: "blob".into(),
+            hash: hash.into(),
+            ..text("")["/t/cart"].clone()
+        };
+        assert!(says_the_same(&blob("one"), &blob("one")));
+        assert!(!says_the_same(&blob("one"), &blob("two")));
     }
 
     #[test]

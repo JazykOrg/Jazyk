@@ -638,7 +638,7 @@ pub fn revert(project: &crate::project::Project, generation: u64) -> Result<Valu
         return Ok(v);
     }
     let (parsed, _) = crate::reconcile::parse_all(project);
-    let about = Some(crate::store::documents_of(&plan.ops, &store));
+    let about = Some(crate::store::text_of(&plan.ops, &store));
     let mut found = store.clone();
     found.sync_part(&parsed, about.as_ref(), false);
     let before = standing(&found);

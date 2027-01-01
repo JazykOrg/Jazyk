@@ -272,9 +272,10 @@ re-ask a question a person already answered. Sessions never see them: an empty f
 no section to schedule, and a link only feeds levels, so both are invisible to the model.
 Every check run journals a `checks` entry under its own generation.
 
-A commit that [takes in a part](./graph.md#the-documents-a-commit-takes-in) runs them too. It
-files and settles only the findings about what it wrote: about a node it changed, or about a
-section or a document it took in. The others wait for the run at the end of the work.
+A commit that [takes in a part](./graph.md#the-sections-a-commit-takes-in) runs them too. It
+files and settles only the findings about what it wrote: about a node it changed, about a
+section it took in, or about a document that has no other change left. The others wait for the
+run at the end of the work.
 
 - Coverage: `suspicious-non-normative` for a `non-normative` section whose text
   still looks normative ([coverage](#coverage)). Unprocessed sections are pending

@@ -1,6 +1,7 @@
 // Document sync: hashing parsed documents against the stored records, alignment,
 // and stale anchors. Mirrors docs/compiler/alignment.md.
 use super::followers::Stood;
+use super::intake::TookIn;
 use super::*;
 
 #[derive(Clone, Default, Deserialize, Serialize)]
@@ -8,15 +9,19 @@ pub(super) struct DocSync {
     pub entries: Vec<JournalEntry>,
     // Exact paths removed from the committed document roster during intake.
     pub retired_sources: Vec<String>,
-    // The documents whose records changed, for the report of the commit.
+    // What changed of the records, for the report of the commit.
     #[serde(skip)]
-    pub docs: BTreeSet<String>,
+    pub took_in: TookIn,
 }
 
 // Take the placements of the facts that stood outside a scope out of the blocks.
-fn set_aside(blocks: &mut Vec<DocAlignment>, scope: &BTreeSet<String>) -> Vec<DocAlignment> {
+fn set_aside(
+    blocks: &mut Vec<DocAlignment>,
+    scope: &BTreeSet<crate::align::Full>,
+) -> Vec<DocAlignment> {
     let inside = |p: &AnchorProposal| {
-        split_section_ref(&p.from).is_some_and(|(doc, _)| scope.contains(&doc))
+        let from = split_section_ref(&p.from);
+        from.is_some_and(|(doc, at)| scope.contains(&crate::align::Full::new(&doc, &at)))
     };
     let mut aside = Vec::new();
     for block in blocks.iter_mut() {
@@ -114,16 +119,18 @@ impl Store {
         self.sync_docs_inner(parsed, None, true, None)
     }
 
-    // Either of the two for the documents a write is about, and the ones they exchanged
+    // Either of the two for the sections a write is about, and the ones they exchanged
     // something with. The others stay as the store has them.
-    // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+    // Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
     pub(crate) fn sync_part(
         &mut self,
         parsed: &crate::reconcile::ParsedDocs,
         about: Option<&BTreeSet<String>>,
         persist: bool,
-    ) -> Vec<DirtyDoc> {
-        self.sync_docs_inner(parsed, about, persist, None)
+    ) -> TookIn {
+        let mut sync = DocSync::default();
+        self.sync_docs_inner(parsed, about, persist, Some(&mut sync));
+        sync.took_in
     }
 
     // The same alignment without a write: the section trees, the dirty set, the
@@ -172,11 +179,24 @@ impl Store {
         }
         let mut entries: Vec<JournalEntry> = Vec::new();
         let mut removed_docs: Vec<String> = Vec::new();
-        let mut changed = self.changed_docs(parsed);
+        // For a part, the documents count as if nothing else had changed in them. The rest
+        // waits. Mirrors docs/compiler/graph.md#the-sections-a-commit-takes-in.
+        let part = about.map(|about| self.part_of(parsed, about));
+        let parsed = match &part {
+            Some(Some(part)) => &part.docs,
+            Some(None) => return self.reevaluate_items(Vec::new()),
+            None => parsed,
+        };
+        let changed = self.changed_docs(parsed);
         let mut out = Vec::new();
         if changed.is_empty() {
             return self.reevaluate_items(out);
         }
+        let took_in = match &part {
+            Some(Some(part)) => part.took_in.clone(),
+            _ if pending.is_some() => self.takes_in(parsed, &changed),
+            _ => TookIn::default(),
+        };
         let mut plan = crate::align::align(&self.docs, parsed, &self.graph, &self.align);
         let held: BTreeSet<_> = self
             .status
@@ -185,26 +205,18 @@ impl Store {
             .flat_map(|block| &block.proposals)
             .map(|p| (p.anchor.clone(), p.from.clone(), p.quote.clone()))
             .collect();
-        let mut refreshed = crate::align::refresh_pending(
+        // The placements of the other facts stay as they are.
+        let aside = match &part {
+            Some(Some(part)) => set_aside(&mut self.status.alignment, &part.reached),
+            _ => Vec::new(),
+        };
+        let refreshed = crate::align::refresh_pending(
             &self.status.alignment,
             &self.docs,
             parsed,
             &self.graph,
             &plan.ops,
         );
-        // A write takes in a part, with the placements of its documents. The rest of the
-        // plan waits. Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
-        let mut aside: Vec<DocAlignment> = Vec::new();
-        if let Some(about) = about {
-            let scope = plan.reach(&refreshed, about);
-            changed.retain(|doc| scope.contains(doc));
-            if changed.is_empty() {
-                return self.reevaluate_items(out);
-            }
-            plan.keep(&scope);
-            refreshed.keep(&scope);
-            aside = set_aside(&mut self.status.alignment, &scope);
-        }
         plan.proposals
             .retain(|p| !held.contains(&(p.anchor.clone(), p.from.clone(), p.quote.clone())));
         plan.proposals.extend(refreshed.proposals);
@@ -615,7 +627,7 @@ impl Store {
         if let Some(pending) = pending {
             pending.entries = entries;
             pending.retired_sources = removed_docs;
-            pending.docs = changed;
+            pending.took_in = took_in;
         }
         self.reevaluate_items(out)
     }

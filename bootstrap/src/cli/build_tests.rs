@@ -139,4 +139,12 @@ fn the_verdict_line_renders_its_counts() {
         verdict_line(&r),
         "incomplete: 3 open, 1 failed, 2 blocked, 5 optional advised"
     );
+    let r = reconcile::BuildReport {
+        stopped_early: Some("the session limit of 1 (--sessions) ran out".into()),
+        ..r
+    };
+    assert_eq!(
+        verdict_line(&r),
+        "incomplete: 3 open, 1 failed, 2 blocked, 5 optional advised (stopped early: the session limit of 1 (--sessions) ran out)"
+    );
 }

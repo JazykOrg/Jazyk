@@ -437,9 +437,10 @@ carried, recomputed after every commit, so a project whose deeper link levels de
 their goals only after the roots ingest gets a cap sized for the whole build, not for
 its first board. The bound stays finite: goal ids are finite, and a goal that keeps
 coming back parks on its reopen cycle ([parked and failed](./reconciler.md#parked-and-failed)).
-Work still open when the cap runs out stays open: the verdict counts it, the build's run
-file keeps what it parked, and the next build derives the same work and resumes it
-([a build's progress](./graph.md#a-builds-progress)). A session that exhausts its
+Work still open when the cap runs out [stays open](./reconciler.md#a-build-that-stops-early):
+the verdict counts it, the report names why the build stopped, and the next build derives
+the same work. What sessions tried and could not finish is parked, and the next build
+resumes it first ([a build's progress](./graph.md#a-builds-progress)). A session that exhausts its
 round budget without meeting its gate leaves its goals open, so the verdict counts them;
 a build that stopped before extraction finished is never reported as converged.
 

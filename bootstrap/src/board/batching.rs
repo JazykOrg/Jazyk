@@ -161,9 +161,10 @@ impl Board {
             std::cmp::Reverse(if by_age { self.age(&g.id) } else { 0 })
         };
         let executor = |g: &Goal| proj.executors.resolve(&g.kind, &g.class).map(String::from);
-        // Group key: class, tier, executor, kind, and whether nobody asked for the text. GC
-        // goals sit after the compile tiers, mandatory before optional.
-        type Key = (u8, u8, Option<String>, String, bool);
+        // Group key: class, tier, executor, kind, whether nobody asked for the text, and
+        // whether a pair is optional. GC goals sit after the compile tiers, mandatory before
+        // optional.
+        type Key = (u8, u8, Option<String>, String, bool, bool);
         let mut groups: BTreeMap<Key, Vec<&Goal>> = BTreeMap::new();
         for g in ready {
             let key = match Class::parse(&g.class) {
@@ -181,6 +182,7 @@ impl Board {
                         g.kind.clone()
                     },
                     self.unasked.contains(&g.id),
+                    g.kind == "rejudge-pair" && !g.mandatory,
                 ))
                 .or_default()
                 .push(g);
@@ -219,8 +221,23 @@ impl Board {
                 .saturating_sub(skills_size(names))
                 .max(6_000)
         };
-        for ((class, tier, exec, _kind, _unasked), members) in groups {
-            let mut localities = self.localities(store, &members);
+        // The closest pairs first, whatever entities they name. One that parked comes back
+        // before them. Mirrors docs/compiler/reconciler.md#batching.
+        let by_closeness = |members: &[&Goal]| -> Vec<(String, Vec<String>)> {
+            let mut pairs: Vec<&&Goal> = members.iter().collect();
+            pairs.sort_by_cached_key(|g| {
+                let score = self.closeness.get(&g.id).copied().unwrap_or(0);
+                let parked = matches!(g.state, GoalState::Parked);
+                (!parked, std::cmp::Reverse(score), g.id.clone())
+            });
+            vec![(String::new(), pairs.iter().map(|g| g.id.clone()).collect())]
+        };
+        for ((class, tier, exec, kind, _unasked, _optional), members) in groups {
+            let pairs = kind == "rejudge-pair";
+            let mut localities = match pairs {
+                true => by_closeness(&members),
+                false => self.localities(store, &members),
+            };
             localities.sort_by_cached_key(|(label, ids)| {
                 let goals = || ids.iter().filter_map(|id| self.goal(id));
                 let resumed = goals().any(|g| matches!(g.state, GoalState::Parked));
@@ -264,15 +281,14 @@ impl Board {
                     criteria = 0;
                     charged.clear();
                 }
-                // The newest evidence first, then parked goals, pairs before entity
-                // reviews, sections in document order, deepest abstraction first.
-                // Development starts before standalone binding within a locality.
-                ids.sort_by_cached_key(|id| {
+                // The newest evidence first, then parked goals, sections in document order,
+                // deepest abstraction first. Development starts before standalone binding
+                // within a locality. Pairs have their order.
+                let in_order = |id: &String| {
                     let g = self.goal(id).unwrap();
                     let age = (g.kind != "reconcile-section").then(|| recent(g));
                     let parked = !matches!(g.state, GoalState::Parked);
                     let (kind, order) = match g.kind.as_str() {
-                        "rejudge-pair" => (0, 0),
                         "generate" => (0, generate_rank(g).unwrap_or(usize::MAX)),
                         "bind" => (2, 0),
                         "abstract-entity" => (1, usize::MAX - entity_depth(store, &g.target)),
@@ -280,7 +296,10 @@ impl Board {
                         _ => (1, 0),
                     };
                     (age, parked, kind, order, id.clone())
-                });
+                };
+                if !pairs {
+                    ids.sort_by_cached_key(in_order);
+                }
                 for id in ids {
                     let g = self.goal(&id).unwrap();
                     let sides: Vec<String> = match (g.kind.as_str(), g.target.split_once('~')) {
@@ -354,15 +373,29 @@ impl Board {
         }
         // Compile tiers first, then GC with mandatory batches before optional ones; text
         // somebody asked for before the rest of the text; within a tier the newest evidence
-        // first, then batches holding parked goals, then document level and path.
+        // first, then batches holding parked goals, then document level, pairs, and path.
         // Mirrors docs/compiler/reconciler.md#batch-order.
-        let rank = |b: &Batch| {
-            let newest = b
+        let newest = |b: &Batch| {
+            let goals = b.goals.iter().filter_map(|id| self.goal(id));
+            goals.map(recent).min()
+        };
+        // The batches of pairs stand in the order of their closeness here and keep it: a
+        // looser one never counts as newer than a closer one.
+        let mut pairs: BTreeMap<String, (Option<std::cmp::Reverse<u64>>, usize)> = BTreeMap::new();
+        let mut closer = None;
+        for (at, b) in batches.iter().enumerate() {
+            if let Some(first) = b
                 .goals
-                .iter()
-                .filter_map(|id| self.goal(id))
-                .map(recent)
-                .min();
+                .first()
+                .filter(|id| self.closeness.contains_key(*id))
+            {
+                closer = newest(b).max(closer);
+                pairs.insert(first.clone(), (closer, at));
+            }
+        }
+        let rank = |b: &Batch| {
+            let of_pairs = b.goals.first().and_then(|first| pairs.get(first));
+            let (newest, order) = of_pairs.copied().unwrap_or((newest(b), usize::MAX));
             let parked = b
                 .goals
                 .iter()
@@ -395,6 +428,7 @@ impl Board {
                 !parked,
                 level,
                 generation,
+                order,
                 b.locality.clone(),
             )
         };

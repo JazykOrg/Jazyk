@@ -663,77 +663,60 @@ fn checks_of(store: &Store, proj: &Project, asked: &dyn Fn(&str) -> bool) -> Vec
     if asked("duplicate-requirement") {
         // The natural key's normalization (docs/compiler/compilation.md#checks): a
         // decimal or a signed number stays one token, so `1.5` and `2.5` differ.
-        let toks = |s: &str| -> BTreeSet<String> {
-            crate::store::normalize_statement(s)
-                .split(' ')
-                .filter(|t| t.len() > 2)
-                .map(String::from)
-                .collect()
-        };
-        let mut flagged: BTreeSet<(String, String)> = BTreeSet::new();
-        let mut by_entity: BTreeMap<&String, Vec<(&String, BTreeSet<String>)>> = BTreeMap::new();
+        let norm = crate::store::normalize_statement;
+        let said: BTreeMap<&String, String> = (store.graph.requirements.iter())
+            .map(|(rid, r)| (rid, norm(&r.statement)))
+            .collect();
+        let mut by_entity: BTreeMap<&String, Vec<&String>> = BTreeMap::new();
         for (rid, r) in &store.graph.requirements {
             for e in &r.entities {
-                by_entity
-                    .entry(e)
-                    .or_default()
-                    .push((rid, toks(&r.statement)));
+                by_entity.entry(e).or_default().push(rid);
             }
         }
-        let norm = crate::store::normalize_statement;
+        let judged = store.sticky_pairs();
+        let mut flagged: BTreeSet<(String, String)> = BTreeSet::new();
         for list in by_entity.values() {
-            for i in 0..list.len() {
-                for j in i + 1..list.len() {
-                    let (a, ta) = &list[i];
-                    let (b, tb) = &list[j];
-                    let inter = ta.intersection(tb).count();
-                    let union = ta.union(tb).count();
-                    if union == 0 || inter * 10 < union * 8 {
-                        continue;
-                    }
-                    let (ra, rb) = (&store.graph.requirements[*a], &store.graph.requirements[*b]);
-                    let key = if a < b {
-                        ((*a).clone(), (*b).clone())
-                    } else {
-                        ((*b).clone(), (*a).clone())
-                    };
-                    if !flagged.insert(key.clone()) {
-                        continue;
-                    }
-                    if ra.sources.is_empty() || rb.sources.is_empty() {
-                        continue;
-                    }
-                    // A pair a session judged is its finding, not the check's: a
-                    // one-subject twin beside the two-subject diagnostic is the same
-                    // finding twice (docs/compiler/compilation.md#checks).
-                    let judged = store.graph.diagnostics.values().any(|d| {
-                        d.lifecycle == "open"
-                            && (d.rule == "contradiction" || d.rule == "duplicate-requirement")
-                            && d.subjects.iter().any(|s| s == &key.0)
-                            && d.subjects.iter().any(|s| s == &key.1)
-                    });
-                    if judged {
-                        continue;
-                    }
-                    let shared = ra.sources.iter().any(|sa| {
-                        rb.sources.iter().any(|sb| {
-                            sa.doc == sb.doc
-                                && sa.section == sb.section
-                                && norm(&sa.quote) == norm(&sb.quote)
-                        })
-                    });
-                    let cross_document = ra
-                        .sources
-                        .iter()
-                        .any(|sa| rb.sources.iter().any(|sb| sa.doc != sb.doc));
-                    if !shared && !cross_document && norm(&ra.statement) != norm(&rb.statement) {
-                        continue;
-                    }
-                    f.push(finding(
-                        "duplicate-requirement", &key.0, if shared {"warning"} else {"info"},
-                        format!("{} and {} have near-identical statements; consolidate their source locations into one requirement", key.0, key.1),
-                    ));
+            let words: Vec<BTreeSet<&str>> = (list.iter())
+                .map(|rid| said[rid].split(' ').filter(|t| t.len() > 2).collect())
+                .collect();
+            for (i, j) in crate::goals::near_identical(&words) {
+                let (a, b) = (list[i], list[j]);
+                let (ra, rb) = (&store.graph.requirements[a], &store.graph.requirements[b]);
+                let (first, second) = if a < b { (a, b) } else { (b, a) };
+                if !flagged.insert((first.clone(), second.clone())) {
+                    continue;
                 }
+                if ra.sources.is_empty() || rb.sources.is_empty() {
+                    continue;
+                }
+                // A pair a session judged is its finding, not the check's: a
+                // one-subject twin beside the two-subject diagnostic is the same
+                // finding twice (docs/compiler/compilation.md#checks).
+                if judged.get(first).is_some_and(|o| o.contains(second)) {
+                    continue;
+                }
+                let shared = ra.sources.iter().any(|sa| {
+                    rb.sources.iter().any(|sb| {
+                        sa.doc == sb.doc
+                            && sa.section == sb.section
+                            && norm(&sa.quote) == norm(&sb.quote)
+                    })
+                });
+                let cross_document = ra
+                    .sources
+                    .iter()
+                    .any(|sa| rb.sources.iter().any(|sb| sa.doc != sb.doc));
+                if !shared && !cross_document && said[a] != said[b] {
+                    continue;
+                }
+                f.push(finding(
+                    "duplicate-requirement",
+                    first,
+                    if shared { "warning" } else { "info" },
+                    format!(
+                        "{first} and {second} have near-identical statements; consolidate their source locations into one requirement"
+                    ),
+                ));
             }
         }
     }

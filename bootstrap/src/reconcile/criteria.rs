@@ -125,15 +125,15 @@ async fn write_criteria(
         generate: "auto".into(),
         ..Control::load(proj, out)
     };
-    let left = |store: &Store, parked: &[ParkedGoal]| -> Vec<(String, String)> {
+    let left = |store: &Store, run: &SessionsRun| -> Vec<(String, String)> {
         let board = Board::derive_for_selection(store, proj, &control);
         let ids = work.only.iter().flatten().filter(|id| board.open(id));
         ids.map(|id| {
-            let why = parked
-                .iter()
+            let why = (run.parked.iter())
                 .find(|p| p.goal.id == *id)
                 .and_then(|p| p.reason.clone())
                 .or_else(|| board.readiness.get(id)?.reason().map(String::from))
+                .or_else(|| run.stopped_early.clone())
                 .unwrap_or_else(|| "its session ended without finishing it".into());
             (id.clone(), why)
         })
@@ -152,7 +152,7 @@ async fn write_criteria(
         if board.batches.is_empty() {
             return Ok(CriteriaRun {
                 sessions: 0,
-                left: left(&store, &[]),
+                left: left(&store, &SessionsRun::default()),
             });
         }
         let ready: usize = board.batches.iter().map(|b| b.goals.len()).sum();
@@ -165,7 +165,7 @@ async fn write_criteria(
     if let Some(reason) = run.suspend_reason {
         return Err(reason);
     }
-    let still = left(&store, &run.parked);
+    let still = left(&store, &run);
     let report = finalize(&mut store, proj, run.parked, None, trace);
     if let Some(mut state) = Continuation::load(&work.key, None)? {
         state.result = Some(report);

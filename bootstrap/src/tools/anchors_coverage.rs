@@ -340,24 +340,8 @@ impl ToolSession {
         // contradict, and the harness settles it deterministically rather than
         // journaling a mark the graph itself refutes.
         if state == "non-normative" {
-            let mut yielded: Vec<String> = self
-                .snapshot
-                .graph
-                .requirements
-                .iter()
-                .filter(|(_, r)| r.anchored_at(&doc, &sec))
-                .map(|(id, _)| id.clone())
-                .collect();
-            for op in &self.staged {
-                if let Op::CreateRequirement { id, requirement } = op {
-                    if requirement.anchored_at(&doc, &sec) {
-                        yielded.push(id.clone());
-                    }
-                }
-            }
+            let yielded = self.stated_after(&doc, &sec);
             if !yielded.is_empty() {
-                yielded.sort();
-                yielded.dedup();
                 self.gate(ToolError::new(
                     "contradicts-extraction",
                     format!(

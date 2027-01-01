@@ -405,3 +405,64 @@ fn reconciling_one_stale_source_does_not_owe_other_documents() {
         anchors
     );
 }
+
+// Committed decisions hold this hash, so a project compiled by an older build keeps its
+// reviews only while the value stays the same.
+#[test]
+fn the_fact_hash_of_an_entity_keeps_its_committed_value() {
+    let mut s = concept_store();
+    let named = |name: &str, parent: Option<&str>| Entity {
+        name: name.into(),
+        parent: parent.map(String::from),
+        ..Default::default()
+    };
+    s.graph.entities = BTreeMap::from([
+        ("ent:shop".into(), named("Shop", None)),
+        ("ent:cart".into(), named("Cart", Some("ent:shop"))),
+        ("ent:line".into(), named("Line", Some("ent:cart"))),
+        ("ent:item".into(), named("Item", Some("ent:cart"))),
+    ]);
+    let cart = s.graph.entities.get_mut("ent:cart").unwrap();
+    cart.aliases = vec!["Trolley".into(), "Basket".into()];
+    cart.mentions = vec![
+        mention("b.md", "/b", "A cart belongs to one shop."),
+        // The source of a requirement, with another run of whitespace.
+        mention(
+            "a.md",
+            "/a",
+            "The background is\n  blue. Use #1E40AF for it.",
+        ),
+    ];
+    let mut color = concept();
+    color.entities = vec!["ent:cart".into(), "ent:cart".into(), "ent:line".into()];
+    color.edges = vec![
+        edge("ent:cart", "ent:line", Some("composition")),
+        edge("ent:item", "ent:item", None),
+    ];
+    let mut paid = seeded_req("b.md", "A cart becomes an order.");
+    paid.transition = Some(Transition {
+        subject: "ent:cart".into(),
+        from: "open".into(),
+        to: "ordered".into(),
+        trigger: None,
+        guard: None,
+    });
+    let mut apart = seeded_req("b.md", "A line names an item.");
+    apart.entities = vec!["ent:line".into()];
+    apart.edges = vec![edge("ent:line", "ent:cart", None)];
+    s.graph.requirements = BTreeMap::from([
+        ("req:color".into(), color),
+        ("req:paid".into(), paid),
+        ("req:apart".into(), apart),
+    ]);
+    assert_eq!(v5::entity_fact_hash(&s, "ent:cart"), "5d9f0a173543cf0a");
+}
+
+fn edge(a: &str, b: &str, rel_type: Option<&str>) -> ReqEdge {
+    ReqEdge {
+        a: a.into(),
+        b: b.into(),
+        rel_type: rel_type.map(String::from),
+        cardinality: None,
+    }
+}

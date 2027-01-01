@@ -424,15 +424,23 @@ pub(crate) fn linked_subjects_scan(store: &Store, doc: &str) -> Vec<(String, Str
 }
 
 // The sentences a record says the edit added or changed. A record of an older version
-// lists lines only, and each prose line stands for one.
-fn added_sentences(rec: &Value) -> Vec<String> {
-    match rec.get("addedSentences") {
-        Some(sentences) => str_list(sentences),
-        None => (str_list(&rec["addedLines"]).iter())
-            .map(|line| prose_text(line))
-            .filter(|text| !text.is_empty())
-            .collect(),
+// lists lines only, and the sentences of the body that stand on them count.
+// Mirrors docs/compiler/goals/reconcile-section.md#gate.
+fn added_sentences(rec: &Value, body: &str) -> Vec<String> {
+    if let Some(sentences) = rec.get("addedSentences") {
+        return str_list(sentences);
     }
+    let lines = str_list(&rec["addedLines"]);
+    let added: BTreeSet<usize> = (body.lines().enumerate())
+        .filter(|(_, line)| lines.iter().any(|added| added == line.trim()))
+        .map(|(n, _)| n)
+        .collect();
+    if added.is_empty() {
+        return Vec::new();
+    }
+    let stated = crate::md::stated(body).into_iter();
+    let on_them = stated.filter(|s| s.lines.clone().any(|n| added.contains(&n)));
+    on_them.map(|s| store::collapsed(&s.text)).collect()
 }
 
 // Folds one `section-dirty` record's detail into the goal's: the lists join without
@@ -478,8 +486,9 @@ fn fold_dirty_detail(acc: Option<Value>, rec: &Value, body: &str) -> Value {
         out[count] = json!(lines.len() as u64 + extra);
         out[list] = json!(lines);
     }
-    let mut sentences = acc.as_ref().map(added_sentences).unwrap_or_default();
-    for sentence in added_sentences(rec) {
+    let held = acc.as_ref().map(|a| added_sentences(a, body));
+    let mut sentences = held.unwrap_or_default();
+    for sentence in added_sentences(rec, body) {
         if !sentences.contains(&sentence) {
             sentences.push(sentence);
         }
@@ -715,7 +724,8 @@ pub fn in_full(store: &Store, line: String, sentences: &[String]) -> String {
 
 // The sentences an edit added to a section or changed in it that nothing accounts for:
 // no quote staged for the section overlaps the sentence, no quote recorded for it holds
-// the sentence whole, and the coverage note does not repeat it.
+// the sentence whole, and the coverage note does not name it. One that only points
+// somewhere else states nothing to account for.
 // Mirrors docs/compiler/goals/reconcile-section.md#gate.
 fn unaccounted_sentences(
     store: &Store,
@@ -724,7 +734,8 @@ fn unaccounted_sentences(
     section: &str,
     note: &str,
 ) -> Vec<String> {
-    let added = section_added_sentences(store, doc, section);
+    let mut added = section_added_sentences(store, doc, section);
+    added.retain(|sentence| !crate::trace::only_points(sentence));
     unaccounted(store, staged, doc, section, note, added)
 }
 
@@ -746,13 +757,33 @@ fn unaccounted(
         }
     }
     let recorded = recorded_quotes(store, doc, section);
+    let noted = words_shown(note);
     sentences.retain(|sentence| {
         let said = sentence.trim_end_matches(['.', ':', ';', '!', '?']);
         !quotes.iter().any(|q| crate::trace::overlap(q, sentence))
             && !recorded.iter().any(|q| store::text_contains(q, sentence))
             && !store::text_contains(note, said)
+            && !names_sentence(&noted, sentence)
     });
     sentences
+}
+
+// The words a reader sees of a piece of Markdown, lowercased. A link shows its text.
+fn words_shown(text: &str) -> Vec<String> {
+    let shown = crate::md::heading_text(&store::collapsed(text)).to_lowercase();
+    let words = shown.split(|c: char| !c.is_alphanumeric());
+    words.filter(|w| !w.is_empty()).map(String::from).collect()
+}
+
+// Whether a note names a sentence: a few of its words in a row, or all of a shorter one.
+fn names_sentence(note: &[String], sentence: &str) -> bool {
+    const ENOUGH: usize = 4;
+    let sentence = words_shown(sentence);
+    let n = ENOUGH.min(sentence.len());
+    n > 0
+        && sentence
+            .windows(n)
+            .any(|some| note.windows(n).any(|held| held == some))
 }
 
 // ---- a part of a section ----
@@ -921,7 +952,7 @@ fn section_news(store: &Store, doc: &str, section: &str, detail: Option<&Value>)
     }
     let stated = || stated(rec).map(|s| s.text);
     let mut sentences: Vec<String> = match read {
-        Some(detail) => added_sentences(detail),
+        Some(detail) => str_list(&detail["addedSentences"]),
         None => stated().collect(),
     };
     sentences.retain(|s| s.chars().any(char::is_alphanumeric));
@@ -1046,31 +1077,6 @@ fn staged_quotes(v: &Value, doc: &str, section: &str, out: &mut Vec<String>) {
     }
 }
 
-// A line as prose: the markdown prefix (quote marker, bullet, ordered number) stripped;
-// empty for a heading, a fence, or a line without a letter or digit.
-fn prose_text(line: &str) -> String {
-    let t = line.trim();
-    if t.starts_with('#') || t.starts_with("```") || t.starts_with("~~~") {
-        return String::new();
-    }
-    let mut t = t;
-    loop {
-        let before = t;
-        t = t.trim_start_matches(['>', '-', '*', '+', '|']).trim_start();
-        let digits = t.chars().take_while(char::is_ascii_digit).count();
-        if digits > 0 && t[digits..].starts_with(['.', ')']) {
-            t = t[digits + 1..].trim_start();
-        }
-        if t == before {
-            break;
-        }
-    }
-    if !t.chars().any(char::is_alphanumeric) {
-        return String::new();
-    }
-    t.to_string()
-}
-
 // The diff a section's records carry, folded: (added lines still in the body, removed
 // lines). None when no record carries line lists (a record written before they did).
 pub fn section_diff(store: &Store, doc: &str, section: &str) -> Option<(Vec<String>, Vec<String>)> {
@@ -1088,7 +1094,7 @@ pub(crate) fn dirty_detail_lines(d: &Value) -> Option<(Vec<String>, Vec<String>)
 // records carry them. One without a letter or digit states nothing.
 pub fn section_added_sentences(store: &Store, doc: &str, section: &str) -> Vec<String> {
     let detail = section_dirty_detail(store, doc, section);
-    let mut sentences = detail.map(|d| added_sentences(&d)).unwrap_or_default();
+    let mut sentences = detail.map_or(Vec::new(), |d| str_list(&d["addedSentences"]));
     sentences.retain(|s| s.chars().any(char::is_alphanumeric));
     sentences
 }

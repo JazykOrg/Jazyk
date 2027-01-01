@@ -2,26 +2,23 @@ use super::*;
 
 // ---- the pair degree cap ----
 
-// One broad statement picked by twelve created requirements. Every partner
-// shares the Gateway entity and two content tokens with the hub (`reject` and
-// one word of its own from the hub's list) and only `reject` with the other
-// partners, so the hub is each partner's sole neighbor: twelve pairs on one
-// requirement, eleven at score 3 and `req:p12` at score 4.
-// Two words each, since the verb every partner would otherwise repeat is the
-// gateway's boilerplate and counts for nothing (reconciler.md#pairs).
+// One broad statement picked by twelve created requirements. Every partner shares the
+// Gateway entity and two content tokens with the hub, and none with the other partners, so
+// the hub is each partner's sole neighbor: twelve pairs on one requirement. Eleven partners
+// add one word of their own, so they score the same. The hub says all of `req:p12`.
 pub(crate) const HUB_WORDS: [&str; 12] = [
     "drops expired tokens",
-    "logs refusals",
-    "alerts operators",
-    "counts failures",
-    "throttles clients",
-    "audits sessions",
-    "blocks replays",
-    "signs receipts",
-    "rotates keys",
-    "caches verdicts",
-    "purges entries",
-    "reports",
+    "logs refusals daily",
+    "alerts operators hourly",
+    "counts failures weekly",
+    "throttles clients gently",
+    "audits sessions yearly",
+    "blocks replays silently",
+    "signs receipts digitally",
+    "rotates keys monthly",
+    "caches verdicts briefly",
+    "purges entries nightly",
+    "rejects reports and metrics",
 ];
 
 pub(crate) fn fanned_store() -> Store {
@@ -44,11 +41,7 @@ pub(crate) fn fanned_store() -> Store {
     );
     for (i, w) in HUB_WORDS.iter().enumerate() {
         let id = format!("req:p{:02}", i + 1);
-        let statement = if i + 1 == 12 {
-            "The gateway rejects reports and metrics.".to_string()
-        } else {
-            format!("The gateway {}.", w)
-        };
+        let statement = format!("The gateway {}.", w);
         s.graph.requirements.insert(id.clone(), req(&statement));
         let mut batch = store::RecordBatch::new(5);
         batch.push(0, store::CHANGE_REQ_CREATED, &id, "section", Value::Null);
@@ -158,7 +151,7 @@ fn a_requirement_picked_by_twelve_opens_eight_and_waits_four() {
         "{:?}",
         plan.waiting.keys().collect::<Vec<_>>()
     );
-    // The score-4 pair opens ahead of the score-3 ones whatever its id says.
+    // The closest pair opens ahead of the others whatever its id says.
     assert!(open.contains(&pair_id("req:p12").as_str()), "{:?}", open);
     for p in ["req:p01", "req:p07"] {
         assert!(open.contains(&pair_id(p).as_str()), "{:?}", open);
@@ -168,7 +161,7 @@ fn a_requirement_picked_by_twelve_opens_eight_and_waits_four() {
             .waiting
             .get(&pair_id(p))
             .unwrap_or_else(|| panic!("{} waits", p));
-        assert_eq!(w.score, 3);
+        assert_eq!(w.score, 64);
         assert_eq!(w.full, vec!["req:hub".to_string()]);
         assert_eq!(w.cause.generation, 5);
     }
@@ -186,7 +179,7 @@ fn a_requirement_picked_by_twelve_opens_eight_and_waits_four() {
     assert!(
         g.hints
             .iter()
-            .any(|h| h == "score 3; req:hub: 4 pair(s) waiting, req:p01: none waiting"),
+            .any(|h| h == "score 64; req:hub: 4 pair(s) waiting, req:p01: none waiting"),
         "{:?}",
         g.hints
     );
@@ -196,7 +189,7 @@ fn a_requirement_picked_by_twelve_opens_eight_and_waits_four() {
         .find(|g| g.id == pair_id("req:p12"))
         .unwrap();
     assert!(
-        g12.hints.iter().any(|h| h.starts_with("score 4;")),
+        g12.hints.iter().any(|h| h.starts_with("score 100;")),
         "{:?}",
         g12.hints
     );
@@ -215,6 +208,95 @@ fn a_requirement_picked_by_twelve_opens_eight_and_waits_four() {
     assert!(text.contains("waiting under the cap"), "{}", text);
     assert!(text.contains("req:hub hold(s) 8 open pairs"), "{}", text);
     assert!(b.summary_line().contains("4 pair(s) waiting under the cap"));
+}
+
+// A close pair is mandatory and a looser one optional, unless a finding ties it. The looser
+// one neither counts for the verdict nor holds a restructuring, and its batch comes last.
+// Mirrors docs/compiler/reconciler.md#pairs.
+#[test]
+fn a_looser_pair_is_optional_and_holds_nothing() {
+    let mut s = Store::default();
+    for (id, name) in [("ent:till", "Till"), ("ent:drawer", "Drawer")] {
+        let named = Entity {
+            name: name.into(),
+            ..Default::default()
+        };
+        s.graph.entities.insert(id.into(), named);
+    }
+    let both = ["ent:till", "ent:drawer"];
+    for (id, statement) in [
+        ("req:a", "Refunds close within seven days."),
+        ("req:b", "Refunds close within nine days."),
+        ("req:c", "Cashiers count coins nightly."),
+        ("req:d", "Coins roll nightly into paper sleeves."),
+    ] {
+        let named = match id {
+            "req:a" | "req:b" => &both[..1],
+            _ => &both[1..],
+        };
+        s.graph.requirements.insert(
+            id.into(),
+            Requirement {
+                statement: statement.into(),
+                entities: named.iter().map(|e| e.to_string()).collect(),
+                ..Default::default()
+            },
+        );
+        let mut batch = store::RecordBatch::new(5);
+        batch.push(0, store::CHANGE_REQ_CREATED, id, "section", Value::Null);
+        for r in batch.records() {
+            s.status.record_change(r.clone());
+        }
+    }
+    s.status.generation = 5;
+    let (close, loose) = ("g:rejudge-pair:req:a~req:b", "g:rejudge-pair:req:c~req:d");
+    let board = |s: &Store| {
+        let project = crate::board::tests::project_for(s);
+        crate::board::Board::derive(s, &project, &crate::board::tests::control_auto())
+    };
+    let b = board(&s);
+    let mandatory = |b: &crate::board::Board, id: &str| b.goal(id).map(|g| g.mandatory);
+    assert_eq!(mandatory(&b, close), Some(true));
+    assert_eq!(mandatory(&b, loose), Some(false));
+    let pairs = b.batches.iter().filter(|b| b.goals[0].contains("pair"));
+    let pairs: Vec<_> = pairs.map(|b| b.goals.join(" ")).collect();
+    assert_eq!(pairs, [close, loose]);
+    // A finding on the looser pair makes its judgment due.
+    let found = json!({"rule": "contradiction", "severity": "error", "lifecycle": "open",
+        "subjects": ["req:c", "req:d"], "message": "Both cannot hold."});
+    let found: Diagnostic = serde_json::from_value(found).unwrap();
+    s.graph.diagnostics.insert("diag:c-1".into(), found);
+    assert_eq!(mandatory(&board(&s), loose), Some(true));
+}
+
+// A pair that an older build parked leaves the board once it is no candidate any more.
+// Mirrors docs/compiler/reconciler.md#parked-and-failed.
+#[test]
+fn a_parked_pair_leaves_with_its_finding() {
+    let mut s = fanned_store();
+    let parked = |partner: &str| -> Goal {
+        Goal {
+            id: pair_id(partner),
+            kind: "rejudge-pair".into(),
+            class: "compile".into(),
+            mandatory: true,
+            target: pair_target("req:hub", partner),
+            state: GoalState::Parked,
+            ..Default::default()
+        }
+    };
+    s.status.parked = vec![parked("req:p11").into(), parked("req:gone").into()];
+    let apart = Requirement {
+        statement: "Nobody reads this.".into(),
+        entities: vec!["ent:gw".into()],
+        ..Default::default()
+    };
+    s.graph.requirements.insert("req:gone".into(), apart);
+    let project = crate::board::tests::project_for(&s);
+    let b = crate::board::Board::derive(&s, &project, &crate::board::tests::control_auto());
+    let held = b.goal(&pair_id("req:p11")).map(|g| g.state.clone());
+    assert!(matches!(held, Some(GoalState::Parked)), "{held:?}");
+    assert!(b.goal(&pair_id("req:gone")).is_none());
 }
 
 // (c) A pinned pair opens even when its side is saturated: an open contradiction

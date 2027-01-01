@@ -82,7 +82,7 @@ fn settle_pairs_lands_the_accepted_entries_and_reports_the_refused_one() {
 #[test]
 fn settle_pairs_carried_by_reuses_a_one_sided_contradiction() {
     let mut t = pair_session();
-    t.snapshot.graph.diagnostics.insert(
+    t.snapshot_mut().graph.diagnostics.insert(
         "diag:contradiction-5".into(),
         Diagnostic {
             goal: None,
@@ -131,7 +131,7 @@ fn an_open_question_about_the_text_carries_a_contradiction() {
         severity: "info".into(),
         ..open_diag(crate::trace::QUESTION, &[subject])
     };
-    let held = &mut t.snapshot.graph.diagnostics;
+    let held = &mut t.snapshot_mut().graph.diagnostics;
     held.insert("diag:question-1".into(), asked("shop.md#/shop/cart"));
     held.insert("diag:question-2".into(), asked("shop.md#/shop/orders"));
     let refused = claim(&mut t, "diag:question-2").unwrap_err();
@@ -150,7 +150,7 @@ fn an_open_question_about_the_text_carries_a_contradiction() {
     assert!(t.staged.is_empty() && t.staged_diags.is_empty());
 
     let mut t = pair_session();
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .diagnostics
         .insert("diag:question-1".into(), asked("shop.md"));
@@ -163,7 +163,7 @@ fn an_open_question_about_the_text_carries_a_contradiction() {
 #[test]
 fn settle_pairs_lets_a_standing_contradiction_carry_the_verdict() {
     let mut t = pair_session();
-    t.snapshot.graph.diagnostics.insert(
+    t.snapshot_mut().graph.diagnostics.insert(
         "diag:contradiction-3".into(),
         Diagnostic {
             goal: None,
@@ -207,7 +207,7 @@ fn settle_pairs_duplicate_resolved_and_the_per_entry_guard() {
     // A duplicate across documents is the filing case; the same-document case
     // is a delete and is refused below.
     if let Some(src) = t
-        .snapshot
+        .snapshot_mut()
         .graph
         .requirements
         .get_mut("req:a")
@@ -215,7 +215,7 @@ fn settle_pairs_duplicate_resolved_and_the_per_entry_guard() {
     {
         src.doc = "other.md".into();
     }
-    t.snapshot.graph.diagnostics.insert(
+    t.snapshot_mut().graph.diagnostics.insert(
         "diag:contradiction-7".into(),
         Diagnostic {
             goal: None,

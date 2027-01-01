@@ -386,9 +386,9 @@ pub fn spawn_control_watcher(st: SharedState) {
                     s.push_str(&names.join(""));
                 }
             }
-            if let Ok(work) = crate::open_work::list(out) {
+            if let Ok(work) = crate::open_work::active(out) {
                 for r in work {
-                    s.push_str(&format!("{}:{};", r.receipt.id, r.active()));
+                    s.push_str(&format!("{};", r.receipt.id));
                 }
             }
             s

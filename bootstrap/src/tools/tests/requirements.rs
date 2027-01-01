@@ -290,7 +290,7 @@ fn update_requirement_takes_an_empty_statement_as_unchanged_and_rejects_a_bad_ca
 // A requirement with an edge, in a session that revises it.
 fn session_with_an_edge() -> ToolSession {
     let mut t = session();
-    let g = &mut t.snapshot.graph;
+    let g = &mut t.snapshot_mut().graph;
     g.entities.insert("ent:cart".into(), plain("Cart"));
     let edge = ReqEdge {
         a: "ent:cart".into(),
@@ -367,7 +367,7 @@ fn an_empty_edge_list_takes_the_edges_off_unless_the_call_is_filled_in() {
 #[test]
 fn a_second_revision_sees_the_first() {
     let mut t = session_with_an_edge();
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:line".into(), plain("Line"));
@@ -504,7 +504,7 @@ fn update_requirement_reanchors_with_section_and_quote() {
 // into lowercase never end a sentence; an opener after the period does.
 #[test]
 fn sentence_count_ignores_dots_in_names_and_abbreviations() {
-    let n = ToolSession::sentence_count;
+    let n = |text: &str| crate::md::split_sentences(text).len();
     assert_eq!(n("The definition fits customer.md verbatim."), 1);
     assert_eq!(
         n("Order is a separate concept (the area vs. its member), so it stands."),

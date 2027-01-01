@@ -194,7 +194,8 @@ Jazyk keeps one marked section in the project's `AGENTS.md`:
 ```
 
 Immediately after the opening marker, a Markdown comment identifies Jazyk as
-the writer and names the config opt-out. The remaining text is the shared
+the writer, says that its updates are committed like any file, and names the config
+opt-out. The remaining text is the shared
 [main policy template](../compiler/goals/prompts/conversation/agent-main.md.mustache), rendered
 with the project's document sets and [who owns their documents](../compiler/authority.md). MCP, ACP, and Cloud use the same policy.
 [Workflow skills](./agent-workflows.md) carry procedures loaded on demand.
@@ -211,6 +212,11 @@ Active `begin_*` packages and tool gates supply the current scope and evidence.
   appended. An existing section is refreshed only when its text differs.
 - Working commands check on every start, including MCP server startup. Deleting
   the file or section does not opt out. The next check restores it.
+- A start in a linked git worktree writes nothing. Somebody works on a branch there, and an
+  edit nobody made would sit in their change. The main checkout gets the update, and the
+  worktrees follow once it is committed. In a project with hundreds of worktrees, agents once
+  took the same update back more than two hundred times in five days. `jazyk init`,
+  `jazyk setup agents-md`, and a write to `jazyk.toml` write it in a linked worktree as well.
 - Read-only commands (`status`, `explain`, `preview`, `query`) never write it.
 - Writes are atomic. Everything outside the markers stays byte for byte,
   including line endings. Each change prints one line on standard error, e.g.

@@ -383,6 +383,16 @@ pub(super) fn referrers_scan(store: &Store, id: &str) -> Vec<String> {
     out
 }
 
+// Where the walks of a target start. A scope root's cone walks downward from every
+// parentless entity in the scope, which has no ancestor to visit.
+fn seeds(store: &Store, target: &str) -> Vec<String> {
+    match (scope_target(target), goals::pair_members(target)) {
+        (Some(s), _) => scope_root(store, s),
+        (None, Some((a, b))) => vec![a.to_string(), b.to_string()],
+        (None, None) => vec![target.to_string()],
+    }
+}
+
 pub fn cone(store: &Store, target: &str) -> Cone {
     cone_with(store, &Refs::build(store), target)
 }
@@ -391,15 +401,8 @@ pub fn cone(store: &Store, target: &str) -> Cone {
 // derivation. Mirrors docs/compiler/reconciler.md#cones.
 pub fn cone_with(store: &Store, refs: &Refs, target: &str) -> Cone {
     let mut nodes: BTreeSet<String> = BTreeSet::new();
-    // A scope root's cone walks downward from every parentless entity in the scope.
-    // Readiness applies the GC cone blockers separately. A parentless entity has no
-    // ancestor to visit.
     let scope = scope_target(target);
-    let seeds: Vec<String> = match (scope, goals::pair_members(target)) {
-        (Some(s), _) => scope_root(store, s),
-        (None, Some((a, b))) => vec![a.to_string(), b.to_string()],
-        (None, None) => vec![target.to_string()],
-    };
+    let seeds = seeds(store, target);
     // Each walk keeps its own visited set: a node another seed or the other direction
     // reached still contributes its own direction's references here.
     let mut down: BTreeSet<String> = BTreeSet::new();
@@ -462,4 +465,130 @@ pub fn cone_with(store: &Store, refs: &Refs, target: &str) -> Cone {
         sections,
         docs,
     }
+}
+
+// What the cones of many targets hold. Each reference has a number and its neighbors are
+// read from the store once, so a walk compares no text. It holds the keys of `cone_with`.
+// Mirrors docs/compiler/reconciler.md#cones.
+pub(super) struct Reach<'a> {
+    store: &'a Store,
+    refs: &'a Refs,
+    numbers: std::collections::HashMap<String, u32>,
+    names: Vec<String>,
+    // By number, and by step.
+    neighbors: Vec<[Option<std::rc::Rc<[u32]>>; 3]>,
+}
+
+#[derive(Clone, Copy)]
+enum Step {
+    Up,
+    Down,
+    // The sections that anchor a node, and the documents holding them.
+    Beside,
+}
+
+// Which numbers a walk met.
+#[derive(Default)]
+struct Met(Vec<bool>);
+
+impl Met {
+    fn first(&mut self, number: u32) -> bool {
+        let at = number as usize;
+        if at >= self.0.len() {
+            self.0.resize((at + 1).next_power_of_two(), false);
+        }
+        !std::mem::replace(&mut self.0[at], true)
+    }
+}
+
+impl<'a> Reach<'a> {
+    pub(super) fn new(store: &'a Store, refs: &'a Refs) -> Reach<'a> {
+        Reach {
+            store,
+            refs,
+            numbers: Default::default(),
+            names: Vec::new(),
+            neighbors: Vec::new(),
+        }
+    }
+
+    pub(super) fn number(&mut self, name: &str) -> u32 {
+        if let Some(number) = self.numbers.get(name) {
+            return *number;
+        }
+        let number = self.names.len() as u32;
+        self.names.push(name.to_string());
+        self.neighbors.push([None, None, None]);
+        self.numbers.insert(name.to_string(), number);
+        number
+    }
+
+    fn next(&mut self, step: Step, number: u32) -> std::rc::Rc<[u32]> {
+        if let Some(list) = &self.neighbors[number as usize][step as usize] {
+            return list.clone();
+        }
+        let name = self.names[number as usize].clone();
+        let names = match step {
+            Step::Up => referents(self.store, &name),
+            Step::Down => referrers(self.store, self.refs, &name),
+            Step::Beside => anchors(self.store, &name),
+        };
+        let mut list: Vec<u32> = names.iter().map(|name| self.number(name)).collect();
+        list.sort_unstable();
+        list.dedup();
+        let list: std::rc::Rc<[u32]> = list.into();
+        self.neighbors[number as usize][step as usize] = Some(list.clone());
+        list
+    }
+
+    // The numbers of every key the cone of a target holds.
+    pub(super) fn held(&mut self, target: &str) -> Vec<u32> {
+        let seeds = seeds(self.store, target);
+        let seeds: Vec<u32> = seeds.iter().map(|seed| self.number(seed)).collect();
+        let steps: &[Step] = match scope_target(target) {
+            Some(_) => &[Step::Down],
+            None => &[Step::Up, Step::Down],
+        };
+        let (mut held, mut out) = (Met::default(), Vec::new());
+        for step in steps {
+            let mut met = Met::default();
+            let mut frontier: Vec<u32> = seeds.clone();
+            frontier.retain(|seed| met.first(*seed));
+            while let Some(number) = frontier.pop() {
+                if held.first(number) {
+                    out.push(number);
+                }
+                let next = self.next(*step, number);
+                frontier.extend(next.iter().filter(|number| met.first(**number)));
+            }
+        }
+        for at in 0..out.len() {
+            let beside = self.next(Step::Beside, out[at]);
+            out.extend(beside.iter().filter(|number| held.first(**number)));
+        }
+        out
+    }
+
+    #[cfg(test)]
+    pub(super) fn name(&self, number: u32) -> &str {
+        &self.names[number as usize]
+    }
+}
+
+// The sections that anchor one node and the documents holding them.
+fn anchors(store: &Store, id: &str) -> Vec<String> {
+    let mut sections: BTreeSet<String> = BTreeSet::new();
+    if id.contains('#') {
+        sections.insert(id.to_string());
+    }
+    let place = |s: &crate::model::SourceRef| format!("{}#{}", s.doc, s.section);
+    if let Some(e) = store.graph.entities.get(id) {
+        sections.extend(e.mentions.iter().map(place));
+    }
+    if let Some(r) = store.graph.requirements.get(id) {
+        sections.extend(r.sources.iter().map(place));
+    }
+    let docs = sections.iter().filter_map(|s| split_section_ref(s));
+    let docs: Vec<String> = docs.map(|(doc, _)| doc).collect();
+    sections.into_iter().chain(docs).collect()
 }

@@ -5,35 +5,38 @@ use super::*;
 // The persisted ledger-stale record on the subject, else the latest record that
 // explains the disagreement, else the ledger comparison at the current generation.
 pub(super) fn ledger_cause(store: &Store, subject: &str) -> Cause {
-    store
-        .status
-        .changes
-        .iter()
-        .filter(|c| c.kind == CHANGE_LEDGER_STALE && c.subject == subject)
-        .max_by_key(|c| (c.generation, c.mutation))
-        .map(|c| c.cause())
-        .or_else(|| {
-            store
-                .status
-                .changes
-                .iter()
-                .filter(|c| {
-                    c.subject == subject
-                        && matches!(
-                            c.kind.as_str(),
-                            store::CHANGE_REQ_CREATED
-                                | store::CHANGE_REQ_REVISED
-                                | store::CHANGE_ENTITY
-                        )
-                })
-                .max_by_key(|c| (c.generation, c.mutation))
-                .map(|c| c.cause())
-        })
-        .unwrap_or(Cause {
-            generation: store.status.generation,
-            mutation: 0,
-            via: "ledger".into(),
-        })
+    let found = match store::ScopeIndex::of(store) {
+        Some(ix) => ix.ledger_causes(store).get(subject).cloned(),
+        None => ledger_causes(store).remove(subject),
+    };
+    found.unwrap_or(Cause {
+        generation: store.status.generation,
+        mutation: 0,
+        via: "ledger".into(),
+    })
+}
+
+// Each subject a ledger goal can name to the record that explains it.
+pub(crate) fn ledger_causes(store: &Store) -> std::collections::HashMap<String, Cause> {
+    let mut latest = std::collections::HashMap::<&str, (bool, u64, usize, &ChangeRecord)>::new();
+    for c in &store.status.changes {
+        let stale = c.kind == CHANGE_LEDGER_STALE;
+        let explains = matches!(
+            c.kind.as_str(),
+            store::CHANGE_REQ_CREATED | store::CHANGE_REQ_REVISED | store::CHANGE_ENTITY
+        );
+        if !stale && !explains {
+            continue;
+        }
+        let rank = (stale, c.generation, c.mutation, c);
+        let entry = latest.entry(c.subject.as_str()).or_insert(rank);
+        if (stale, c.generation, c.mutation) >= (entry.0, entry.1, entry.2) {
+            *entry = rank;
+        }
+    }
+    (latest.into_iter())
+        .map(|(subject, (.., c))| (subject.to_string(), c.cause()))
+        .collect()
 }
 
 // A ledger kind's gate reads the landed ledger, never the changeset: the claim is

@@ -1,5 +1,6 @@
 // What the commits of a conversation take in while other changes wait.
 // Mirrors docs/compiler/graph.md#the-documents-a-commit-takes-in.
+use super::follow_ups::refused;
 use super::graph_edits::call;
 use super::lifecycle::{served, TALK};
 use super::*;
@@ -223,6 +224,40 @@ fn a_graph_edit_takes_in_what_it_quotes() {
     // It read nothing, so both sections still wait.
     let v = site.call("goals", json!({}));
     assert_eq!(v["counts"]["by_kind"]["reconcile-section"], 2, "{v}");
+}
+
+// A serving for the compiler alone keeps to a part as well. It once left the argument out of
+// its answer and opened text that the agent had not asked for.
+// Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
+#[test]
+fn a_compile_serving_keeps_to_a_part() {
+    let site = Site::compiled("intake-worker");
+    let bridge = BridgeFlags {
+        ephemeral: true,
+        ..Default::default()
+    };
+    let modes = vec!["compile".to_string()];
+    let (project, out) = (site.project.clone(), site.project.out.clone());
+    let worker = McpServer::with_bridge(project, out, modes, false, bridge);
+    site.write("docs/shop.md", &SHOP.replace("shows", "lists"));
+    site.write("docs/orders.md", &ORDERS.replace(HELD, PAID));
+    let held = site.stated(HELD);
+
+    let v = refused(&worker, "begin_goals", json!({"select": ["nowhere.md"]}));
+    assert_eq!(v["error"]["rule"], "unknown-selection", "{v}");
+    let v = call(&worker, "begin_goals", json!({"select": ["orders.md"]}));
+    let goals = v["goals"].as_array().unwrap();
+    assert_eq!(goals.len(), 1, "{v}");
+    assert_eq!(goals[0]["target"], HOLDS, "{v}");
+    let v = call(&worker, "done", revised(&held, HOLDS, PAID));
+    assert_eq!(v["committed"], true, "{v}");
+    assert!(v.get("verdict").is_none(), "{v}");
+    let next = v["next"]["note"].as_str().unwrap();
+    assert!(next.contains("1 section(s) elsewhere"), "{v}");
+    let v = call(&worker, "begin_goals", json!({"select": ["orders.md"]}));
+    assert!(v.get("batch").is_none() && v["next"].is_string(), "{v}");
+    let v = call(&worker, "begin_goals", json!({"select": []}));
+    assert_eq!(v["goals"][0]["target"], PAGE, "{v}");
 }
 
 // A sentence that moved belongs to both pages, so they go together.

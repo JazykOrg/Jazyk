@@ -1,5 +1,5 @@
 ---
-consumer: Persisted open-work refusal replies.
-purpose: Explain the specific repair while retaining staged work.
+consumer: The reply to a call of a serving whose open batch another session adopted, or somebody discarded.
+purpose: Say that the batch is gone from this serving, and how to go on.
 ---
-This work expired, closed, or belongs to a newer execution. Resume with your current owner receipt or explicitly adopt expired work. The staged changes remain persisted.
+Another session took this work over, or somebody closed it, so this batch is no longer open here. What you staged stays with the work, and open_work lists it. begin_goals opens other work.

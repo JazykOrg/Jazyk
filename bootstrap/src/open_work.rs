@@ -1,5 +1,7 @@
 //! Recoverable staged graph work. Runtime records, never committed project state.
-//! See docs/compiler/graph.md#commit-conflicts.
+//! See docs/compiler/graph.md#commit-conflicts and
+//! docs/compiler/jazyk-folder.md#open-changeset-records.
+use crate::model::Graph;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -37,6 +39,13 @@ pub struct Record {
     pub next_mutation_id: u64,
     #[serde(default)]
     pub call_groups: Vec<Vec<u64>>,
+    /// What each mutation touches, in their order.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub footprints: Vec<BTreeSet<String>>,
+    /// The file beside the events that holds what the batch opened with. Without one the
+    /// payload holds it: a host keeps one record per changeset, and so did earlier versions.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub opening: Option<String>,
     pub payload: Value,
     pub result: Value,
 }
@@ -44,13 +53,11 @@ impl Record {
     pub fn active(&self) -> bool {
         self.state == "open" && self.expires_at > crate::sys::now_unix()
     }
+    /// Whether the work is still open under this receipt. A lease that ran out refuses
+    /// nothing: whoever adopts the work changes its epoch.
     pub fn check(&self, receipt: &Receipt) -> Result<(), String> {
-        self.check_at(receipt, crate::sys::now_unix())
-    }
-    fn check_at(&self, receipt: &Receipt, now: u64) -> Result<(), String> {
         if self.version != 1
             || self.state != "open"
-            || self.expires_at <= now
             || self.receipt.epoch != receipt.epoch
             || self.receipt.owner != receipt.owner
         {
@@ -62,6 +69,29 @@ impl Record {
         }
         Ok(())
     }
+    /// Closed work keeps who had it and what became of it.
+    pub fn clear(&mut self) {
+        self.payload = Value::Null;
+        self.mutations.clear();
+        self.footprints.clear();
+        self.targets.clear();
+    }
+    /// Take mutations out by their IDs.
+    pub fn withdraw(&mut self, ids: &BTreeSet<u64>) {
+        let stays: Vec<bool> = (self.mutation_ids.iter())
+            .map(|id| !ids.contains(id))
+            .collect();
+        let keep = |at: &mut usize| {
+            *at += 1;
+            stays.get(*at - 1).copied().unwrap_or(true)
+        };
+        let (mut m, mut f, mut i) = (0, 0, 0);
+        self.mutations.retain(|_| keep(&mut m));
+        self.footprints.retain(|_| keep(&mut f));
+        self.mutation_ids.retain(|_| keep(&mut i));
+        self.call_groups
+            .retain(|group| !group.iter().any(|id| ids.contains(id)));
+    }
     pub fn summary(&self) -> Value {
         json!({"setId":self.identity["setId"],"workId":self.receipt.id,"epoch":self.receipt.epoch,"identity":self.identity,
             "batch":self.batch,"goals":self.goals,"snapshotGeneration":self.snapshot_generation,
@@ -69,6 +99,9 @@ impl Record {
             "state":if self.state=="open" && !self.active(){"expired"}else{&self.state},"targets":self.targets})
     }
 }
+
+// What the batch found when it opened, beside its events.
+const OPENING: &str = "opening.json";
 
 fn dir(out: &Path) -> PathBuf {
     out.join("local/open")
@@ -151,7 +184,7 @@ impl Lock {
 pub fn read(out: &Path, id: &str) -> Result<Record, String> {
     let p = path(out, id)?;
     #[cfg(not(target_arch = "wasm32"))]
-    if crate::vfs::is_scoped() && crate::hosted::has_execution() {
+    if keeps_one_record() {
         let store = crate::hosted::records::store()?;
         let meta = store
             .meta(crate::hosted::records::Stream::OpenWork, &key(out, id))?
@@ -316,7 +349,10 @@ pub(crate) fn renew_native_lease(
         return Err("open-work-heartbeat-stopped".into());
     }
     let heartbeat_at = crate::sys::now_unix();
-    record.check_at(receipt, heartbeat_at)?;
+    record.check(receipt)?;
+    if record.expires_at <= heartbeat_at {
+        return Err("open-work-expired: the next call of the owner renews it".into());
+    }
     let expires_at = heartbeat_at + crate::limits::OPEN_WORK_TTL_SECS;
     if expires_at <= record.expires_at {
         return Ok(());
@@ -337,6 +373,46 @@ pub(crate) fn renew_native_lease(
     Ok(())
 }
 
+/// A host keeps one record per changeset. Everywhere else the opening has its own file.
+pub fn keeps_one_record() -> bool {
+    #[cfg(not(target_arch = "wasm32"))]
+    return crate::vfs::is_scoped() && crate::hosted::has_execution();
+    #[cfg(target_arch = "wasm32")]
+    false
+}
+
+/// Write what the batch found when it opened. The record names the file from its next event
+/// on, so an interrupted write leaves the earlier record as it was.
+pub fn save_opening(
+    out: &Path,
+    record: &mut Record,
+    opening: &impl Serialize,
+) -> Result<(), String> {
+    let bytes = serde_json::to_vec(opening).map_err(|e| e.to_string())?;
+    crate::store::write_atomic(&path(out, &record.receipt.id)?.join(OPENING), &bytes)
+        .map_err(|e| e.to_string())?;
+    record.opening = Some(OPENING.into());
+    Ok(())
+}
+
+/// What the batch found when it opened, when its record has a file for it.
+pub fn read_opening<T: serde::de::DeserializeOwned>(
+    out: &Path,
+    record: &Record,
+) -> Result<Option<T>, String> {
+    let Some(name) = &record.opening else {
+        return Ok(None);
+    };
+    if name != OPENING {
+        return Err(format!("open-work-corrupt: unknown opening file `{name}`"));
+    }
+    let bytes = crate::vfs::read(path(out, &record.receipt.id)?.join(OPENING))
+        .map_err(|e| format!("open-work-corrupt: {OPENING}: {e}"))?;
+    serde_json::from_slice(&bytes)
+        .map(Some)
+        .map_err(|e| format!("open-work-corrupt: {OPENING}: {e}"))
+}
+
 /// Caller holds the metadata lock. Hosted compare-and-append is atomic across hosts.
 pub fn save(out: &Path, record: &mut Record, expected: Option<u64>) -> Result<(), String> {
     let p = path(out, &record.receipt.id)?;
@@ -353,7 +429,7 @@ pub fn save(out: &Path, record: &mut Record, expected: Option<u64>) -> Result<()
         .expires_at
         .saturating_sub(crate::limits::OPEN_WORK_TTL_SECS);
     #[cfg(not(target_arch = "wasm32"))]
-    if crate::vfs::is_scoped() && crate::hosted::has_execution() {
+    if keeps_one_record() {
         let result = crate::hosted::records::store()?.compare_open_work(
             &key(out, &record.receipt.id),
             expected,
@@ -385,40 +461,20 @@ pub fn save(out: &Path, record: &mut Record, expected: Option<u64>) -> Result<()
         crate::vfs::append_line(audit_dir.join("open-work.jsonl"), &audit.to_string())
             .map_err(|e| e.to_string())?;
     }
+    let closed = record.state != "open";
+    if closed {
+        record.opening = None;
+    }
     let mut bytes = serde_json::to_vec(record).map_err(|e| e.to_string())?;
     bytes.push(b'\n');
     let events = p.join("events.jsonl");
-    #[cfg(not(target_arch = "wasm32"))]
-    if cfg!(windows) && expected.is_none() && !crate::vfs::is_scoped() {
-        crate::store::write_atomic(&events, &bytes).map_err(|e| e.to_string())?;
-    } else if !crate::vfs::is_scoped() {
-        use std::io::{Seek, SeekFrom, Write};
-        let mut f = std::fs::OpenOptions::new()
-            .read(true)
-            .write(true)
-            .create(true)
-            .truncate(false)
-            .open(&events)
-            .map_err(|e| e.to_string())?;
-        let size = f.metadata().map_err(|e| e.to_string())?.len();
-        let complete = complete_event_boundary(&mut f, size).map_err(|e| e.to_string())?;
-        if complete != size {
-            f.set_len(complete).map_err(|e| e.to_string())?;
-        }
-        f.seek(SeekFrom::Start(complete))
-            .map_err(|e| e.to_string())?;
-        f.write_all(&bytes)
-            .and_then(|()| f.sync_all())
-            .map_err(|e| e.to_string())?;
-    } else {
-        crate::vfs::append(&events, &bytes).map_err(|e| e.to_string())?;
-    }
-    #[cfg(target_arch = "wasm32")]
-    crate::vfs::append(&events, &bytes).map_err(|e| e.to_string())?;
-    if record.state != "open" {
-        // Explicit close removes uncommitted payload history. The lifecycle journal
-        // keeps identity-only receipts and the graph journal keeps committed changes.
-        crate::store::write_atomic(&events, &bytes).map_err(|e| e.to_string())?;
+    // Explicit close removes uncommitted payload history. The lifecycle journal keeps
+    // identity-only receipts and the graph journal keeps committed changes. A long log
+    // ends the same way, because only its last event is read.
+    let whole = closed || log_is_long(&events);
+    append_event(&events, &bytes, expected.is_none() || whole)?;
+    if closed {
+        let _ = crate::vfs::remove_file(p.join(OPENING));
     }
     // Events are authoritative; a stale projection is harmless after a crash.
     if let Err(error) = crate::store::write_atomic(
@@ -430,7 +486,7 @@ pub fn save(out: &Path, record: &mut Record, expected: Option<u64>) -> Result<()
     #[cfg(unix)]
     if !crate::vfs::is_scoped() {
         std::fs::File::open(&p)
-            .and_then(|f| f.sync_all())
+            .and_then(|f| crate::store::sync_file(&f))
             .map_err(|e| e.to_string())?;
     }
 
@@ -439,9 +495,95 @@ pub fn save(out: &Path, record: &mut Record, expected: Option<u64>) -> Result<()
     Ok(())
 }
 
+// An in-memory log is copied for every append, so there the last event alone is kept.
+fn log_is_long(events: &Path) -> bool {
+    #[cfg(not(target_arch = "wasm32"))]
+    if !crate::vfs::is_scoped() {
+        return std::fs::metadata(events)
+            .is_ok_and(|m| m.len() > crate::limits::OPEN_WORK_LOG_BYTES);
+    }
+    let _ = events;
+    true
+}
+
+// `whole` puts the event in the place of the log.
+fn append_event(events: &Path, event: &[u8], whole: bool) -> Result<(), String> {
+    if whole {
+        return crate::store::write_atomic(events, event).map_err(|e| e.to_string());
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    if !crate::vfs::is_scoped() {
+        use std::io::{Seek, SeekFrom, Write};
+        let append = || -> std::io::Result<()> {
+            let mut f = std::fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create(true)
+                .truncate(false)
+                .open(events)?;
+            let size = f.metadata()?.len();
+            let complete = complete_event_boundary(&mut f, size)?;
+            if complete != size {
+                f.set_len(complete)?;
+            }
+            f.seek(SeekFrom::Start(complete))?;
+            f.write_all(event)?;
+            crate::store::sync_file(&f)
+        };
+        return append().map_err(|e| e.to_string());
+    }
+    crate::vfs::append(events, event).map_err(|e| e.to_string())
+}
+
+/// The work that somebody holds now. A changeset nobody wrote or renewed for as long as a
+/// lease lasts is not read at all.
+pub fn active(out: &Path) -> Result<Vec<Record>, String> {
+    let mut records = match keeps_one_record() {
+        true => list(out)?,
+        false => (ids(out)?.iter())
+            .filter(|id| !lease_ran_out(&dir(out).join(id)))
+            .map(|id| read(out, id))
+            .collect::<Result<_, _>>()?,
+    };
+    records.retain(Record::active);
+    Ok(records)
+}
+
+// Whether the files of the work alone say that its lease ran out. An in-memory tree keeps
+// no time that says so.
+fn lease_ran_out(work_dir: &Path) -> bool {
+    #[cfg(not(target_arch = "wasm32"))]
+    if !crate::vfs::is_scoped() {
+        let written = |name: &str| std::fs::metadata(work_dir.join(name))?.modified();
+        let old = |at: std::time::SystemTime| {
+            let age = std::time::SystemTime::now().duration_since(at);
+            age.is_ok_and(|age| age.as_secs() > crate::limits::OPEN_WORK_TTL_SECS)
+        };
+        return written("events.jsonl").is_ok_and(old) && written("lease.json").map_or(true, old);
+    }
+    let _ = work_dir;
+    false
+}
+
+// The changesets that have a folder here, in order.
+pub(crate) fn ids(out: &Path) -> Result<Vec<String>, String> {
+    let mut ids = Vec::new();
+    if !crate::vfs::exists(&dir(out)) {
+        return Ok(ids);
+    }
+    for entry in crate::vfs::read_dir(dir(out)).map_err(|e| e.to_string())? {
+        let entry = entry.map_err(|e| e.to_string())?;
+        if crate::vfs::is_dir(&entry.path()) {
+            ids.push(entry.file_name().to_string_lossy().to_string());
+        }
+    }
+    ids.sort();
+    Ok(ids)
+}
+
 pub fn list(out: &Path) -> Result<Vec<Record>, String> {
     #[cfg(not(target_arch = "wasm32"))]
-    if crate::vfs::is_scoped() && crate::hosted::has_execution() {
+    if keeps_one_record() {
         let prefix = format!("{}:", crate::model::hash_hex(&out.to_string_lossy()));
         return crate::hosted::records::store()?
             .keys(crate::hosted::records::Stream::OpenWork)?
@@ -453,21 +595,27 @@ pub fn list(out: &Path) -> Result<Vec<Record>, String> {
             })
             .collect();
     }
-    let mut records = Vec::new();
-    if !crate::vfs::exists(&dir(out)) {
-        return Ok(records);
-    }
-    for entry in crate::vfs::read_dir(dir(out)).map_err(|e| e.to_string())? {
-        let entry = entry.map_err(|e| e.to_string())?;
-        if crate::vfs::is_dir(&entry.path()) {
-            records.push(read(out, &entry.file_name().to_string_lossy())?);
-        }
-    }
-    records.sort_by(|a, b| a.receipt.id.cmp(&b.receipt.id));
-    Ok(records)
+    ids(out)?.iter().map(|id| read(out, id)).collect()
 }
 
-pub fn create(out: &Path, owner: &str, identity: Value, payload: Value) -> Result<Record, String> {
+/// A changeset before its first event.
+pub struct New<'a> {
+    pub owner: &'a str,
+    pub identity: Value,
+    pub batch: String,
+    /// The generation of the store the batch read.
+    pub generation: u64,
+    pub payload: Value,
+}
+
+/// Persist a changeset under a fresh ID. `opening` is what its batch found, unless the
+/// payload holds that too.
+pub fn create(
+    out: &Path,
+    new: New,
+    opening: Option<&impl Serialize>,
+    graph: &Graph,
+) -> Result<Record, String> {
     let mut entropy = [0u8; 16];
     getrandom::fill(&mut entropy).map_err(|e| e.to_string())?;
     let id = format!(
@@ -478,27 +626,17 @@ pub fn create(out: &Path, owner: &str, identity: Value, payload: Value) -> Resul
             .collect::<String>()
     );
     let now = crate::sys::now_unix();
-    let session = &payload["session"];
     let mut r = Record {
         version: 1,
         receipt: Receipt {
             id,
             epoch: 1,
-            owner: owner.into(),
+            owner: new.owner.into(),
         },
-        identity,
-        batch: payload["id"].as_str().unwrap_or_default().into(),
-        goals: session["scope"]["goals"]
-            .as_array()
-            .map(|a| {
-                a.iter()
-                    .filter_map(|g| g["id"].as_str().map(String::from))
-                    .collect()
-            })
-            .unwrap_or_default(),
-        snapshot_generation: session["snapshot"]["status"]["generation"]
-            .as_u64()
-            .unwrap_or(0),
+        identity: new.identity,
+        batch: new.batch,
+        goals: Vec::new(),
+        snapshot_generation: new.generation,
         created_at: now,
         last_activity: now,
         heartbeat_at: now,
@@ -510,15 +648,20 @@ pub fn create(out: &Path, owner: &str, identity: Value, payload: Value) -> Resul
         mutation_ids: Vec::new(),
         next_mutation_id: 0,
         call_groups: Vec::new(),
-        payload,
+        footprints: Vec::new(),
+        opening: None,
+        payload: new.payload,
         result: Value::Null,
     };
-    update_targets(&mut r);
+    update_targets(&mut r, graph);
     let opening_dir = path(out, &r.receipt.id)?;
     if crate::vfs::exists(&opening_dir) {
         return Err("open-work identity collision".into());
     }
-    if let Err(error) = save(out, &mut r, None) {
+    let saved = opening
+        .map_or(Ok(()), |opening| save_opening(out, &mut r, opening))
+        .and_then(|()| save(out, &mut r, None));
+    if let Err(error) = saved {
         // A failed initial save must leave no partial record for discovery to read.
         crate::vfs::remove_dir_all(&opening_dir).ok();
         return Err(error);
@@ -526,29 +669,33 @@ pub fn create(out: &Path, owner: &str, identity: Value, payload: Value) -> Resul
     Ok(r)
 }
 
-pub fn update_targets(r: &mut Record) {
+/// Take the staged mutations and the goals out of the payload, and note what each new
+/// mutation touches in the graph its batch read.
+pub fn update_targets(r: &mut Record, graph: &Graph) {
     let next = r.payload["session"]["staged"]
         .as_array()
         .cloned()
         .unwrap_or_default();
     let mut used = BTreeSet::new();
     let mut ids = Vec::new();
+    let mut footprints = Vec::new();
     let mut group = Vec::new();
     for mutation in &next {
         let old =
             r.mutations.iter().enumerate().find(|(i, m)| {
                 !used.contains(i) && *m == mutation && r.mutation_ids.get(*i).is_some()
             });
-        let id = if let Some((i, _)) = old {
+        let (id, footprint) = if let Some((i, _)) = old {
             used.insert(i);
-            r.mutation_ids[i]
+            (r.mutation_ids[i], r.footprints.get(i).cloned())
         } else {
             let id = r.next_mutation_id;
             r.next_mutation_id += 1;
             group.push(id);
-            id
+            (id, None)
         };
         ids.push(id);
+        footprints.push(footprint.unwrap_or_else(|| mutation_targets(mutation, graph)));
     }
     r.call_groups
         .iter_mut()
@@ -559,11 +706,8 @@ pub fn update_targets(r: &mut Record) {
     }
     r.mutation_ids = ids;
     r.mutations = next;
-    r.targets = r
-        .mutations
-        .iter()
-        .flat_map(|m| mutation_targets(m, &r.payload["session"]["snapshot"]["graph"]))
-        .collect();
+    r.targets = footprints.iter().flatten().cloned().collect();
+    r.footprints = footprints;
     r.goals = r.payload["goals"]
         .as_array()
         .map(|a| {
@@ -600,16 +744,34 @@ pub fn targets(m: &Value) -> Vec<String> {
     out
 }
 
-fn mutation_targets(m: &Value, graph: &Value) -> BTreeSet<String> {
-    let mut touched: BTreeSet<_> = targets(m).into_iter().collect();
-    fn refers(v: &Value, id: &str) -> bool {
-        match v {
-            Value::String(s) => s == id,
-            Value::Array(a) => a.iter().any(|v| refers(v, id)),
-            Value::Object(m) => m.values().any(|v| refers(v, id)),
-            _ => false,
+fn refers(v: &Value, id: &str) -> bool {
+    match v {
+        Value::String(s) => s == id,
+        Value::Array(a) => a.iter().any(|v| refers(v, id)),
+        Value::Object(m) => m.values().any(|v| refers(v, id)),
+        _ => false,
+    }
+}
+
+// The nodes of one kind that name `id` anywhere. A node whose text does not hold the quoted
+// id is not read into fields.
+fn add_referrers<'a, T: Serialize + 'a>(
+    nodes: impl Iterator<Item = (&'a String, &'a T)>,
+    id: &str,
+    touched: &mut BTreeSet<String>,
+) {
+    let quoted = Value::from(id).to_string();
+    for (node, value) in nodes {
+        let text = serde_json::to_string(value).unwrap_or_default();
+        let names = |text: &str| serde_json::from_str(text).is_ok_and(|v: Value| refers(&v, id));
+        if text.contains(&quoted) && names(&text) {
+            touched.insert(node.clone());
         }
     }
+}
+
+fn mutation_targets(m: &Value, graph: &Graph) -> BTreeSet<String> {
+    let mut touched: BTreeSet<_> = targets(m).into_iter().collect();
     if m["op"].as_str().is_some_and(|op| {
         op.starts_with("delete_")
             || matches!(
@@ -618,27 +780,33 @@ fn mutation_targets(m: &Value, graph: &Value) -> BTreeSet<String> {
             )
     }) {
         if let Some(id) = m["absorb"].as_str().or_else(|| m["id"].as_str()) {
-            for kind in [
-                "entities",
-                "requirements",
-                "criteria",
-                "views",
-                "diagnostics",
-            ] {
-                if let Some(nodes) = graph[kind].as_object() {
-                    for (node, value) in nodes {
-                        if refers(value, id) {
-                            touched.insert(node.clone());
-                        }
-                    }
-                }
-            }
+            add_referrers(graph.entities.iter(), id, &mut touched);
+            add_referrers(graph.requirements.iter(), id, &mut touched);
+            add_referrers(graph.criteria.iter(), id, &mut touched);
+            add_referrers(graph.views.iter(), id, &mut touched);
+            add_referrers(graph.diagnostics.iter(), id, &mut touched);
         }
     }
     touched
 }
 
+// What one mutation of a record touches. An earlier version kept the graph instead.
+fn footprint(r: &Record, at: usize) -> BTreeSet<String> {
+    r.footprints.get(at).cloned().unwrap_or_else(|| {
+        let graph = &r.payload["session"]["snapshot"]["graph"];
+        let graph = Graph::deserialize(graph).unwrap_or_default();
+        mutation_targets(&r.mutations[at], &graph)
+    })
+}
+
+/// The other work that touches what this changeset touches.
 pub fn warnings(out: &Path, mine: &Record) -> Result<Vec<Value>, String> {
+    let others: Vec<Record> = (active(out)?.into_iter())
+        .filter(|r| r.receipt.id != mine.receipt.id && !r.targets.is_empty())
+        .collect();
+    if others.is_empty() {
+        return Ok(Vec::new());
+    }
     let redirects = crate::store::Store::committed_redirects(out);
     let canon = |targets: &BTreeSet<String>| {
         targets
@@ -647,8 +815,11 @@ pub fn warnings(out: &Path, mine: &Record) -> Result<Vec<Value>, String> {
             .collect::<BTreeSet<_>>()
     };
     let mine_targets = canon(&mine.targets);
-    Ok(list(out)?.into_iter().filter(|r|r.receipt.id!=mine.receipt.id && r.active() && !canon(&r.targets).is_disjoint(&mine_targets)).map(|r|{
-        let mutations:Vec<_>=r.mutations.iter().filter(|m|!canon(&mutation_targets(m,&r.payload["session"]["snapshot"]["graph"])).is_disjoint(&mine_targets)).collect();
+    let overlaps = others
+        .into_iter()
+        .filter(|r| !canon(&r.targets).is_disjoint(&mine_targets));
+    Ok(overlaps.map(|r|{
+        let mutations:Vec<_>=(0..r.mutations.len()).filter(|i|!canon(&footprint(&r,*i)).is_disjoint(&mine_targets)).map(|i|&r.mutations[i]).collect();
         json!({"work":r.summary(),"mutations":mutations,"message":include_str!(concat!(env!("OUT_DIR"),"/payloads/goals/prompts/session/open-work-warning.md"))})
     }).collect())
 }

@@ -396,12 +396,14 @@ impl Store {
         // The scorer's inputs, computed once for the whole pass and only when a
         // created or revised record needs them (docs/compiler/reconciler.md#pairs).
         let scoring: std::cell::OnceCell<PairScoring> = std::cell::OnceCell::new();
+        let scope = ReadScope::within(self);
         let alive: Vec<bool> = self
             .status
             .changes
             .iter()
             .map(|c| self.record_stands(c, &scoring))
             .collect();
+        drop(scope);
         let mut i = 0;
         self.status.changes.retain(|_| {
             let keep = alive[i];

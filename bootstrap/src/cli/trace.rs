@@ -59,12 +59,12 @@ pub(super) fn from_root(root: &Path, cwd: &Path, typed: &str) -> String {
     format!("{inside}{rest}")
 }
 
-fn say(v: &Value) {
+pub(super) fn say(v: &Value) {
     println!("{}", serde_json::to_string_pretty(v).unwrap_or_default());
 }
 
 // A call that did nothing: what is wrong, and the exit code of a usage error.
-fn refused(error: &Value, opts: &Options, code: i32) -> i32 {
+pub(super) fn refused(error: &Value, opts: &Options, code: i32) -> i32 {
     if opts.json {
         say(error);
     } else {
@@ -317,8 +317,7 @@ fn background_text(v: &Value) -> String {
     out
 }
 
-// What the change wrote and the graph has not read, with who can read it: this process
-// cannot do it in the session of the agent that calls it.
+// What the change wrote and the graph has not read, with both ways to read it.
 // Mirrors docs/frontends/cli.md#jazyk-sync.
 fn unread_text(v: &Value) -> String {
     let mut sections = joined(&v["sections"]);
@@ -334,8 +333,10 @@ fn unread_text(v: &Value) -> String {
     let set = set.map_or(String::new(), |id| format!(" --set {id}"));
     format!(
         "not in the graph yet: {sections}\n  \
-         an agent reads them itself with begin_goals {call} on the jazyk MCP server\n  \
-         jazyk compile --select change{set} starts a model session that does\n"
+         an agent reads them itself: jazyk call begin_goals {}, or begin_goals on the jazyk \
+         MCP server\n  \
+         jazyk compile --select change{set} starts a model session that does\n",
+        word(&call.to_string())
     )
 }
 
@@ -780,25 +781,40 @@ pub fn run_trace(paths: &[String], opts: &Options) -> i32 {
     })
 }
 
+// The arguments that a file holds. `-` is standard input.
+pub(super) fn read_args(cwd: &Path, file: &str) -> Result<Map<String, Value>, String> {
+    let text = match file {
+        "-" => std::io::read_to_string(std::io::stdin()),
+        _ => std::fs::read_to_string(cwd.join(file)),
+    };
+    let text = text.map_err(|e| format!("cannot read --input {file}: {e}"))?;
+    parse_args(&text).map_err(|e| format!("--input {file}: {e}"))
+}
+
+// Arguments as JSON or YAML. YAML reads most JSON, but not each escape that a JSON writer
+// uses, so JSON goes first.
+pub(super) fn parse_args(text: &str) -> Result<Map<String, Value>, String> {
+    let value = serde_json::from_str::<Value>(text).or_else(|json| {
+        let yaml = serde_norway::from_str::<Value>(text);
+        yaml.map_err(|yaml| match text.trim_start().starts_with('{') {
+            true => json.to_string(),
+            false => yaml.to_string(),
+        })
+    })?;
+    match value {
+        Value::Object(fields) => Ok(fields),
+        Value::Null => Ok(Map::new()),
+        _ => Err("it holds no mapping of arguments".into()),
+    }
+}
+
 // The arguments of a `sync`: the ones of a file, and the ones of the options after them.
 // Mirrors docs/frontends/cli.md#jazyk-sync.
 fn sync_args(here: &Here, opts: &Options) -> Result<Value, String> {
-    let mut args = Map::new();
-    if let Some(file) = &opts.input {
-        let text = if file == "-" {
-            std::io::read_to_string(std::io::stdin()).map_err(|e| e.to_string())
-        } else {
-            std::fs::read_to_string(here.cwd.join(file)).map_err(|e| e.to_string())
-        }
-        .map_err(|e| format!("cannot read --input {file}: {e}"))?;
-        let value: Value =
-            serde_norway::from_str(&text).map_err(|e| format!("--input {file}: {e}"))?;
-        match value {
-            Value::Object(fields) => args = fields,
-            Value::Null => {}
-            _ => return Err(format!("--input {file} holds no mapping of arguments")),
-        }
-    }
+    let mut args = match &opts.input {
+        Some(file) => read_args(&here.cwd, file)?,
+        None => Map::new(),
+    };
     let mut add = |key: &str, items: Vec<Value>| {
         if items.is_empty() {
             return;

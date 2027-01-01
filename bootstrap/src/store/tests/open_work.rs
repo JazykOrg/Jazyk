@@ -54,7 +54,7 @@ fn stale_changesets_merge_fields_and_overwrites_keep_prior_attribution() {
     let base = s.clone();
     let mut stale = s.clone();
     let commit = |name: &str| Commit {
-        base: Some(Box::new(base.clone())),
+        base: Some(std::sync::Arc::new(base.clone())),
         actor: Some(json!({"workerId":name})),
         ..Commit::session(Vec::new(), 1, None)
     };
@@ -260,7 +260,7 @@ fn disjoint_alias_additions_do_not_report_overwriting_the_other_writer() {
     let base = seed.clone();
     let mut other = seed.clone();
     let commit = Commit {
-        base: Some(Box::new(base)),
+        base: Some(std::sync::Arc::new(base)),
         ..Commit::session(Vec::new(), 1, None)
     };
     seed.apply(
@@ -326,7 +326,7 @@ fn concurrent_diagram_edits_audit_authored_query_and_suppression_fields() {
     let base = s.clone();
     let mut stale = base.clone();
     let commit = Commit {
-        base: Some(Box::new(base.clone())),
+        base: Some(std::sync::Arc::new(base.clone())),
         ..Commit::session(Vec::new(), 1, None)
     };
     let patch = |patch: serde_json::Value| {
@@ -371,7 +371,7 @@ fn concurrent_diagram_edits_audit_authored_query_and_suppression_fields() {
     let mut first = current.clone();
     let mut second = current;
     let commit = Commit {
-        base: Some(Box::new(base)),
+        base: Some(std::sync::Arc::new(base)),
         ..Commit::session(Vec::new(), 2, None)
     };
     first.apply(vec![patch(json!({"query":{"scope":"internal"}}))], &commit);
@@ -395,7 +395,7 @@ fn concurrent_diagram_edits_audit_authored_query_and_suppression_fields() {
     decision["ruleVersion"] = json!(1);
     decision["reason"] = json!("First human rationale");
     let commit = Commit {
-        base: Some(Box::new(base)),
+        base: Some(std::sync::Arc::new(base)),
         ..Commit::session(Vec::new(), 3, None)
     };
     first.apply(

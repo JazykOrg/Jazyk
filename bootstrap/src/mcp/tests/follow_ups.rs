@@ -794,6 +794,22 @@ fn an_argument_nobody_knows_is_named() {
     );
     let v = call(&server, "sync", json!({"link": []}));
     assert_eq!(v["rejected"][0]["item"], "link", "{v}");
+
+    // Every other tool answers without it.
+    cart(&server);
+    let v = call(
+        &server,
+        "search",
+        json!({"query": "Cart", "limit": 3, "kind": ""}),
+    );
+    assert_eq!(v["hits"][0]["id"], "ent:cart", "{v}");
+    assert_eq!(v["ignoredArguments"]["given"], json!(["limit"]), "{v}");
+    let known = v["ignoredArguments"]["known"].to_string();
+    assert!(known.contains("queries"), "{v}");
+    let v = call(&server, "search", json!({"query": "Cart", "kind": ""}));
+    assert!(v.get("ignoredArguments").is_none(), "{v}");
+    let v = refused(&server, "get_entity", json!({"entity": "ent:cart"}));
+    assert_eq!(v["ignoredArguments"]["given"], json!(["entity"]), "{v}");
     crate::vfs::remove_dir_all(dir).unwrap();
 }
 

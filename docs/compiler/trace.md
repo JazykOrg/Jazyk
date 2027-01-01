@@ -160,9 +160,14 @@ tree did.
   commits, staged and unstaged edits, and untracked files that are not ignored.
 - The default branch is `origin/HEAD`. When it is not set, it is the first of
   `origin/main`, `origin/master`, `main`, and `master` that exists.
+- The same branch on this machine is the base when the work left it later than the
+  remote one. A project that merges on one machine and pushes rarely had a remote that was
+  thousands of commits behind, and its agents named a `base` in every call.
 - On the default branch itself the change is the commits that are not pushed yet and the
-  uncommitted edits. Without an upstream it is the uncommitted edits. A commit ends such a
-  change, so an empty one carries a note that `base` looks further back.
+  uncommitted edits. Without an upstream it is the uncommitted edits. So it is when more
+  than twenty commits followed the upstream, a merge counted as one: they are no single
+  piece of work. A commit ends such a change, so an empty one carries a note that `base`
+  looks further back.
 - Before the first commit everything is the change.
 - `base` names another base, e.g. the target branch in CI.
 - Git has 30 seconds for each question about the change, because a busy machine is slow.

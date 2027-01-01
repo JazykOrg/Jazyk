@@ -306,8 +306,9 @@ midway stages neither the grouping nor any reparent).
   `non-normative` requires the `note`; a placeholder note (`<nil>`, `none`, `n/a`)
   counts as absent. `non-normative` is rejected for a section that already yielded a
   requirement, in the store or in this session's own staged work: the mark and the
-  statement contradict each other, and the statement is the evidence. The rejection
-  names the statements and asks for `covered`. A repeated call for the same section
+  statement contradict each other, and the statement is the evidence. One that this
+  session deletes is no evidence. The rejection names the statements and asks for
+  `covered`. A repeated call for the same section
   within one session replaces the earlier mark: a changeset carries at most one
   coverage mark per section. For prose, a `covered` claim requires a requirement
   or criterion sourced from that section. The `done` gate enforces it
@@ -436,7 +437,8 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
 - `mark_goal_done({goal, justification, evidence?})`: claim one goal of the batch
   resolved. `justification` is mandatory and concise, one or two sentences of why the
   goal is complete; the journal records it and `jazyk ripple` shows it beside each
-  step. The serving validates the claim against the goal kind's gate when staged and
+  step. A longer one refuses nothing. The journal keeps its first 600 characters. The
+  serving validates the claim against the goal kind's gate when staged and
   again at commit, and rejects a false one with the gate named (each gate is stated on
   the kind's page under `goals/`). The ledger kinds read the landed ledger, never the
   changeset: a [`bind`](./goals/bind.md#gate) claim needs a current row recorded by
@@ -1124,6 +1126,11 @@ supplies empty values for fields it means to omit.
   off when no other field of the call is empty. Beside another empty field it is a
   filled-in blank: the stored edges stay, and the reply's `note` says so. An empty `value`
   for the field `edges`, in `edit_fact` or in the `facts` of an option, takes them off too.
+- An argument that a tool does not know changes nothing. A serving answers the call without it,
+  and the reply names it: `ignoredArguments` has the `given` ones and the `known` ones of the
+  tool. An agent once asked a serving for its own change with an argument this serving did not
+  take, and got a batch of unrelated work without a word. The [loop tools](#loop-tools) have
+  their own rule.
 - A field also answers to the name another reply or entry gives it: `anchor` for the `id` of
   `place_anchor` and `orphan_anchor`, as in `alignmentProposals`, and `coverage` for the
   `state` of `set_coverage`, as in [an entry for a section](#an-entry-for-a-section). When
@@ -1170,8 +1177,10 @@ The named errors a caller meets beyond the gates:
 - `batch-required`: a write tool, goal tool, `done`, or `abandon_goals` without
   `batch` on a serving with several open batches; the error lists the open ids
   ([the control plane over MCP](../frontends/mcp.md#the-control-plane-over-mcp)).
-- `open-work-owner`: the work expired or ownership changed. Resume with the current
-  receipt or adopt expired work explicitly. Staged data remains persisted.
+- `open-work-owner`: another session adopted the work, or somebody closed it. The serving
+  forgets its batch, and `begin_goals` opens other work. Staged data remains persisted
+  with the work. An expired lease alone refuses nothing
+  ([recoverable changesets](../frontends/mcp.md#recoverable-changesets)).
 - A ledger `record_*` retains its row-conflict guards. Staged graph `done` reports
   field overwrites as successful commit data, not a conflict refusal.
 - `store-busy`: the commit lock stayed held past `STORE_LOCK_WAIT`; nothing changed,

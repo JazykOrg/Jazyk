@@ -8,6 +8,7 @@ use std::path::PathBuf;
 mod build;
 #[cfg(test)]
 mod build_tests;
+mod call;
 mod control;
 #[cfg(test)]
 mod control_tests;
@@ -21,6 +22,7 @@ mod tests;
 mod trace;
 
 pub use build::{run_check, run_compile, run_watch};
+pub use call::run_call;
 pub use control::{run_answer, run_monitor, run_ratify, run_release, run_spend};
 pub(crate) use init::{init_scaffold, INIT_TOML};
 pub use init::{run_acp_install, run_gui, run_init, run_sets};
@@ -126,6 +128,8 @@ pub struct Options {
     pub undo: bool,
     // `jazyk follow-ups --strict` (docs/frontends/cli.md#strict-check).
     pub strict: bool,
+    // `jazyk call`: the open batch a call works on (docs/frontends/cli.md#jazyk-call).
+    pub work: Option<String>,
 }
 
 // Resolve the project (walking up to jazyk.toml, or ad hoc with explicit paths), the LLM

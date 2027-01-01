@@ -76,6 +76,7 @@ class PairRanking(unittest.TestCase):
 
     def evaluate(self, **kwargs):
         return self.cli("evaluate", "--labels", str(self.labels), "--seconds-per-pair", "30",
+                        "--score-cut", "4", "--score-cut", "8",
                         "--budget", "2", "--budget", "3", "--budget", "20", **kwargs)
 
     def test_recall_and_time_at_matched_budgets(self):
@@ -124,6 +125,7 @@ class PairRanking(unittest.TestCase):
         reordered = self.cli("sample", *options)
         self.assertNotEqual(original["snapshot_sha256"], snapshot)
         self.assertEqual(reordered, {**original, "snapshot_sha256": snapshot})
+        self.assertEqual(self.cli("sample", "--per-stratum", "1")["score_cuts"], [50, 75])
 
     def test_order_uses_frozen_ranking_fields_only(self):
         first = self.evaluate()

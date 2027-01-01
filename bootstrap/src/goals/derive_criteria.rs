@@ -13,15 +13,15 @@ pub fn asks_for_answer(rule: &str, prompt: &Option<DiagnosticPrompt>) -> bool {
         || (prompt.is_some() && matches!(rule, "contradiction" | "decision" | "ambiguity"))
 }
 
-// Whether an open question names the requirement: the condition the open-question
-// verdict stands on, and what keeps the goal from deriving for it again.
+// What an open question names, requirements among it: the condition the open-question
+// verdict stands on, and what keeps the goal from deriving for them again.
 // Mirrors docs/compiler/goals/derive-criteria.md#created-when.
-pub fn awaits_answer(store: &Store, rid: &str) -> bool {
-    store.graph.diagnostics.values().any(|d| {
-        d.lifecycle == "open"
-            && asks_for_answer(&d.rule, &d.prompt)
-            && d.subjects.iter().any(|s| store.resolve_id(s) == rid)
-    })
+fn awaiting_answers(store: &Store) -> BTreeSet<&str> {
+    let asking = store.graph.diagnostics.values();
+    asking
+        .filter(|d| d.lifecycle == "open" && asks_for_answer(&d.rule, &d.prompt))
+        .flat_map(|d| d.subjects.iter().map(|s| store.resolve_id(s)))
+        .collect()
 }
 
 pub fn criteria_owed(
@@ -29,6 +29,7 @@ pub fn criteria_owed(
     gs: &GenSettings,
 ) -> BTreeMap<String, Vec<(String, &'static str)>> {
     let settled = crate::trace::settled(store, gs);
+    let awaiting = awaiting_answers(store);
     let mut out: BTreeMap<String, Vec<(String, &'static str)>> = BTreeMap::new();
     for (rid, r) in &store.graph.requirements {
         // Nothing will bind it (docs/compiler/trace.md#what-a-link-settles).
@@ -44,7 +45,7 @@ pub fn criteria_owed(
         }
         let crits = store.criteria_of(rid);
         let reason = if crits.is_empty() {
-            if awaits_answer(store, rid) {
+            if awaiting.contains(rid.as_str()) {
                 continue;
             }
             "none"
@@ -80,6 +81,15 @@ impl GoalKind for DeriveCriteria {
             return Vec::new();
         }
         let mut out = Vec::new();
+        // The last record of each subject, with its place among all of them.
+        let mut last: BTreeMap<&str, ((u64, usize, usize), &ChangeRecord)> = BTreeMap::new();
+        for (n, c) in store.status.changes.iter().enumerate() {
+            let at = (c.generation, c.mutation, n);
+            let of = last.entry(c.subject.as_str()).or_insert((at, c));
+            if of.0 <= at {
+                *of = (at, c);
+            }
+        }
         for (entity, reqs) in criteria_owed(store, gen) {
             let none = reqs.iter().filter(|(_, why)| *why == "none").count();
             let revised = reqs.len() - none;
@@ -145,13 +155,10 @@ impl GoalKind for DeriveCriteria {
                 ))
                 .into(),
             );
-            let cause = store
-                .status
-                .changes
-                .iter()
-                .filter(|c| reqs.iter().any(|(rid, _)| c.subject == *rid))
-                .max_by_key(|c| (c.generation, c.mutation))
-                .map(|c| c.cause());
+            let cause = (reqs.iter())
+                .filter_map(|(rid, _)| last.get(rid.as_str()))
+                .max_by_key(|(at, _)| *at)
+                .map(|(_, c)| c.cause());
             out.push(build_goal(
                 self,
                 &entity,

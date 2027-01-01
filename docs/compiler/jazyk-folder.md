@@ -626,18 +626,31 @@ until their area disappears. Rendering files remain under derived output.
 
 ## Open changeset records
 
-`local/open/<work-id>/manifest.yaml` projects the latest full event, including the
-owner epoch, opening generation, heartbeat and expiry. `events.jsonl` records
-accepted staged calls and lifecycle events. `local/journal/open-work.jsonl` records
-the lifecycle audit. Runtime snapshots remain local. These
-records never enter Git or source/delivery exports. Expiry unlocks work and never
-deletes it. Explicit discard removes staged payload and retains a small lifecycle
-audit receipt.
+`local/open/<work-id>/` holds one open changeset:
 
-A fresh MCP opening persists one full event at sequence `0`. It carries the
-receipt, opening snapshot and staged state. Resume restores ownership from the
-event receipt. Later accepted staged calls append full events. Work with no
+- `opening.json` holds what the batch found when it opened: the store it read, the goals
+  that were open, and the opening reply. It is written once, before the first event.
+- `events.jsonl` records accepted staged calls and lifecycle events. An event carries the
+  receipt, the batch, its staged mutations, and the nodes each mutation touches. It does
+  not repeat the opening.
+- `lease.json` holds the last heartbeat.
+- `manifest.yaml` projects the latest event, including the owner epoch, opening
+  generation, heartbeat and expiry.
+
+`local/journal/open-work.jsonl` records the lifecycle audit. Runtime snapshots remain
+local. These records never enter Git or source/delivery exports. Expiry unlocks work and
+never deletes it. Explicit discard removes staged payload and retains a small lifecycle
+audit receipt. A commit does the same. Both remove `opening.json`.
+
+A fresh MCP opening persists one event at sequence `0`. It carries the receipt and the
+staged state. Resume restores ownership from the event receipt, and the store the batch
+read from `opening.json`. Later accepted staged calls append events. Work with no
 staged targets has no overlap warnings or conflict notices.
+
+The cost of a staged call follows the batch, not the project: the store of a large
+project is written when the batch opens and never again. The log keeps its earlier events
+until it is longer than `OPEN_WORK_LOG_BYTES`. The next event then takes the place of the
+whole log.
 
 Native local appends flush the event file before returning. Unix also flushes
 the containing directory. On Windows, the first event and atomic replacements
@@ -651,23 +664,29 @@ no complete event or the latest complete event is invalid. A published graph
 journal receipt takes precedence over an open event when commit recovery confirms
 publication.
 
+A search for active work opens no changeset whose log and lease are both older than the
+time a lease lasts. Nobody can hold that one.
+
 A periodic native local heartbeat atomically replaces `lease.json` under the
-open-work metadata lock. It records the full event's sequence and owner epoch
-with the heartbeat and expiry timestamps. The heartbeat leaves the full event
+open-work metadata lock. It records the event's sequence and owner epoch
+with the heartbeat and expiry timestamps. The heartbeat leaves the event
 sequence, last activity, staged mutations, manifest and lifecycle audit unchanged.
 It requires an active receipt with the current owner and epoch. Lock contention
 defers renewal to the next scheduled heartbeat, which checks cancellation and
-ownership again. An expired receipt cannot be renewed by a heartbeat.
+ownership again. An expired receipt cannot be renewed by a heartbeat. The next call of
+its owner renews it, as long as nobody adopted or closed the work.
 
 Readers apply a lease only to open work whose latest complete event has the same
 sequence and epoch. The lease must extend expiry with a valid heartbeat timestamp.
-Missing, malformed or stale leases leave the full event's timestamps in effect.
-Readers ignore temporary files from interrupted lease writes. A full event
+Missing, malformed or stale leases leave the event's timestamps in effect.
+Readers ignore temporary files from interrupted lease writes. An event
 supersedes the lease, including during adoption or close.
 
-The full event format stays compatible with older readers. Older processes see
-expiry from full events alone. Coordinate a restart of all native local processes
-serving the same document set when switching to or from compact leases.
+Each event of an earlier version carries its opening too. Such work stays readable. Its
+next save writes `opening.json`, and the events from there on leave it out. An earlier version
+lists work of this one and respects its locks, and cannot resume or adopt it. Older
+processes see expiry from events alone. Coordinate a restart of all native local
+processes serving the same document set when switching to or from compact leases.
 
 ## Obsolete requirement fields
 

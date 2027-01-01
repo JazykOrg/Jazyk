@@ -266,9 +266,9 @@ a source `quote` changed in substance, normalized text and not punctuation, no l
 matches its hash):
 
 - candidates are requirements sharing an entity with it,
-- each is scored by overlapping content tokens (statement tokens minus stop words and
+- each is compared by its content tokens: the statement's tokens minus stop words and
   the shared entities' own name tokens, reduced to crude stems, so "reverses" meets
-  "reverse" and "sorting" meets "sort") plus the count of shared entities. The stop
+  "reverse" and "sorting" meets "sort". The stop
   words are the function words (articles, prepositions, pronouns, auxiliaries,
   quantifiers such as `their`, `has`, `once`, `every`, `within`), and a token under
   three letters drops unless it is a number, since a five-document handbook once
@@ -281,28 +281,36 @@ matches its hash):
   groups of `abstract-entity`) and the lookalike name tokens of
   [`dedupe-candidates`](./goals/dedupe-candidates.md#the-lookalike-score) stop at the suffix stage,
   because their stems ride in goal changes and remembered lookalike scores,
-- neighbors sharing at least two content tokens qualify, and so do neighbors sharing
-  at least two entities and one content token: a restatement built from the same
+- a pair shares at least two content tokens, or at least two entities and one content
+  token: a restatement built from the same
   entities can share every noun and few other words, because the shared names leave
   the token pool, but two entities alone are what every statement of one page shares
   (Payment and Order sit together in each payment rule), and a same-entity
   restatement with no word in common is review-entity's catch. It reads the entity's
   statements whole and merges equivalent requirements while preserving their sources.
+- the score of a pair starts with its shared part: the weight of the tokens both
+  statements carry, in percent of the weight of all tokens of the lighter statement. A
+  rare word says more than a common one. A token that `c` of the `n` requirements carry
+  weighs `1 + log2(n) - log2(c)`, both logarithms rounded down: one more each time its
+  count halves. Whole steps keep the weights while a few requirements come or go. In a
+  small project how often a word occurs says little, so `n` counts as at least 1000. Two
+  shared entities beside the hub below add 10: their names left the tokens, and a glossary
+  entry that restates a rule shares little else.
 - two transitions of one subject with different `from` or `to` never pair: they are
   siblings of one state machine, distinct by construction, and the machine's checks
   (`nondeterministic-transition`) judge their conflicts; six transition bullets of a
   hiring page once opened twenty-eight pairs, every one consistent.
 - a pair whose requirements both carry a `transition` with the same subject and the
-  same `from` and `to` qualifies on its own and scores two more: a restated transition
+  same `from` and `to` needs no shared token and scores 50 more: a restated transition
   is the likeliest duplicate (`expenses-1` against `expenses-15`, one sentence in the
   opening paragraph and one in the steps).
 - an intro-versus-steps restatement (both sourced in one document, one in its opening
-  section, the other in a later section) qualifies with one shared entity and one
-  shared content token, typically the verb stem, and scores one more: an opening
+  section, the other in a later section) needs one shared entity and one
+  shared content token, typically the verb stem, and scores 10 more: an opening
   paragraph summarizes the steps below it (`expenses-5` against `expenses-6` share
   `expense claim` and `file` and nothing else).
 - the graph's hub never counts as a shared entity: a pair whose only shared entity is
-  the hub counts no entity toward its score and qualifies on three shared content
+  the hub needs three shared content
   tokens, never two, and a pair sharing the hub plus one other entity counts that one
   entity, so it needs the two shared tokens like any single-entity pair. The hub is
   the entity co-referenced with the most other entities across requirements; a tie
@@ -310,16 +318,28 @@ matches its hash):
   pair goals with one real pair among them, and on a ten-document shop the hub plus
   Product qualified every stock, catalog, and order statement against each other with
   no word in common.
-- an entity's boilerplate never counts as a shared token: a content token carried by
+- an entity's boilerplate never counts as a shared token, nor as weight of a statement
+  in the pair: a content token carried by
   at least four of the statements naming the entity, and by at least half of them, is
   the wording every statement of that entity shares, not a sign that two of them say
   the same thing. The pair's shared entities each contribute their boilerplate, and
   the pair hint drops those words too. Six operation bullets of one user management
   page ("The user management system supports a `createUser` operation that ...",
   `deleteUser`, `passwordReset`, ...) once opened twenty-three pair goals on
-  `supports` and `operation` alone; with the boilerplate out, the two bullets about a
-  password still pair on `password`, and the rest derive nothing.
-- Best six by score.
+  `supports` and `operation` alone; with the boilerplate out, the two bullets that set a
+  new password still pair on `password`, and the rest derive nothing.
+- a pair scores at least 40 (`pair-score` in the
+  [registry](./graph.md#budgets-and-thresholds)), and a requirement picks its best three
+  (`pairs-picked`), ties by id. Two long statements on one topic share
+  a few words by chance. In a project of thirteen thousand requirements, two shared
+  tokens alone once opened 41000 pairs, and the first thousand of them judged were all
+  consistent.
+
+A pair is mandatory from a score of 50 (`pair-close-score`), and so is every sticky pair
+and every pair of a deleted subject below. A looser pair is optional. The
+[verdict](./compilation.md#convergence) counts it under `optional`, and it holds no
+[restructuring](#gc-gating). In this project's own compile about one of eight pairs from 50
+up was a repetition, and one of ninety below.
 
 The scorer's inputs over the whole graph (the hub, each entity's statement count and
 token counts, the requirements naming each entity, each requirement's content tokens)
@@ -347,22 +367,20 @@ A merge reuses a matching decision already recorded for the survivor and its
 neighbor. A judgment that only named the absorbed requirement cannot settle a
 pair with the survivor, even when both requirements had the same statement.
 
-The degree is capped. Each changed requirement picks six, but a broad statement is
-picked by many (on a sixteen-document corpus one requirement sat in forty pairs and a
-hundred and fifty sat in more than six, 1336 pairs over 418 requirements), and a pair
-session settles about eight. A requirement takes part in at most
+The degree is capped. Each requirement picks three, but a broad statement is
+picked by many (on a sixteen-document corpus one requirement once sat in forty pairs).
+A requirement takes part in at most
 `pairs-per-requirement` open pair goals at once, 8 in the
-[registry](./graph.md#budgets-and-thresholds): the count a pair session settles, so one
-requirement's open pairs fit one session in its locality, with room beside its own six
-picks for the pairs that picked it. The derivation places the pairs in one
+[registry](./graph.md#budgets-and-thresholds): its own three picks, and room
+for the pairs that picked it. The derivation places the pairs in one
 deterministic order and a pair opens when both sides have a slot:
 
 - Pinned pairs go first, in target order, and never wait: a pair an open
   `contradiction` or `duplicate-requirement` diagnostic ties (sticky), a pair a
   `node-deleted` finding derives for a surviving diagnostic subject, a pair the build
   parked. A pair blocked on a `goal-failed` diagnostic holds no slot: it is not open.
-- The rest follow by score, highest first, ties by target. The score is the neighbor
-  score above, the same from either side. A pair whose side already holds
+- The rest follow by score, highest first, ties by target. The score is
+  the same from either side. A pair whose side already holds
   `pairs-per-requirement` open pairs waits; it is no goal until a slot frees, and its
   finding stands.
 - A re-derivation after a commit opens the best waiting pairs into the slots the
@@ -389,8 +407,7 @@ judging B against A, so two changed requirements that neighbor each other derive
 goal, not two. The reach is lexical by design: a contradiction expressible only through
 concrete example values shares no tokens with its opposite and derives no pair.
 `review-entity` is the net for those; it sees the entity's whole statement set. A pair
-waiting under the cap is not one of those: it opens later, and the review waits for it
-like any open pair.
+waiting under the cap is not one of those: it opens later.
 
 Requirement pairs: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current.
 
@@ -466,7 +483,7 @@ tools.
 |---|---|---|---|---|---|
 | [`place-anchors`](./goals/place-anchors.md) | compile | 0 | M | document | `alignment-pending` |
 | [`reconcile-section`](./goals/reconcile-section.md) | compile | 1 | M | section | `section-dirty`, `anchor-stale`, `unprocessed` coverage |
-| [`rejudge-pair`](./goals/rejudge-pair.md) | compile | 2 | M | pair | `requirement-revised` (no current `pairs/` decision), sticky pairs, `node-deleted` |
+| [`rejudge-pair`](./goals/rejudge-pair.md) | compile | 2 | O→M | pair | `requirement-revised` (no current `pairs/` decision), sticky pairs, `node-deleted` |
 | [`review-entity`](./goals/review-entity.md) | compile | 2 | M | entity | `entity-changed` |
 | [`retrace`](./goals/retrace.md) | compile | 2 | M | node | `view-member-gone`, `node-deleted` |
 | [`conform-instance`](./goals/conform-instance.md) | compile | 2 | M | instance | `instance-changed` |
@@ -656,7 +673,7 @@ selected goals alone. Tier counts, link levels, alignment, and GC cones count on
 goals in the selection, so a dirty section outside it holds no selected goal. A goal
 outside the selection is never ready: its readiness reads `outside the selection` and
 it forms no batch. Its state does not change, so it is neither parked nor failed by the
-build. A session cap that parks the remaining work parks only selected goals.
+build. A build that stops early names only the selected goals it leaves open.
 
 In a [conversation](../frontends/mcp.md#a-part-of-the-documents) the goals outside the
 selection are off the board that its agent sees. The board says how many of them read a
@@ -671,7 +688,8 @@ target's [cone](#cones). Diagram reviews and ledger work hold no cone: they read
 structure and change none of it. Blocked compile goals do not count, a goal blocked on
 a `goal-failed` diagnostic included: a ratification proposal that a GC goal itself
 created must not hold its own cone, and a section the model could not reconcile is as
-settled as it will get. Changed text nobody asked for does not count either. Restructuring
+settled as it will get. Changed text nobody asked for does not count either, nor does an
+[optional pair](#pairs). Restructuring
 therefore always sees settled
 content: an entity is abstracted knowing every requirement this build gives it, never a
 stream of partial states. Nothing waits for a global phase: as each cone settles, its GC
@@ -738,7 +756,11 @@ still batch across compatible localities within the context budget:
 
 - document locality: `place-anchors` is one goal for the document; `reconcile-section`
   goals of one document batch in document order, adjacent sections together.
-- node locality: `rejudge-pair`, `review-entity`, `retrace`, and `conform-instance`
+- closeness: `rejudge-pair` goals batch in the order of their [score](#pairs), the closest
+  first, whatever entities they name. A batch holds mandatory pairs or optional ones,
+  never both. Most of the repetitions are among the closest pairs, so a run that
+  stops early has judged those.
+- node locality: `review-entity`, `retrace`, and `conform-instance`
   goals of the same kind whose targets share an entity, a requirement, or a view batch together, so a
   judgment sees the merges and diagnostics of its neighbors. Entities that share
   requirements or relationships form one group.
@@ -752,8 +774,8 @@ still batch across compatible localities within the context budget:
   has no groups, and the ledger goals batch per entity.
 
 A batch is labeled by the key most of its goals share (a document, an entity, a
-requirement), never by the representative of the locality group it was cut from: the
-group of every pair over two characters once labeled forty-one batches with a scene
+requirement), never by the representative of the locality group it was cut from: one
+such group once labeled forty-one batches with a scene
 none of them touched. The batch fills until the budget says stop. A locality group is
 where a batch starts, not where it must end: the document and ledger localities are walls (two documents
 never share a batch, nor two component subtrees; only a conversation
@@ -819,8 +841,10 @@ Batches are formed and started in one order:
   first. The age of a goal is the newest generation among its `cause` and its
   [change records](#change-records). A project with a backlog keeps up with current work
   before old debt, however few sessions a run has.
+- Batches of pairs keep the order of their scores. A batch of looser pairs never counts as
+  newer than a batch of closer ones.
 - Among batches of one age, the goals an earlier build parked, then the document's link
-  level, then the locality key.
+  level, then pairs before the rest, then the locality key.
 - Inside a batch, the sections of one document keep document order.
 - Generation keeps its leaf-first order
   ([order from relationships](../consumers/gen.md#order-from-relationships)), and
@@ -881,10 +905,11 @@ in `jazyk.toml`; the registry is built into the binary, and bumps are per node.
 The other escalations are states, not thresholds: a mandatory goal a session fails files
 a `goal-failed` diagnostic and holds convergence ([parked and failed](#parked-and-failed));
 a goal that waits on a human is `blocked` and counted; a build that exhausts its cap
-parks what is open, and the verdict counts it as open work. A dead endpoint trips a breaker before the cap: five
-consecutive failed sessions that spent no tokens park what is open the same way, the
-last error named in the reason, because an endpoint answering only errors (a rate
-limit, an outage) must not grind the session cap into hundreds of futile attempts. A
+[stops](#a-build-that-stops-early), and the verdict counts what is open. A dead endpoint
+trips a breaker before the cap: five consecutive failed sessions that spent no tokens
+stop the build the same way, the last error named in the reason, because an endpoint
+answering only errors (a rate limit, an outage) must not grind the session cap into
+hundreds of futile attempts. A
 failure naming a rate limit (HTTP 429, a rate, usage, or quota limit, an agent's "hit
 your limit") trips the breaker at once, since a quota does not reset between sessions,
 and so does one saying the prompt does not fit the model's context ("too large", "too
@@ -917,8 +942,7 @@ Parked is a build's progress, failed is the graph's. Neither is a stored work qu
   again.
 
 The park `reason` says which road ran out, in the words the trace uses: the retry
-(`left open after 4 attempts in session b12-3`), the build cap or the `--sessions`
-limit, the dead-endpoint breaker with the last error, a reopen cycle
+(`left open after 4 attempts in session b12-3`), a reopen cycle
 (`reopened-after-resolve: ...`), or a flip (`cross-class flip: ...`,
 `reparent flip: ...`). A cancelled build keeps the goals it parked before the stop and
 parks nothing for the stop itself. The reason rides wherever a parked goal is shown
@@ -926,10 +950,9 @@ while its build lives: `jazyk explain` (a `parked:` line), the whole-build repor
 `jazyk ripple`, the board's goal payload (`parkedReason`), and the `parked` list of
 `GET /api/status`.
 
-- Parked means "ran out of road": a session that exhausted its rounds without meeting
-  the gate gets up to four attempts, each with a fresh session, then its goals park;
-  a build that hits its cap (8 × the distinct goals derived so far in the build + 64
-  sessions, the count cumulative over every board of the build) parks every open goal.
+- Parked means that a session tried: one that exhausted its rounds without meeting
+  the gate gets up to four attempts, each with a fresh session, then its goals park.
+  A goal that no session of the build opened is never parked.
 - Parked also means "the same work came back". A finding the commit leaves standing
   deterministically (a `threshold-crossed` count still over its limit, a `ledger-stale`
   row the ledger still disagrees on) derives again when the measured condition still
@@ -961,10 +984,28 @@ while its build lives: `jazyk explain` (a `parked:` line), the whole-build repor
   three times, at up to fifty calls each, with the same honest reason. The
   [fan-out](#fan-out) variant's count is its child count: its coupling candidates move
   with every requirement on the level and change nothing on their own.
+- A parked pair that is no [candidate](#pairs) any more is gone: it was judged, or
+  closer pairs took its place.
 - A ledger goal (`bind`, `generate`, `verify`) the ledger no longer derives is simply
   gone, parked or not: the ledger judges what landed, so a verify goal parked mid-run
   whose row reads verified since has nothing to resume. A `goal-failed` diagnostic on a
   ledger goal resolves the same way when the ledger no longer derives it.
+
+### A build that stops early
+
+A build can stop with open goals that no session tried: it hit its cap (8 × the distinct
+goals derived so far in the build + 64 sessions, the count cumulative over every board of
+the build), it ran the sessions that `--sessions` allows, or its endpoint answered only
+errors. These goals stay open. The verdict counts them, and the next build derives them
+again from the same findings.
+
+The build says once why it stopped: in the trace with the number of goals that stay open,
+in its report (`stoppedEarly`), and in the [printed verdict](../frontends/cli.md#jazyk-compile).
+E.g.: `stopped early: the session limit of 1 (--sessions) ran out; 812 goals stay open`. It
+writes no record per goal. In a large project the boards of stopped builds
+once left 48,000 parked entries, 55 MB that every command read and wrote again. An entry
+that an earlier version left for such a stop says nothing about its goal, so a load drops
+it.
 
 ## Flip detection
 

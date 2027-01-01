@@ -19,7 +19,9 @@ document.
 `jazyk mcp <toolsets>` serves the [tool registry](../compiler/tools.md) over stdio as an
 MCP server: line-delimited JSON-RPC per the Model Context Protocol. It dispatches the
 same tool implementations the compiler's own [sessions](../compiler/sessions.md) use.
-There is one registry, not a second API beside it.
+There is one registry, not a second API beside it. A serving belongs to one project folder.
+In another one, e.g. a second worktree, [`jazyk call`](./cli.md#jazyk-call) calls the same
+tools from a shell.
 
 The serving has two audiences: an agent that connects on its own (the standalone
 loops below), and an [ACP session](./acp.md) that gets the serving injected per
@@ -944,11 +946,11 @@ commits.
 
 ### A part of the documents
 
-A request often covers one page or one change, and the project has a backlog besides. In a
-[conversation](#a-batch-in-a-conversation) `goals`, `begin_goals`, and `release_work` take
-`select`, a list of what to work on, written as in a
-[selected build](../compiler/compilation.md#selected-builds): a document, a folder, lines or a
-section of a document, or `change`. E.g. as arguments of `begin_goals`, for the text that the agent
+A request often covers one page or one change, and the project has a backlog besides. `goals`
+and `begin_goals` take `select`, a list of what to work on, in every serving that schedules
+batches itself, and so does `release_work` of a [conversation](#a-batch-in-a-conversation). It is
+written as in a [selected build](../compiler/compilation.md#selected-builds): a document, a
+folder, lines or a section of a document, or `change`. E.g. as arguments of `begin_goals`, for the text that the agent
 itself wrote or implemented and for two places in the documents:
 
 ```json
@@ -975,11 +977,14 @@ itself wrote or implemented and for two places in the documents:
   The same holds for a `change` that touched no section, e.g. after a repair of code alone. It is
   an answer and no error, because an agent asks at the end of every piece of work. What judges
   the selected text waits for the sections elsewhere, unless `goals` or `batch` name it.
+- The same holds in a serving for the compiler alone (`jazyk mcp compile`), although it takes in
+  every changed document when it opens a batch. While text outside the selection waits, its `done`
+  runs only the [checks about what the commit wrote](#what-a-commit-writes) and has no `verdict`.
 - An empty `change` can still leave text that belongs to the work, and `next` then says how to
   select it by name: text that somebody [committed before it](../compiler/trace.md#waiting-text)
   and no link covers yet, text the agent committed itself on a default branch
-  [without an upstream](../compiler/trace.md#the-change), and text that was edited before the
-  first look at a project [without git](../compiler/trace.md#without-git).
+  [without an upstream close by](../compiler/trace.md#the-change), and text that was edited
+  before the first look at a project [without git](../compiler/trace.md#without-git).
 
 An agent was once asked to bring the graph up to date with one change, in a project with 1,197
 unread sections. The batch it opened held two sections that the change had not touched. It gave
@@ -1284,6 +1289,12 @@ call persists before its reply. Disconnect, HTTP shutdown, EOF and Stop retain w
 The owner resumes with `begin_goals({workId, ownerToken})`. Discovery exposes `open_work` and
 `read_open_work`. Expired work is explicitly adopted or discarded; active foreign
 work cannot be discarded. `abandon_goals` explicitly discards own work.
+
+The lease of a serving can run out while it holds its batch, e.g. when the machine slept.
+Its next call renews the lease and goes on, as long as nobody adopted or discarded the work.
+When somebody did, that call answers `open-work-owner` and the serving forgets the batch, so
+`begin_goals` opens other work. Resuming or discarding work that the serving holds replaces
+or drops its batch. One piece of work is never open twice.
 
 A staging overlap succeeds with an immediate warning naming the other work. The
 warning says that if the other work commits first, the later commit reports any

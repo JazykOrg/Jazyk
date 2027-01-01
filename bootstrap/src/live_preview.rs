@@ -7,6 +7,9 @@ use std::path::{Path, PathBuf};
 
 pub const MAX_BYTES: usize = 96 * 1024;
 
+const OVER_LIMIT: &str = "Live preview paused because this graph exceeds the display limit.";
+const WAITS: &str = "Live preview waits for this compound change to commit.";
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Preview {
     pub label: String,
@@ -18,6 +21,14 @@ pub struct Preview {
     pub graph: Option<Value>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
+}
+
+// A graph of so many nodes is over the limit, whatever they say. Nobody has to write it out
+// to learn that.
+pub fn too_large(graph: &Graph) -> bool {
+    const LEAST_NODE_BYTES: usize = 32;
+    let nodes = graph.entities.len() + graph.requirements.len() + graph.criteria.len();
+    nodes * LEAST_NODE_BYTES > MAX_BYTES
 }
 
 pub fn authored(graph: &Graph) -> Value {
@@ -136,11 +147,20 @@ pub fn staged(graph: &Graph, ops: &[Op]) -> Option<Value> {
 }
 
 impl Preview {
+    // Why there is no graph to show, when there is none.
+    pub fn absent(graph: &Option<Value>, too_large: bool) -> Option<String> {
+        let why = if too_large { OVER_LIMIT } else { WAITS };
+        graph.is_none().then(|| why.into())
+    }
+
+    pub fn is_over_limit(&self) -> bool {
+        self.reason.as_deref() == Some(OVER_LIMIT)
+    }
+
     pub fn bounded(mut self) -> Self {
         if serde_json::to_vec(&self).map_or(true, |v| v.len() > MAX_BYTES) {
             self.graph = None;
-            self.reason =
-                Some("Live preview paused because this graph exceeds the display limit.".into());
+            self.reason = Self::absent(&self.graph, true);
         }
         self
     }
@@ -314,6 +334,25 @@ pub fn activity(name: &str, args: &Value, result: Option<&Value>) -> String {
 mod tests {
     use super::*;
     use crate::model::{Entity, Requirement, SourceRef};
+    // The count alone says it only when the whole text is over the limit too.
+    #[test]
+    fn a_graph_is_too_large_by_its_count_only_when_its_text_is() {
+        let mut graph = Graph::default();
+        let bytes = |graph: &Graph| serde_json::to_vec(&authored(graph)).unwrap().len();
+        for n in 0.. {
+            let shortest = Requirement {
+                statement: "A".into(),
+                ..Default::default()
+            };
+            graph.requirements.insert(format!("req:{n}"), shortest);
+            if too_large(&graph) {
+                break;
+            }
+        }
+        assert!(bytes(&graph) > MAX_BYTES, "{}", bytes(&graph));
+        assert!(!too_large(&Graph::default()));
+    }
+
     #[test]
     fn accepted_facts_are_provisional_and_do_not_mutate_the_base() {
         let graph = Graph::default();

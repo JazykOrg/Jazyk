@@ -74,7 +74,7 @@ fn report_diagnostic_answers_with_the_id_and_reads_see_it() {
     let mut parked = t.staged_diags.values().next().unwrap().clone();
     parked.rule = "incomplete-build".into();
     parked.message = "goal parked".into();
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .diagnostics
         .insert("diag:incomplete-build-1".into(), parked);
@@ -111,7 +111,7 @@ fn report_diagnostic_answers_with_the_id_and_reads_see_it() {
 fn edit_fact_dual_writes_a_quoted_fact_and_decrees_otherwise() {
     let mut t = session();
     let old = "The Shopping Cart holds items a Customer intends to buy.";
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .requirements
         .insert("req:shop-1".into(), quoted_req(old, &["ent:customer"], old));
@@ -172,7 +172,7 @@ fn edit_fact_dual_writes_a_quoted_fact_and_decrees_otherwise() {
         .unwrap_err();
     assert_eq!(err.rule, "unknown-id");
     // An entity's parent by decree, and a view's members.
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:cart".into(), plain("Cart"));
@@ -188,7 +188,7 @@ fn edit_fact_dual_writes_a_quoted_fact_and_decrees_otherwise() {
         &t.staged[n - 2],
         Op::UpdateEntity { parent: Some(p), provenance: Some(Provenance::Decree { .. }), .. } if p == "ent:cart"
     ));
-    t.snapshot.graph.views.insert(
+    t.snapshot_mut().graph.views.insert(
         "view:class/public".into(),
         View {
             kind: "class".into(),
@@ -207,7 +207,7 @@ fn edit_fact_dual_writes_a_quoted_fact_and_decrees_otherwise() {
         Some(Op::UpdateView { members: Some(m), .. }) if m.len() == 2
     ));
     // A ratification proposal never closes through resolve_diagnostic.
-    t.snapshot.graph.diagnostics.insert(
+    t.snapshot_mut().graph.diagnostics.insert(
         "diag:ratification-pending-1".into(),
         Diagnostic {
             goal: None,
@@ -277,7 +277,7 @@ fn a_prompt_can_propose_to_take_text_out() {
 fn a_prompt_edits_facts_pass_the_requirement_gates() {
     let mut t = session();
     let old = "The Shopping Cart holds items a Customer intends to buy.";
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .requirements
         .insert("req:shop-1".into(), quoted_req(old, &["ent:customer"], old));
@@ -305,7 +305,7 @@ fn a_prompt_edits_facts_pass_the_requirement_gates() {
         if id == "req:shop-1" && tr.to == "buying")
     );
     // An entity list first: the transition after it is judged against the new list.
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:cart".into(), plain("Cart"));
@@ -328,14 +328,22 @@ fn a_prompt_edits_facts_pass_the_requirement_gates() {
         rel_type: None,
         cardinality: None,
     };
-    let r = t.snapshot.graph.requirements.get_mut("req:shop-1").unwrap();
+    let r = t
+        .snapshot_mut()
+        .graph
+        .requirements
+        .get_mut("req:shop-1")
+        .unwrap();
     r.entities = ["ent:customer", "ent:cart", "ent:line"]
         .map(String::from)
         .into();
     r.edges = vec![edge("ent:cart"), edge("ent:line")];
     let mut edges_of = |facts: Value| {
         let entity = plain("Line");
-        t.snapshot.graph.entities.insert("ent:line".into(), entity);
+        t.snapshot_mut()
+            .graph
+            .entities
+            .insert("ent:line".into(), entity);
         let p = prompt("/shop/cart", facts);
         let p = t.parse_prompt(&p["prompt"]).unwrap().unwrap();
         let facts = &p.options[0].edit.as_ref().unwrap().facts;

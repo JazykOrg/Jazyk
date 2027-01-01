@@ -1149,8 +1149,7 @@ pub struct FailedGoal {
     pub reason: String,
 }
 
-// A goal a build parked, with why (its retry ran out, the build cap, a reopen cycle,
-// a flip). The entry is the goal's record with one more field, `reason`, so an entry
+// A goal a build parked, with why (its retry ran out, a reopen cycle, a flip). The entry is the goal's record with one more field, `reason`, so an entry
 // written before reasons were recorded reads with `reason` absent, and every payload
 // that lists parked goals stays a list of goal records. The record is spelled out
 // field by field rather than with serde's `flatten`: flatten buffers the fields and
@@ -1235,6 +1234,23 @@ impl ParkedGoal {
             goal,
             reason: Some(reason.into()),
         }
+    }
+
+    // An entry of an earlier version: its build parked every open goal when a budget ran
+    // out, tried or not. Mirrors docs/compiler/reconciler.md#a-build-that-stops-early.
+    pub fn left_by_a_stop(&self) -> bool {
+        const STOPS: [(&str, &str); 3] = [
+            (
+                "the endpoint answers only errors (",
+                "the build stopped early",
+            ),
+            ("the session limit of ", "ran out"),
+            ("the build cap of ", "ran out"),
+        ];
+        let why = self.reason.as_deref().unwrap_or_default();
+        STOPS
+            .iter()
+            .any(|(start, end)| why.starts_with(start) && why.ends_with(end))
     }
 }
 

@@ -77,7 +77,13 @@ impl McpServer {
         Ok(Ok(reply))
     }
 
-    // The part of the documents this conversation works on.
+    // Whether this serving schedules batches itself, so that an agent can keep it to a part.
+    // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
+    pub(super) fn takes_selection(&self) -> bool {
+        !self.bridge.reader && self.bridge.only.is_none() && self.bridge.build_token.is_none()
+    }
+
+    // The part of the documents this serving works on.
     // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
     pub(super) fn held_selection(&self) -> Option<Vec<Item>> {
         self.selection.lock().unwrap().clone()

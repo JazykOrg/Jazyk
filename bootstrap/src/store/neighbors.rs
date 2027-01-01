@@ -72,7 +72,7 @@ pub(crate) const CONTENT_STOP: [&str; 113] = [
 // A content token: not a stop word, and three letters or more unless it is a number.
 // A token is an entity's boilerplate from this many statements naming the entity
 // (and at least half of them). Mirrors docs/compiler/reconciler.md#pairs.
-const BOILERPLATE_MIN: usize = 4;
+pub(super) const BOILERPLATE_MIN: usize = 4;
 
 // The one stemmer, in two stages. The suffix stage drops one of "ing", "ed", "s"
 // from a word long enough to keep three letters: the vocabulary of the goal hints and
@@ -99,9 +99,33 @@ pub(crate) fn content_stem(t: &str) -> String {
 }
 
 pub(crate) fn is_content_token(t: &str) -> bool {
-    !t.is_empty()
-        && !CONTENT_STOP.contains(&t)
-        && (t.len() >= 3 || t.chars().all(|c| c.is_ascii_digit()))
+    static STOP: std::sync::LazyLock<std::collections::HashSet<&str>> =
+        std::sync::LazyLock::new(|| CONTENT_STOP.into_iter().collect());
+    !t.is_empty() && !STOP.contains(t) && (t.len() >= 3 || t.chars().all(|c| c.is_ascii_digit()))
+}
+
+// The content words of a statement in order, each stem with the word as written.
+pub(super) fn content_words(
+    statement: &str,
+    stem: fn(&str) -> String,
+) -> impl Iterator<Item = (String, String)> {
+    let text = normalize_statement(statement);
+    let words = text.split(' ').filter(|word| is_content_token(word));
+    let words = words.map(|word| (stem(word), word.to_string()));
+    let words: Vec<_> = words.filter(|(stem, _)| is_content_token(stem)).collect();
+    words.into_iter()
+}
+
+// The stems of an entity's own names, which are no content of a statement about it.
+pub(super) fn name_stems(
+    entity: &Entity,
+    stem: fn(&str) -> String,
+) -> impl Iterator<Item = String> + '_ {
+    let names = std::iter::once(&entity.name).chain(&entity.aliases);
+    names.flat_map(move |name| {
+        let text = normalize_statement(name);
+        text.split(' ').map(stem).collect::<Vec<_>>()
+    })
 }
 
 // Punctuation-insensitive statement normalization: the requirement natural key. A comma
@@ -355,16 +379,6 @@ impl Store {
             .collect()
     }
 
-    // Content tokens of a statement: normalized tokens minus stop words and the given
-    // entities' own name tokens, reduced to crude stems so "reverses" meets "reverse"
-    // and "sorting" meets "sort". Feeds requirement_neighbors.
-    fn content_tokens(&self, statement: &str, entities: &[String]) -> BTreeSet<String> {
-        self.content_token_words(statement, entities, content_stem)
-            .into_iter()
-            .map(|(stemmed, _)| stemmed)
-            .collect()
-    }
-
     // The one content tokenizer: the statement's normalized words that are content
     // tokens, each stemmed by `stem` and paired with the word as written, minus the
     // given entities' own name tokens under the same stem. The scorer stems with
@@ -375,21 +389,11 @@ impl Store {
         entities: &[String],
         stem: fn(&str) -> String,
     ) -> Vec<(String, String)> {
-        let mut name_toks: BTreeSet<String> = BTreeSet::new();
-        for e in entities {
-            if let Some(ent) = self.graph.entities.get(self.resolve_id(e)) {
-                for n in std::iter::once(&ent.name).chain(ent.aliases.iter()) {
-                    for t in normalize_statement(n).split(' ') {
-                        name_toks.insert(stem(t));
-                    }
-                }
-            }
-        }
-        normalize_statement(statement)
-            .split(' ')
-            .filter(|t| is_content_token(t))
-            .map(|t| (stem(t), t.to_string()))
-            .filter(|(stemmed, _)| is_content_token(stemmed) && !name_toks.contains(stemmed))
+        let named = entities.iter().map(|e| self.resolve_id(e));
+        let named = named.filter_map(|id| self.graph.entities.get(id));
+        let names: BTreeSet<String> = named.flat_map(|e| name_stems(e, stem)).collect();
+        content_words(statement, stem)
+            .filter(|(stemmed, _)| !names.contains(stemmed))
             .collect()
     }
 
@@ -402,13 +406,13 @@ impl Store {
         PAIR_SCORING_REUSE.with(|reuse| {
             let mut reuse = reuse.borrow_mut();
             let Some(reuse) = reuse.as_mut() else {
-                return self.build_pair_scoring(self.pair_opening_sections());
+                return self.build_pair_scoring(&self.pair_opening_sections());
             };
             let key = self.pair_ranking_key();
             match &reuse.entry {
                 Some((previous, scoring)) if previous == &key => scoring.clone(),
                 _ => {
-                    let scoring = self.build_pair_scoring(key.opening_sections.clone());
+                    let scoring = self.build_pair_scoring(&key.opening_sections);
                     reuse.entry = Some((key, scoring.clone()));
                     scoring
                 }
@@ -461,53 +465,6 @@ impl Store {
             .collect()
     }
 
-    fn build_pair_scoring(&self, opening_sections: BTreeMap<String, String>) -> PairScoring {
-        #[cfg(test)]
-        PAIR_SCORINGS.with(|n| n.set(n.get() + 1));
-        let mut counts: BTreeMap<String, (usize, BTreeMap<String, usize>)> = BTreeMap::new();
-        let mut by_entity: BTreeMap<String, Vec<String>> = BTreeMap::new();
-        let mut tokens: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-        for (rid, r) in &self.graph.requirements {
-            let toks = self.content_tokens(&r.statement, &r.entities);
-            let ids: BTreeSet<&str> = r.entities.iter().map(|e| self.resolve_id(e)).collect();
-            for id in ids {
-                let e = counts.entry(id.to_string()).or_default();
-                e.0 += 1;
-                for t in &toks {
-                    *e.1.entry(t.clone()).or_default() += 1;
-                }
-                by_entity
-                    .entry(id.to_string())
-                    .or_default()
-                    .push(rid.clone());
-            }
-            tokens.insert(rid.clone(), toks);
-        }
-        // An entity's boilerplate: the content tokens carried by at least four of the
-        // statements naming it and by at least half of them, the wording every statement
-        // of that entity shares. Mirrors docs/compiler/reconciler.md#pairs.
-        let boilerplate = counts
-            .into_iter()
-            .map(|(id, (named, tokens))| {
-                let shared = tokens
-                    .into_iter()
-                    .filter(|(_, n)| *n >= BOILERPLATE_MIN && *n * 2 >= named)
-                    .map(|(token, _)| token);
-                (id, shared.collect())
-            })
-            .collect();
-        PairScoring {
-            shared: Arc::new(PairScoringData {
-                hub: self.hub_entity(),
-                boilerplate,
-                by_entity,
-                tokens,
-                opening_sections,
-                ranked: Mutex::default(),
-            }),
-        }
-    }
-
     // The boilerplate of the entities two requirements share, as content stems
     // (`content_stem`), for a hint that drops the same words the scorer drops.
     pub fn pair_boilerplate(&self, a: &Requirement, b: &Requirement) -> BTreeSet<String> {
@@ -526,8 +483,7 @@ impl Store {
             .iter()
             .map(|e| self.resolve_id(e))
             .filter(|e| bs.contains(e))
-            .filter_map(|e| scoring.shared.boilerplate.get(e))
-            .flatten()
+            .flat_map(|e| scoring.boilerplate(e))
             .cloned()
             .collect()
     }
@@ -570,8 +526,8 @@ impl Store {
     }
 
     // Deterministic neighbor set for one requirement: other requirements sharing an
-    // entity, scored by overlapping content tokens, at least two shared, best six.
-    // The rejudge-pair locality. Mirrors docs/compiler/reconciler.md#pairs.
+    // entity that say much of the same, the closest few. The rejudge-pair locality.
+    // Mirrors docs/compiler/reconciler.md#pairs.
     pub fn requirement_neighbors(&self, rid: &str) -> Vec<String> {
         self.requirement_neighbors_scored(rid)
             .into_iter()
@@ -580,7 +536,7 @@ impl Store {
     }
 
     // The neighbor set with each neighbor's score, best first. The score is
-    // symmetric (shared tokens, shared entities, the transition and intro boosts
+    // symmetric (the shared part, the shared entities, the transition and the opening
     // read the same from either side), so a pair scores the same whichever side
     // derived it. Mirrors docs/compiler/reconciler.md#pairs.
     pub fn requirement_neighbors_scored(&self, rid: &str) -> Vec<(usize, String)> {
@@ -596,166 +552,7 @@ impl Store {
         rid: &str,
         scoring: &PairScoring,
     ) -> Vec<(usize, String)> {
-        let memo = &scoring.shared.ranked;
-        if let Some(ranked) = memo.lock().unwrap().get(rid) {
-            return ranked.clone();
-        }
-        let neighbors = self.rank_requirement_neighbors(rid, scoring);
-        memo.lock().unwrap().insert(rid.into(), neighbors.clone());
-        neighbors
-    }
-
-    fn rank_requirement_neighbors(&self, rid: &str, scoring: &PairScoring) -> Vec<(usize, String)> {
-        let Some(req) = self.graph.requirements.get(rid) else {
-            return Vec::new();
-        };
-        let subject_entities: BTreeSet<&str> =
-            req.entities.iter().map(|e| self.resolve_id(e)).collect();
-        let PairScoringData {
-            hub,
-            boilerplate,
-            by_entity,
-            tokens,
-            opening_sections,
-            ..
-        } = scoring.shared.as_ref();
-        let toks: BTreeSet<String> = tokens
-            .get(rid)
-            .cloned()
-            .unwrap_or_else(|| self.content_tokens(&req.statement, &req.entities));
-        let norm = crate::derive::normalize_state;
-        // The transition the subject carries, its subject resolved and its states
-        // normalized, so a restated transition meets its original.
-        let transition = req
-            .transition
-            .as_ref()
-            .map(|t| (self.resolve_id(&t.subject), norm(&t.from), norm(&t.to)));
-        // Whether the subject sits in its document's opening section, or in a later one.
-        let placement = req.sources.first().and_then(|s| {
-            let opening = opening_sections.get(&s.doc)?;
-            let order = self.docs.get(&s.doc)?.sections.get(&s.section)?.order;
-            Some((s.doc.as_str(), &s.section == opening, order))
-        });
-        // The candidates: every requirement naming one of the subject's entities. The
-        // final sort is total (score, then id), so the walk's order does not matter.
-        let mut candidates: BTreeSet<&String> = BTreeSet::new();
-        for e in &subject_entities {
-            if let Some(list) = by_entity.get(*e) {
-                candidates.extend(list.iter());
-            }
-        }
-        let mut scored: Vec<(usize, &String)> = Vec::new();
-        for oid in candidates {
-            if oid == rid {
-                continue;
-            }
-            let Some(other) = self.graph.requirements.get(oid) else {
-                continue;
-            };
-            let other_entities: BTreeSet<&str> =
-                other.entities.iter().map(|e| self.resolve_id(e)).collect();
-            let shared_entities = other_entities.intersection(&subject_entities).count();
-            if shared_entities == 0 {
-                continue;
-            }
-            // The shared entities' boilerplate leaves the pool: "supports" and
-            // "operation" on every operation bullet of one page say nothing about
-            // any two of them.
-            let boilerplate: Vec<&BTreeSet<String>> = other_entities
-                .intersection(&subject_entities)
-                .filter_map(|e| boilerplate.get(*e))
-                .collect();
-            let computed;
-            let other_toks: &BTreeSet<String> = match tokens.get(oid) {
-                Some(t) => t,
-                None => {
-                    computed = self.content_tokens(&other.statement, &other.entities);
-                    &computed
-                }
-            };
-            let shared = other_toks
-                .intersection(&toks)
-                .filter(|t| !boilerplate.iter().any(|shared| shared.contains(*t)))
-                .count();
-            // The hub never counts as a shared entity: sharing it says little (a
-            // hub-sharing flood once derived forty-nine pair goals with one real pair
-            // among them, and the hub plus one entity paired every statement of a shop
-            // with no word in common). A pair sharing only the hub needs three tokens.
-            let hub_shared = hub
-                .as_deref()
-                .map(|h| subject_entities.contains(h) && other_entities.contains(h))
-                .unwrap_or(false);
-            let shared_entities = shared_entities - usize::from(hub_shared);
-            let hub_only = hub_shared && shared_entities == 0;
-            let (entity_score, token_bar) = if hub_only {
-                (0, 3)
-            } else {
-                (shared_entities, 2)
-            };
-            // Both carry a transition with the same subject and the same from and to:
-            // a restated transition is the likeliest duplicate. Qualifies on its own,
-            // scores two more.
-            let same_transition = match (&transition, &other.transition) {
-                (Some((subj, from, to)), Some(t)) => {
-                    self.resolve_id(&t.subject) == *subj
-                        && norm(&t.from) == *from
-                        && norm(&t.to) == *to
-                }
-                _ => false,
-            };
-            // Two transitions of one subject with different ends are siblings of one
-            // machine, distinct by construction: the state machine checks judge their
-            // conflicts (nondeterministic-transition), never a pair. Six transition
-            // bullets once opened twenty-eight pairs, every one consistent.
-            let sibling_transitions = match (&transition, &other.transition) {
-                (Some((subj, _, _)), Some(t)) => {
-                    self.resolve_id(&t.subject) == *subj && !same_transition
-                }
-                _ => false,
-            };
-            if sibling_transitions {
-                continue;
-            }
-            // An intro-versus-steps restatement: one sourced in the document's opening
-            // section, the other in a later section of the same document. Qualifies
-            // with one shared entity and one shared token (typically the verb stem),
-            // scores one more.
-            let intro_restatement = match (&placement, &other.sources.first()) {
-                (Some((doc, intro, order)), Some(s)) if s.doc == *doc => {
-                    let other_order = self
-                        .docs
-                        .get(&s.doc)
-                        .and_then(|d| d.sections.get(&s.section))
-                        .map(|sec| sec.order);
-                    let other_intro = opening_sections.get(&s.doc) == Some(&s.section);
-                    match other_order {
-                        Some(o) => (*intro && o > *order) || (other_intro && *order > o),
-                        None => false,
-                    }
-                }
-                _ => false,
-            };
-            // Two shared content tokens qualify, and so do two shared entities with
-            // one token: a restatement built from the same entities shares few other
-            // words, since the shared names leave the token pool, but two entities
-            // alone are what every statement of one page shares, and a same-entity
-            // restatement with no word in common is review-entity's catch.
-            // Mirrors docs/compiler/reconciler.md#pairs.
-            let qualifies = shared >= token_bar
-                || (shared_entities >= 2 && shared >= 1)
-                || same_transition
-                || (intro_restatement && shared >= 1);
-            if qualifies {
-                let boost = usize::from(same_transition) * 2 + usize::from(intro_restatement);
-                scored.push((shared + entity_score + boost, oid));
-            }
-        }
-        scored.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(b.1)));
-        scored
-            .into_iter()
-            .take(6)
-            .map(|(score, id)| (score, id.clone()))
-            .collect()
+        scoring.ranked(rid)
     }
 
     // A created or revised record's candidates: the requirement's neighbors and
@@ -818,35 +615,57 @@ impl Store {
         rid: &str,
         scoring: &PairScoring,
     ) -> Vec<String> {
-        let mut nbrs: Vec<_> = self
-            .requirement_neighbors_scored_with(rid, scoring)
-            .into_iter()
+        Self::pair_set(rid, scoring, self.sticky_partners(rid))
+    }
+
+    // The pair set of each of many requirements. The diagnostics are read once.
+    pub(super) fn pair_sets(&self, rids: &[&String], scoring: &PairScoring) -> Vec<Vec<String>> {
+        let sticky = self.sticky_pairs();
+        super::files::side_by_side(rids, |rid| {
+            let partners = sticky.get(rid.as_str()).cloned().unwrap_or_default();
+            Self::pair_set(rid, scoring, partners)
+        })
+    }
+
+    fn pair_set(rid: &str, scoring: &PairScoring, sticky: Vec<String>) -> Vec<String> {
+        let mut set: Vec<String> = (scoring.ranked(rid).into_iter())
             .map(|(_, id)| id)
             .collect();
-        for partner in self.sticky_partners(rid) {
-            if !nbrs.contains(&partner) {
-                nbrs.push(partner);
+        for partner in sticky {
+            if !set.contains(&partner) {
+                set.push(partner);
             }
         }
-        nbrs
+        set
     }
 
     // The sticky partners of a requirement: the other living subjects of every open
     // contradiction or duplicate-requirement diagnostic naming it, in diagnostic order.
     fn sticky_partners(&self, rid: &str) -> Vec<String> {
-        let mut out: Vec<String> = Vec::new();
+        if let Some(ix) = ScopeIndex::of(self) {
+            return ix.sticky(self).get(rid).cloned().unwrap_or_default();
+        }
+        self.sticky_pairs().remove(rid).unwrap_or_default()
+    }
+
+    // Every requirement that has sticky partners, with them.
+    pub(crate) fn sticky_pairs(&self) -> std::collections::HashMap<String, Vec<String>> {
+        let mut out = std::collections::HashMap::<String, Vec<String>>::new();
         for d in self.graph.diagnostics.values() {
             if d.lifecycle != "open"
                 || !(d.rule == "contradiction" || d.rule == "duplicate-requirement")
             {
                 continue;
             }
-            if !d.subjects.iter().any(|s| s == rid) {
-                continue;
-            }
-            for sub in &d.subjects {
-                if sub != rid && self.graph.requirements.contains_key(sub) && !out.contains(sub) {
-                    out.push(sub.clone());
+            for subject in &d.subjects {
+                let partners = out.entry(subject.clone()).or_default();
+                for other in &d.subjects {
+                    if other != subject
+                        && self.graph.requirements.contains_key(other)
+                        && !partners.contains(other)
+                    {
+                        partners.push(other.clone());
+                    }
                 }
             }
         }

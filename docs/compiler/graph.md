@@ -469,8 +469,9 @@ node, with mentions unioned.
 Open changesets persist before accepted tool replies. Their runtime records live in
 `local/open/<work-id>/`, never in committed graph files. The manifest identifies
 the worker, client, conversation/session, host and PID where available, batch,
-goals, opening generation, ownership epoch, heartbeat and expiry. An append-only
-event log retains accepted staging and lifecycle changes. On native local
+goals, opening generation, ownership epoch, heartbeat and expiry. What the batch
+found when it opened is stored once. An event log retains accepted staging and
+lifecycle changes. On native local
 workspaces, a [compact lease](jazyk-folder.md#open-changeset-records) records
 periodic heartbeats. Reads derive node locks from the current work and its
 effective expiry. Expiry unlocks work without deleting it.
@@ -590,9 +591,12 @@ The gates of a batch:
   refusal asked it to copy the sentence verbatim, which it had done.
 - An entity created with a `mention` enters with a sentence that names it: the quote
   carries a word of its name or of an alias (case, a plural ending, words under three
-  letters, and `system` aside). A quote that never names it is refused as
-  `mention-unnamed`; an entity the documents never name enters with `derived`
-  provenance, or not at all. A local model minted a Shop «system» twice from "the system
+  letters, and `system` aside). A heading over the sentence can name it instead, when it
+  says the whole name or a whole alias. E.g. "It is about 230 MB." under "The voice
+  model" brings in the entity Voice model. The title of a page says what the page is
+  about, so it names an entity for the text right under it alone. A quote that
+  nothing of this names it for is refused as `mention-unnamed`; an entity the documents
+  never name enters with `derived` provenance, or not at all. A local model minted a Shop «system» twice from "the system
   shall empty the Cart" on a page headed Shop, and 1 of 810 first mentions across the
   collected runs would have been refused, itself a concept the sentence never named.
 - Each requirement source quote is a non-empty verbatim contiguous passage within
@@ -829,15 +833,16 @@ Change records: The Graph store uses change records and durable judgments to rep
 
 ### A build's progress
 
-What a build is doing (its batches, the goals it parked when a budget ran out, its
-spend, its reopen counts) is not graph state. A local build keeps it in memory and in
+What a build is doing (its batches, the goals it [parked](./reconciler.md#parked-and-failed),
+its spend, its reopen counts) is not graph state. A local build keeps it in memory and in
 two machine-local kinds of file.
 
 `local/run.yaml` holds what this machine's commits and ended builds leave:
 
 - the change records this machine's commits opened, each with its cause (generation and
   mutation), so `jazyk explain` and `ripple` can name it;
-- the goals ended builds parked;
+- the goals ended builds parked, and never the ones a build
+  [stopped before](./reconciler.md#a-build-that-stops-early);
 - the anchor moves [alignment](./alignment.md) proposed and a person has not placed yet;
 - the exact requirement sources a `place_anchor` marked for reevaluation;
 - the document set's resolved roots.
@@ -1219,10 +1224,13 @@ The sub-agent limits are registry constants too: `AGENT_MAX_DEPTH` is 3,
 and `AGENT_WAIT_MAX_MS` (300000) bound a wait for sub-agents
 ([limits](../frontends/subagents.md#limits)).
 
-The pair degree cap is a registry constant of the same kind: `pairs-per-requirement`
+The constants of the [pairs](./reconciler.md#pairs) are of the same kind. `pairs-picked` is
+3, the neighbors one requirement picks. `pair-score` is 40, the least score of a pair.
+`pair-close-score` is 50, the score from which a pair
+is mandatory. `pairs-per-requirement`
 is 8, the most open `rejudge-pair` goals one requirement takes part in at once, the
-rest waiting by score ([pairs](./reconciler.md#pairs)). It has no soft and hard
-thresholds and no goal resolves it, so it is not a row of the table above.
+rest waiting by score. They have no soft and hard
+thresholds and no goal resolves them, so they are not rows of the table above.
 
 ## Concurrency
 

@@ -74,7 +74,7 @@ E.g. a whole batch in one call of `done`:
 
 Each section that is read whole gets one mark: `coverage` in its entry, or `set_coverage`. It is `covered` when a requirement or a criterion quotes the section. Only a text that states nothing is `non-normative`, e.g. one that leads to the sections below it, or a glossary that says it sets no rules. It brings no entity either, and its `note` says what it is for. "It states a fact, not a requirement" is no such note.
 
-The gate holds when the section has its mark, every `stale` line is settled, every quote stands in its section, and every new sentence is accounted for: by a quote you send, or by the `note` of the mark, which repeats the sentence and says why it states nothing.
+The gate holds when the section has its mark, every `stale` line is settled, every quote stands in its section, and every new sentence is accounted for: by a quote you send, or by the `note` of the mark, which repeats its first words and says why it states nothing. A sentence that only points somewhere else, e.g. "See [Refunds](refunds.md).", needs neither.
 
 E.g. a whole batch in one call of `done`:
 

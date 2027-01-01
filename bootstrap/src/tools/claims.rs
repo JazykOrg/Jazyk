@@ -130,6 +130,39 @@ impl ToolSession {
         after
     }
 
+    // The requirements that quote a section once the staged work applies.
+    pub(super) fn stated_after(&self, doc: &str, section: &str) -> Vec<String> {
+        let quotes = |r: &Requirement| -> Vec<SourceRef> {
+            let sources = r.sources.iter();
+            let here = sources.filter(|s| s.doc == doc && s.section == section);
+            here.cloned().collect()
+        };
+        let mut stated: BTreeMap<&str, Vec<SourceRef>> = BTreeMap::new();
+        for (id, r) in &self.snapshot.graph.requirements {
+            if r.anchored_at(doc, section) {
+                stated.insert(id, quotes(r));
+            }
+        }
+        for op in &self.staged {
+            match op {
+                Op::CreateRequirement { id, requirement } => {
+                    stated.insert(id, quotes(requirement));
+                }
+                Op::DeleteRequirement { id, .. } => {
+                    stated.remove(id.as_str());
+                }
+                Op::RemoveRequirementSource { id, source, .. } => {
+                    if let Some(held) = stated.get_mut(id.as_str()) {
+                        held.retain(|s| s != source);
+                    }
+                }
+                _ => {}
+            }
+        }
+        stated.retain(|_, quotes| !quotes.is_empty());
+        stated.into_keys().map(String::from).collect()
+    }
+
     // Whether a requirement names an entity once the staged work applies.
     fn requirement_names_entity(&self, rid: &str, entity: &str) -> bool {
         self.requirement_after(rid).is_some_and(|r| {
@@ -235,8 +268,14 @@ impl ToolSession {
             .collect()
     }
 
-    pub(super) fn sentence_count(text: &str) -> usize {
-        crate::md::split_sentences(text).len()
+    // Why a gate holds, as the journal keeps it.
+    // Mirrors docs/compiler/tools.md#goal-tools.
+    fn justification(args: &Value) -> Result<String, ToolError> {
+        let why = Self::str_arg(args, "justification")?;
+        Ok(crate::llm::truncate(
+            &why,
+            crate::limits::JUSTIFICATION_CHARS,
+        ))
     }
 
     // An evidence entry's id: its first token, so "ent:backend (Backend)" names
@@ -1341,23 +1380,10 @@ impl ToolSession {
             )));
         };
         let mut problems = Vec::new();
-        let justification = Self::str_arg(args, "justification").unwrap_or_else(|missing| {
+        let justification = Self::justification(args).unwrap_or_else(|missing| {
             problems.push(missing);
             String::new()
         });
-        let sentences = Self::sentence_count(&justification);
-        if sentences > 2 {
-            problems.push(ToolError::new(
-                "bad-justification",
-                format!(
-                    include_str!(concat!(
-                        env!("OUT_DIR"),
-                        "/payloads/goals/prompts/inline/tools-claims/the-justification-for-is-sentences-one-or-ede4c.md"
-                    )),
-                    goal, sentences
-                ),
-            ));
-        }
         problems.extend(self.goal_gate(&gs));
         // A text codec hands evidence as a JSON string: parse it, so the gates read the
         // object the session meant (docs/compiler/tools.md#goal-tools).
@@ -1652,20 +1678,7 @@ impl ToolSession {
                 ),
             ));
         }
-        let justification = Self::str_arg(entry, "justification")?;
-        let sentences = Self::sentence_count(&justification);
-        if sentences > 2 {
-            return Err(ToolError::new(
-                "bad-justification",
-                format!(
-                    include_str!(concat!(
-                        env!("OUT_DIR"),
-                        "/payloads/goals/prompts/inline/tools-claims/the-justification-for-is-sentences-one-or-33f02.md"
-                    )),
-                    goal, sentences
-                ),
-            ));
-        }
+        let justification = Self::justification(entry)?;
         // The open pair diagnostics: what a resolved verdict settles, and the
         // contradiction a contradiction verdict carries instead of filing a twin.
         // Recorded or staged this session, not already resolved in the changeset.

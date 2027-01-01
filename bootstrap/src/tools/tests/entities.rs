@@ -6,7 +6,7 @@ use super::*;
 #[test]
 fn delete_and_merge_gates_hold_at_staging_with_staged_moves_counted() {
     let mut t = session();
-    let ents = &mut t.snapshot.graph.entities;
+    let ents = &mut t.snapshot_mut().graph.entities;
     ents.insert("ent:cart".into(), plain("Cart"));
     ents.insert("ent:item".into(), under("Item", "ent:cart"));
     ents.insert("ent:order".into(), plain("Order"));
@@ -50,7 +50,7 @@ fn delete_and_merge_gates_hold_at_staging_with_staged_moves_counted() {
     // Merging a container into something it contains would make the survivor
     // its own ancestor; the other direction is fine.
     let mut t = session();
-    let ents = &mut t.snapshot.graph.entities;
+    let ents = &mut t.snapshot_mut().graph.entities;
     ents.insert("ent:cart".into(), plain("Cart"));
     ents.insert("ent:item".into(), under("Item", "ent:cart"));
     ents.insert("ent:sku".into(), under("Sku", "ent:item"));
@@ -68,7 +68,7 @@ fn delete_and_merge_gates_hold_at_staging_with_staged_moves_counted() {
     );
     // The staged parent counts: an item moved out from under the cart merges fine.
     let mut t = session();
-    let ents = &mut t.snapshot.graph.entities;
+    let ents = &mut t.snapshot_mut().graph.entities;
     ents.insert("ent:cart".into(), plain("Cart"));
     ents.insert("ent:item".into(), under("Item", "ent:cart"));
     ents.insert("ent:basket".into(), plain("Basket"));
@@ -89,7 +89,7 @@ fn delete_and_merge_gates_hold_at_staging_with_staged_moves_counted() {
 #[test]
 fn entity_and_requirement_gates_name_their_rules() {
     let mut t = session();
-    let ents = &mut t.snapshot.graph.entities;
+    let ents = &mut t.snapshot_mut().graph.entities;
     ents.insert("ent:cart".into(), plain("Cart"));
     ents.insert("ent:order".into(), plain("Order"));
     ents.insert("ent:item".into(), under("Item", "ent:cart"));
@@ -365,7 +365,7 @@ fn a_proper_name_with_an_article_passes_the_junk_name_rule() {
         .unwrap_err();
     assert_eq!(err.rule, "junk-name");
     let text = "# Shop\nintro text\n\n## Cart\nThe Shopping Cart holds items a Customer intends to buy.\nShe reads upstairs at The Lantern Room.\n";
-    t.snapshot.docs.insert(
+    t.snapshot_mut().docs.insert(
         "shop.md".into(),
         DocRecord {
             content_hash: hash_hex(text),
@@ -431,11 +431,11 @@ fn lenient_entity_refs_resolve_unambiguously() {
 #[test]
 fn name_variant_gate_folds_plurals_and_lets_compounds_and_declared_children_pass() {
     let mut t = session();
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:employee".into(), plain("Employee"));
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:department".into(), plain("Department"));
@@ -496,6 +496,50 @@ fn a_new_entity_whose_quote_never_names_it_is_refused() {
             "mention": {"section": "/shop/cart", "quote": q}})
         )
         .is_ok());
+}
+
+// A heading with the whole name over a sentence names the entity too. The title of a page
+// does so for the text right under it. Mirrors docs/compiler/graph.md#validation-gates.
+#[test]
+fn a_heading_over_the_quote_names_an_entity() {
+    let text = "# Tools\n\nThese run on a computer.\n\n## The voice model\n\nIt is about 230 MB.\n\n### Source\n\nIt comes from a mirror.\n";
+    let mut store = Store::default();
+    let record = DocRecord {
+        content_hash: hash_hex(text),
+        sections: crate::md::parse_sections(text),
+        coverage: BTreeMap::new(),
+    };
+    store.docs.insert("t.md".into(), record);
+    let goal = Goal {
+        id: "g:reconcile-section:t.md".into(),
+        kind: "reconcile-section".into(),
+        target: "t.md".into(),
+        mandatory: true,
+        ..Default::default()
+    };
+    let scope = WorkScope::for_batch("b0-1", &[goal]);
+    let mut t = ToolSession::new(store, scope, 64, 24_000);
+    let mut enter = |name: &str, section: &str, quote: Option<&str>| {
+        let mut mention = json!({"section": section});
+        if let Some(quote) = quote {
+            mention["quote"] = json!(quote);
+        }
+        let entity = json!({"name": name, "definition": "d", "mention": mention});
+        t.dispatch("upsert_entity", &entity).map_err(|e| e.rule)
+    };
+    let (model, size) = ("t.md#/tools/the-voice-model", Some("It is about 230 MB."));
+    enter("Voice model", model, size).unwrap();
+    // A word of the name is not the name.
+    assert_eq!(
+        enter("Voice recorder", model, size).unwrap_err(),
+        "mention-unnamed"
+    );
+    // The heading of a section speaks for the sections in it, and no quote is needed.
+    let source = "t.md#/tools/the-voice-model/source";
+    enter("Voice models", source, None).unwrap();
+    // The title of the page speaks for the text right under it alone.
+    enter("Tool", "t.md#/tools", None).unwrap();
+    assert_eq!(enter("Tools", source, None).unwrap_err(), "mention-unnamed");
 }
 
 // A mention without a quote takes the first sentence of the section that names the entity,
@@ -861,7 +905,7 @@ fn dissolve_entity_refuses_a_stated_entity_and_dissolves_a_grouping() {
         err.message
     );
     // A derived entity holding requirements is a sub-entity, not a grouping.
-    t.snapshot.graph.requirements.insert(
+    t.snapshot_mut().graph.requirements.insert(
         "req:shop-1".into(),
         quoted_req(
             "Messaging retries once.",
@@ -877,7 +921,7 @@ fn dissolve_entity_refuses_a_stated_entity_and_dissolves_a_grouping() {
         .unwrap_err();
     assert_eq!(err.rule, "not-a-grouping");
     assert!(err.message.contains("req:shop-1"), "{}", err.message);
-    t.snapshot.graph.requirements.clear();
+    t.snapshot_mut().graph.requirements.clear();
     let r = t
         .dispatch(
             "dissolve_entity",
@@ -935,7 +979,7 @@ fn dissolve_entity_refuses_a_stated_entity_and_dissolves_a_grouping() {
 #[test]
 fn a_delete_counts_the_requirements_as_its_batch_leaves_them() {
     let mut t = session();
-    let g = &mut t.snapshot.graph;
+    let g = &mut t.snapshot_mut().graph;
     for (id, name) in [("ent:hours", "Quiet Hours"), ("ent:reminder", "Reminder")] {
         g.entities.insert(id.into(), plain(name));
     }
@@ -1015,11 +1059,11 @@ fn a_delete_counts_the_requirements_as_its_batch_leaves_them() {
     assert_eq!(v["deleted"], true, "{v}");
     // A staged edit that names the entity holds it.
     let mut t = session();
-    t.snapshot
+    t.snapshot_mut()
         .graph
         .entities
         .insert("ent:hours".into(), plain("Quiet Hours"));
-    t.snapshot.graph.requirements.insert(
+    t.snapshot_mut().graph.requirements.insert(
         "req:shop-1".into(),
         quoted_req("req:shop-1", &["ent:customer"], "holds items"),
     );
@@ -1038,7 +1082,7 @@ fn a_delete_counts_the_requirements_as_its_batch_leaves_them() {
 #[test]
 fn a_transition_the_text_no_longer_states_comes_off() {
     let mut t = session();
-    let g = &mut t.snapshot.graph;
+    let g = &mut t.snapshot_mut().graph;
     g.entities.insert("ent:hours".into(), plain("Quiet Hours"));
     let begins = Transition {
         subject: "ent:hours".into(),
@@ -1089,7 +1133,7 @@ fn a_dissolve_counts_the_requirements_as_its_batch_leaves_them() {
         }),
         ..plain("Buying")
     };
-    let g = &mut t.snapshot.graph;
+    let g = &mut t.snapshot_mut().graph;
     g.entities.insert("ent:buying".into(), grouping);
     g.requirements.insert(
         "req:shop-1".into(),
@@ -1252,7 +1296,7 @@ fn dissolve_previews_the_fan_out_goal_it_opens() {
     let mut t = level_session();
     // The backend holds five after the dissolve; pad it to the soft threshold first.
     for i in 0..(soft as usize - 4) {
-        t.snapshot.graph.entities.insert(
+        t.snapshot_mut().graph.entities.insert(
             format!("ent:pad{}", i),
             under(&format!("Pad{}", i), "ent:backend"),
         );

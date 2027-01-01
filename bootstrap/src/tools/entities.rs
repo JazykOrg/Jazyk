@@ -3,6 +3,24 @@ use super::*;
 // The mentions a refusal lists.
 const LISTED_MENTIONS: usize = 8;
 
+// The words of a name that tell what it is: lowercased and singular, without short ones.
+fn name_words(text: &str) -> BTreeSet<String> {
+    let text = text.to_lowercase();
+    let words = text.split(|c: char| !c.is_alphanumeric());
+    let telling =
+        words.filter(|w| w.len() >= 3 && !["the", "and", "for", "with", "system"].contains(w));
+    let singular = |w: &str| {
+        if w.len() > 4 && w.ends_with("ies") {
+            format!("{}y", &w[..w.len() - 3])
+        } else if w.len() > 3 && w.ends_with('s') && !w.ends_with("ss") {
+            w[..w.len() - 1].to_string()
+        } else {
+            w.to_string()
+        }
+    };
+    telling.map(singular).collect()
+}
+
 impl ToolSession {
     // The author a decree records: the MCP client when one is known, else the user.
     fn decree_author(&self) -> String {
@@ -83,7 +101,13 @@ impl ToolSession {
             .and_then(|record| record.sections.get(section))
             .map_or("", |section| section.raw.as_str());
         let names_it = |sentence: &String| crate::store::names_entity(sentence, &named);
-        let found = crate::md::sentences(raw).into_iter().find(names_it);
+        let sentences = crate::md::sentences(raw);
+        let found = sentences.iter().find(|s| names_it(s)).or_else(|| {
+            let names = std::iter::once(&named.name).chain(&named.aliases);
+            let first = sentences.first();
+            first.filter(|_| self.heading_names(doc, section, names))
+        });
+        let found = found.cloned();
         found.ok_or_else(|| {
             let text = format!(
                 include_str!(concat!(
@@ -95,6 +119,33 @@ impl ToolSession {
             );
             ToolError::new("mention-unnamed", text.trim().into())
         })
+    }
+
+    // Whether a heading over the text of a section says one of these names whole. The title
+    // of a page says what the page is about, so it names an entity for its own text alone.
+    // Mirrors docs/compiler/graph.md#validation-gates.
+    fn heading_names<'a>(
+        &self,
+        doc: &str,
+        section: &str,
+        names: impl Iterator<Item = &'a String>,
+    ) -> bool {
+        let Some(record) = self.snapshot.docs.get(doc) else {
+            return false;
+        };
+        let names: Vec<_> = names.map(|name| name_words(name)).collect();
+        let says = |path: &str| {
+            let title = record.sections.get(path).map(|s| name_words(&s.title));
+            title.is_some_and(|title| {
+                let whole = |name: &BTreeSet<String>| !name.is_empty() && name.is_subset(&title);
+                names.iter().any(whole)
+            })
+        };
+        let above = std::iter::successors(Some(section), |path| {
+            path.rsplit_once('/').map(|(above, _)| above)
+        });
+        let mut above = above.filter(|path| *path == section || path.matches('/').count() > 1);
+        above.any(says)
     }
 
     // The parent of an entity as this session sees it: staged first, then the snapshot.
@@ -772,28 +823,11 @@ impl ToolSession {
         // or an alias in the quote. Mirrors docs/compiler/graph.md#validation-gates.
         if existing.is_none() {
             if let Some(m) = &mention_ref {
-                let words = |s: &str| -> BTreeSet<String> {
-                    s.to_lowercase()
-                        .split(|c: char| !c.is_alphanumeric())
-                        .filter(|w| {
-                            w.len() >= 3 && !["the", "and", "for", "with", "system"].contains(w)
-                        })
-                        .map(|w| {
-                            if w.len() > 4 && w.ends_with("ies") {
-                                format!("{}y", &w[..w.len() - 3])
-                            } else if w.len() > 3 && w.ends_with('s') && !w.ends_with("ss") {
-                                w[..w.len() - 1].to_string()
-                            } else {
-                                w.to_string()
-                            }
-                        })
-                        .collect()
-                };
-                let mut named = words(&name_arg);
-                for a in Self::str_list(args, "aliases") {
-                    named.extend(words(&a));
-                }
-                if !named.is_empty() && named.is_disjoint(&words(&m.quote)) {
+                let mut names = Self::str_list(args, "aliases");
+                names.push(name_arg.clone());
+                let named: BTreeSet<String> = names.iter().flat_map(|n| name_words(n)).collect();
+                let unsaid = !named.is_empty() && named.is_disjoint(&name_words(&m.quote));
+                if unsaid && !self.heading_names(&m.doc, &m.section, names.iter()) {
                     self.gate(ToolError::new(
                         "mention-unnamed",
                         format!(

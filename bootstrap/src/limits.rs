@@ -99,11 +99,22 @@ pub const VIEW_LIMITS: [&str; 5] = [
     "instances-per-object-view",
 ];
 
-// The pair degree cap: the most open rejudge-pair goals one requirement takes part
-// in at once, the count a pair session settles. Pinned pairs never wait; the rest
-// open by score as slots free. No soft and hard, no resolving goal, so it is a
-// constant beside the budgets and not a row of the table.
+// The pairs of requirements to judge: the neighbors one requirement picks, the least score
+// of a pair, and the score from which it is mandatory. A score is the percent of the
+// lighter statement that the other one says too, and what a restated transition, a
+// restated opening, and two shared entities add. No soft and hard, no resolving goal, so
+// they are constants beside the budgets and not rows of the table.
 // Mirrors docs/compiler/reconciler.md#pairs and graph.md#budgets-and-thresholds.
+pub const PAIRS_PICKED: usize = 3;
+pub const PAIR_SCORE: usize = 40;
+pub const PAIR_CLOSE_SCORE: usize = 50;
+pub const PAIR_SAME_MOVE: usize = 50;
+pub const PAIR_RESTATED_OPENING: usize = 10;
+pub const PAIR_TWO_ENTITIES: usize = 10;
+// The statements a word is weighed against, at least.
+pub const PAIR_STATEMENTS: usize = 1000;
+// The pair degree cap: the most open rejudge-pair goals one requirement takes part
+// in at once. Pinned pairs never wait; the rest open by score as slots free.
 pub const PAIRS_PER_REQUIREMENT: &str = "pairs-per-requirement";
 pub const PAIRS_PER_REQUIREMENT_CAP: usize = 8;
 
@@ -174,6 +185,10 @@ pub const SMALL_BATCH_CHARS: usize = 24_000;
 // The other unread sentences up to which a change reads a section whole, not only its own
 // sentences there. Mirrors docs/compiler/goals/reconcile-section.md#a-part-of-a-section.
 pub const READ_ALONG_SENTENCES: usize = 5;
+
+// What the journal keeps of the justification of a resolved goal.
+// Mirrors docs/compiler/tools.md#goal-tools.
+pub const JUSTIFICATION_CHARS: usize = 600;
 
 // The problems a refused `done` names, each with its repair. The others are counted.
 // Mirrors docs/compiler/sessions.md#commit.
@@ -266,6 +281,9 @@ pub const DIAGRAM_COMPONENT_PATHS: usize = 3;
 // Persisted changesets unlock on inactivity, but retain their staged data.
 pub const OPEN_WORK_TTL_SECS: u64 = 120;
 pub const OPEN_WORK_HEARTBEAT_SECS: u64 = 30;
+// An event log longer than this is replaced by the next event, because only the last one is
+// read. Mirrors docs/compiler/jazyk-folder.md#open-changeset-records.
+pub const OPEN_WORK_LOG_BYTES: u64 = 4 * 1024 * 1024;
 
 // Conversational edits whose previous nodes stay under `local/undo/`, and how many
 // follow-ups a reply and one page of the list carry.
@@ -295,6 +313,9 @@ pub const HISTORY_COMMITS: usize = 40;
 // How far back the text counts that no code followed yet. Mirrors
 // docs/compiler/trace.md#waiting-text.
 pub const WAITING_COMMITS: usize = 20;
+// How many commits nobody pushed are still one piece of work. Mirrors
+// docs/compiler/trace.md#the-change.
+pub const UNPUSHED_COMMITS: usize = 20;
 
 #[cfg(test)]
 mod tests {

@@ -201,8 +201,8 @@ lives for the run. `--sessions N` runs
 at most N sessions and stops with an honest verdict, so a project advances one
 batch at a time and any moment can be copied for a
 [snippet](../benchmark/benchmark.md#snippets-from-a-real-project). `--sessions 0`
-derives the board, parks every ready goal with the limit as the reason, and makes no
-LLM call. A value that is not a whole number is a usage error, never an unlimited run.
+derives the board and makes no LLM call. A value that is not a whole number is a usage
+error, never an unlimited run.
 [Executor overrides](../compiler/project-settings.md#executors) per goal kind or class
 send some sessions to a different agent.
 
@@ -240,11 +240,14 @@ gc burst: abstract-entity ent:order (54 > 50)
   and no mandatory goal failed; the backlog, blocked, and optional counts ride beside it.
   `incomplete` otherwise, with the counts of open, failed, blocked, and optional goals.
   Judgment and restructuring a bounded run left open are the
-  [backlog](../compiler/compilation.md#convergence). E.g.:
+  [backlog](../compiler/compilation.md#convergence). A build that
+  [stopped early](../compiler/reconciler.md#a-build-that-stops-early) says why in the same
+  line. E.g.:
 
 ```
 converged, 12 backlog, 2 blocked, 1 optional advised
 incomplete: 15 open (12 backlog), 1 failed, 2 blocked, 5 optional advised
+incomplete: 15 open, 0 failed, 0 blocked, 0 optional advised (stopped early: the session limit of 1 (--sessions) ran out)
 ```
 
 Live trace:
@@ -329,7 +332,7 @@ resolved g:reconcile-section:docs/orders.md#/orders/holds  req:orders-6 revised 
 opened   g:rejudge-pair:req:orders-6~req:payment-9  (g88 via entities)
 ```
 
-A build that ends `incomplete` (work parked, e.g. by a transient endpoint outage)
+A build that ends `incomplete` (work left open, e.g. by a transient endpoint outage)
 retries on its own with backoff (30s doubling to 5 minutes, reset by any file change)
 instead of idling until the next edit. The verdict that decides it is the named set's
 with `--set`, otherwise that of each set the watch compiles (the sets the paths claim,
@@ -858,8 +861,8 @@ change records, and the graph. It makes no LLM call and writes nothing.
   is mandatory, its [readiness](../compiler/reconciler.md#readiness) (the tier, ready
   or the reason it waits, rendered as a sentence), what blocks it, its hints, and for
   a [parked](../compiler/reconciler.md#parked-and-failed) goal a `parked:` line with
-  the reason the build parked it (e.g. `parked: the build cap of 23 sessions ran
-  out`). E.g.:
+  the reason the build parked it (e.g. `parked: left open after 4 attempts in
+  session b12-3`). E.g.:
 
 ```
 g:retrace:view:usecase/holds  retrace, compile, mandatory, open
@@ -995,12 +998,12 @@ confirm: change
 ```
 
 The last lines name the sections of the change that the graph has not read
-([compiling the change](../compiler/trace.md#compiling-the-change)). A command cannot read them
-in the session of the agent that calls it, so it names both ways. E.g.:
+([compiling the change](../compiler/trace.md#compiling-the-change)), and both ways to read
+them. An agent does it itself, with the tool or with [`jazyk call`](#jazyk-call). E.g.:
 
 ```
 not in the graph yet: docs/calendar.md#/calendar/reminders, docs/calendar.md#/calendar/attendees
-  an agent reads them itself with begin_goals {"select": ["change"]} on the jazyk MCP server
+  an agent reads them itself: jazyk call begin_goals '{"select":["change"]}', or begin_goals on the jazyk MCP server
   jazyk compile --select change starts a model session that does
 ```
 
@@ -1042,6 +1045,47 @@ left in the change: nothing
 prints the follow-ups that leaves ([undo](../compiler/follow-ups.md#undo)). `g42` and
 `42` name the same generation. A project with several sets needs `--set`. Exit `1` when
 the generation kept no copy.
+
+### jazyk call
+
+`jazyk call TOOL [JSON] [--input FILE] [--work ID] [--json]` calls one tool of the
+[MCP server](./mcp.md) and prints its reply. It is for an agent in a folder that no server
+serves, e.g. one that works in several worktrees. Agents without it once started a server from
+scripts of their own and spoke its protocol by hand, twelve times in one session.
+
+- The tools are those of `jazyk mcp all`, and they do what they do there. `jazyk call --list`
+  names them, and `jazyk call TOOL --list` shows one with its arguments.
+- The arguments are JSON, or YAML in a file that `--input` names. `-` reads standard input.
+- A batch stays open between two calls. The reply of `begin_goals` ends with its `--work ID`,
+  and each later call on the batch names it. The first characters of the ID are enough while
+  they fit one batch alone.
+- `jazyk call begin_goals --work ID` prints the opening of the batch again. A second `done`
+  on a committed batch prints the answer of the first one.
+- `--work` goes on with a batch that `jazyk call` opened. One of another client is
+  [adopted](./mcp.md#recoverable-changesets) with `adopt_open_work` once its lease ran out.
+- Text of several lines follows the other fields of a reply as it is, under the name of its
+  field, e.g. `instructions`. `--json` prints the whole reply as JSON.
+- Exit `0`. Exit `1` when the tool refused the call. A usage error is `2`.
+
+An agent compiles its own change with two calls:
+
+```
+$ jazyk call begin_goals '{"select": ["change"]}'
+{
+  "batch": "b41-1",
+  "goals": [{"id": "g:reconcile-section:docs/orders.md#/orders/holds", ...}],
+  "workId": "w-797d336e0b58369be5021eb80d513836"
+}
+
+instructions:
+(the text of the change, and what to write down)
+
+this batch stays open: name it in every later call, e.g.
+  jazyk call done --work w-797d336e --input -
+$ jazyk call done --work w-797d336e --input - <<'JSON'
+{"edits": [...], "goals": [...]}
+JSON
+```
 
 ### jazyk ripple
 
@@ -1327,7 +1371,7 @@ nothing ([snippets](../benchmark/benchmark.md#snippets-from-a-real-project));
     commands `tasks`, `runs`, `run`, `run-status`, `run-log`, `run-cancel`.
   - Inspect: `trace`, `follow-ups`, `preview`, `explain`, `ripple`, `context`, `query`,
     `viewer`.
-  - Run by IDEs and agents, not by hand: `mcp`, `acp`, `lsp`, `agent`, `monitor`.
+  - Run by IDEs and agents, not by hand: `call`, `mcp`, `acp`, `lsp`, `agent`, `monitor`.
 - `jazyk <command> --help` prints that command's usage: its arguments, the options it
   honors (only those), and its exit codes where they carry meaning. `jazyk help <command>`
   is equivalent.

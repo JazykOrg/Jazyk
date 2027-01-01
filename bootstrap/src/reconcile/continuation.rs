@@ -24,6 +24,8 @@ pub(super) struct Continuation {
     pub dead_endpoint: usize,
     pub endpoint_error: String,
     #[serde(default)]
+    pub stopped_early: Option<String>,
+    #[serde(default)]
     pub opened: BTreeMap<String, Vec<String>>,
     pub active: Option<ActiveBatch>,
     pub completed: Vec<Receipt>,

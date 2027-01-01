@@ -98,13 +98,13 @@ A code block of steps is covered only when each behavioral step has a requiremen
 The coverage note and the goal justification account for each normative sentence by the requirement that carries it, by id when the id is known and by the statement's opening words when the mark rides in the same reply as the upserts that mint the ids: a justification claiming an extraction names a statement staged in this session or already recorded, and claiming a sentence extracted while staging nothing for it is a dishonest mark.
 
 {{! The gate compares sentences, never lines: an agent once shortened good quotes to match a wrapped line (docs/compiler/goals/reconcile-section.md#gate). }}
-Account for each sentence the edit added or changed. They stand on the lines marked +, and a structured opening lists them as `addedSentences`. A quote staged in this session that overlaps the sentence accounts for it, and so does a recorded quote that contains it whole. Quote whole sentences, wherever the lines break. A lead-in that says how the content after it is written or laid out is a requirement on that layout. For a genuinely non-normative sentence, repeat it in the `set_coverage` note and explain why it imposes no obligation.
+Account for each sentence the edit added or changed. They stand on the lines marked +, and a structured opening lists them as `addedSentences`. A quote staged in this session that overlaps the sentence accounts for it, and so does a recorded quote that contains it whole. Quote whole sentences, wherever the lines break. A lead-in that says how the content after it is written or laid out is a requirement on that layout. For a genuinely non-normative sentence, repeat its first words in the `set_coverage` note and explain why it imposes no obligation. One that only points somewhere else, e.g. "See [Refunds](refunds.md).", needs neither.
 
 When the section already yielded everything it states and no stale anchor or added sentence needs work, set the coverage mark and mark the goal done.
 
 ## Completion gate
 
-The gate checks the section's coverage mark, every stale anchor, and whether each staged quote locates in the section it names. For `covered`, a requirement or criterion must be sourced from the section, and every sentence the edit added or changed must be accounted for: by a staged quote, by a recorded quote that contains it whole, or by repeating a genuinely non-normative sentence in the `set_coverage` note with its reason.
+The gate checks the section's coverage mark, every stale anchor, and whether each staged quote locates in the section it names. For `covered`, a requirement or criterion must be sourced from the section, and every sentence the edit added or changed must be accounted for: by a staged quote, by a recorded quote that contains it whole, or by the first words of a genuinely non-normative sentence in the `set_coverage` note with its reason.
 
 {{#include_blob}}
 For a whole-file blob, a coverage note cannot substitute for a quoted reference.

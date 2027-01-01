@@ -20,6 +20,10 @@ pub struct BuildReport {
     pub tokens: u64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub suspend_reason: Option<String>,
+    // Why the build ended before its sessions reached every open goal: a cap, or an endpoint
+    // that answers only errors. Mirrors docs/compiler/reconciler.md#a-build-that-stops-early.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stopped_early: Option<String>,
     // Session-owned tasks the build's sweep removed.
     // Mirrors docs/consumers/gen.md#session-tasks-are-swept-when-unused.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -41,12 +45,17 @@ impl BuildReport {
         self.unsaved.is_none() && self.verdict.starts_with("converged")
     }
 
-    // The printed verdict, naming a refused verdict write.
+    // The printed verdict, naming why the build stopped early and a refused verdict write.
+    // Mirrors docs/frontends/cli.md#jazyk-compile.
     pub fn verdict_line(&self) -> String {
-        match &self.unsaved {
-            Some(why) => format!("{} (not saved: {})", self.verdict, why),
-            None => self.verdict.clone(),
+        let mut line = self.verdict.clone();
+        if let Some(why) = &self.stopped_early {
+            line.push_str(&format!(" (stopped early: {why})"));
         }
+        if let Some(why) = &self.unsaved {
+            line.push_str(&format!(" (not saved: {why})"));
+        }
+        line
     }
 }
 

@@ -46,6 +46,8 @@ struct Document {
     text: String,
     sections: BTreeMap<String, crate::model::Section>,
     links: Vec<(String, Range<usize>)>,
+    // Where each line starts, then the end of the text.
+    lines: Vec<usize>,
 }
 
 impl Document {
@@ -70,10 +72,15 @@ impl Document {
                 })
                 .collect()
         };
+        let mut lines = vec![0];
+        for line in text.split_inclusive('\n') {
+            lines.push(lines[lines.len() - 1] + line.len());
+        }
         Some(Self {
             text,
             sections,
             links,
+            lines,
         })
     }
 
@@ -81,18 +88,16 @@ impl Document {
         let Some(section) = self.sections.get(&source.section) else {
             return vec![];
         };
-        let start = self
-            .text
-            .split_inclusive('\n')
-            .take(section.lines[0])
-            .map(str::len)
-            .sum::<usize>();
-        let end = self
-            .text
-            .split_inclusive('\n')
-            .take(section.lines[1])
-            .map(str::len)
-            .sum::<usize>();
+        let at = |line: usize| self.lines[line.min(self.lines.len() - 1)];
+        let (start, end) = (at(section.lines[0]), at(section.lines[1]));
+        // Most sections hold no link, and then the place of the quote in it does not matter.
+        if !self
+            .links
+            .iter()
+            .any(|(_, r)| r.start < end && r.end > start)
+        {
+            return vec![];
+        }
         let Some(section_text) = self.text.get(start..end) else {
             return vec![];
         };

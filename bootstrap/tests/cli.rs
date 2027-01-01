@@ -17,6 +17,7 @@ const COMMANDS: &[&str] = &[
     "follow-ups",
     "dismiss",
     "revert",
+    "call",
     "check",
     "watch",
     "decompile",
@@ -465,6 +466,70 @@ fn the_loop_links_documents_to_code_without_a_model() {
     );
     ran(0, &["dismiss", &id, "--reason", "the document says so"]);
     ran(0, &["follow-ups", "--strict"]);
+}
+
+// An agent in a folder that no MCP server serves compiles its own change, one process per
+// call. Mirrors docs/frontends/cli.md#jazyk-call.
+#[test]
+fn an_agent_without_a_server_compiles_its_change() {
+    let s = Scratch::new("call");
+    s.project();
+    let git = |args: &[&str]| {
+        let out = Command::new("git")
+            .arg("-C")
+            .arg(s.work())
+            .args(["-c", "user.name=T", "-c", "user.email=t@example.com"])
+            .args(["-c", "commit.gpgsign=false"])
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{args:?}: {}", text(&out.stderr));
+    };
+    let doc = s.work().join("docs/alarm.md");
+    std::fs::create_dir_all(doc.parent().unwrap()).unwrap();
+    std::fs::write(&doc, "# Alarm\n\n## Snooze\n\nIt's a short sleep.\n").unwrap();
+    git(&["init", "-q", "-b", "main"]);
+    git(&["add", "-A"]);
+    git(&["commit", "-qm", "start"]);
+    let quote = "An alarm sleeps nine minutes.";
+    std::fs::write(&doc, format!("# Alarm\n\n## Snooze\n\n{quote}\n")).unwrap();
+
+    // `sync` prints the command that opens the text, ready to run.
+    let synced = text(&s.run(&["sync"]).stdout);
+    let offer = synced.split("itself: jazyk ").nth(1).unwrap();
+    let offer = offer.split(", or ").next().unwrap();
+    let (command, json) = offer.split_once(" '").unwrap();
+    let mut args: Vec<&str> = command.split(' ').collect();
+    args.push(json.trim_end_matches('\''));
+    let opened = s.run(&args);
+    let opened = text(&opened.stdout);
+    assert!(opened.contains("\ninstructions:\n"), "{opened}");
+    assert!(opened.contains(quote), "{opened}");
+    let work = opened.split("--work ").nth(1).unwrap();
+    let work = work.split_whitespace().next().unwrap();
+
+    let batch = |quote: &str| {
+        serde_json::json!({"summary": "read it", "edits": [{"section": "docs/alarm.md#/alarm/snooze",
+            "entities": [{"name": "Alarm", "quote": quote}],
+            "requirements": [{"statement": quote, "quote": quote, "entities": ["Alarm"]}],
+            "coverage": "covered", "justification": "It is a requirement."}]})
+        .to_string()
+    };
+    let input = s.work().join("batch.json");
+    let done = |batch: String| {
+        std::fs::write(&input, batch).unwrap();
+        s.run(&["call", "done", "--work", work, "--input", "batch.json"])
+    };
+    let refused = done(batch("An alarm sleeps ten minutes."));
+    assert_eq!(refused.status.code(), Some(1), "{}", text(&refused.stdout));
+    assert!(text(&refused.stdout).contains("quote-not-found"));
+    let saved = done(batch(quote));
+    let said = format!("{}{}", text(&saved.stdout), text(&saved.stderr));
+    assert_eq!(saved.status.code(), Some(0), "{said}");
+    assert!(said.contains("\"verdict\": \"converged\""), "{said}");
+    assert!(!text(&s.run(&["sync"]).stdout).contains("not in the graph yet"));
+    let gone = s.run(&["call", "done", "--work", "w-none"]);
+    assert_eq!(gone.status.code(), Some(2), "{}", text(&gone.stderr));
 }
 
 // A release of one section, of the change, and of nothing that does not exist.

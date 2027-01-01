@@ -616,7 +616,7 @@ The agent chooses the order of source work and checks, as in the CLI and ACP.
   leave memory first, and that job answers from its transcript the same way. The transcripts under `GET /api/trace`
   are the record of past runs; the job list is the record of this server's current
   work.
-- In the automatic compile mode a compile that ends `incomplete` (work parked, e.g.
+- In the automatic compile mode a compile that ends `incomplete` (work left open, e.g. by
   a transient endpoint outage) retries with the backoff `jazyk watch` uses: 30
   seconds doubling to 5 minutes, kept per document set for the life of the server,
   reset by a compile that completes or by a document change.

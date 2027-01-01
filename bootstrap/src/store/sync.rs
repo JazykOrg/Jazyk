@@ -137,6 +137,12 @@ impl Store {
         self.sync_docs_inner(parsed, None, false, None)
     }
 
+    // Whether the store has the documents as they are, so taking them in changes nothing.
+    pub(crate) fn holds(&self, parsed: &crate::reconcile::ParsedDocs) -> bool {
+        let inputs = self.decisions.inputs.keys();
+        self.changed_docs(parsed).is_empty() && inputs.into_iter().all(|d| parsed.contains_key(d))
+    }
+
     // Defer alignment persistence until the enclosing graph transaction succeeds.
     pub(super) fn sync_docs_for_commit(
         &mut self,

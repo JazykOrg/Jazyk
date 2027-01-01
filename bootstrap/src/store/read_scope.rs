@@ -19,6 +19,10 @@ pub(crate) struct ScopeIndex {
     instance_types: std::cell::OnceCell<BTreeMap<String, String>>,
     children: std::cell::OnceCell<BTreeMap<String, Vec<String>>>,
     scope_roots: std::cell::OnceCell<BTreeMap<String, Vec<String>>>,
+    findings: std::cell::OnceCell<std::collections::HashMap<String, BTreeSet<String>>>,
+    sticky: std::cell::OnceCell<std::collections::HashMap<String, Vec<String>>>,
+    spoken: std::cell::OnceCell<std::rc::Rc<crate::goals::SpokenText>>,
+    ledger_causes: std::cell::OnceCell<std::collections::HashMap<String, Cause>>,
     settled: std::cell::OnceCell<std::rc::Rc<crate::trace::Settled>>,
     indices: std::cell::OnceCell<std::rc::Rc<crate::derive::Indices>>,
 }
@@ -39,6 +43,16 @@ impl<'a> ReadScope<'a> {
             prev,
             _store: std::marker::PhantomData,
         }
+    }
+}
+
+impl<'a> ReadScope<'a> {
+    // The scope open over this store already, or one of its own for a pass that asks the
+    // same question about many nodes.
+    pub(crate) fn within(store: &'a Store) -> Option<ReadScope<'a>> {
+        ScopeIndex::of(store)
+            .is_none()
+            .then(|| ReadScope::enter(store))
     }
 }
 
@@ -97,6 +111,41 @@ impl ScopeIndex {
         self.settled
             .get_or_init(|| std::rc::Rc::new(compute()))
             .clone()
+    }
+
+    // Node id to the open diagnostics a session may settle that name it.
+    pub(crate) fn open_findings(
+        &self,
+        store: &Store,
+    ) -> &std::collections::HashMap<String, BTreeSet<String>> {
+        self.findings.get_or_init(|| {
+            let mut out = std::collections::HashMap::<String, BTreeSet<String>>::new();
+            for (id, d) in &store.graph.diagnostics {
+                if d.lifecycle == "open" && !crate::tools::harness_owned_rule(&d.rule) {
+                    for subject in &d.subjects {
+                        out.entry(subject.clone()).or_default().insert(id.clone());
+                    }
+                }
+            }
+            out
+        })
+    }
+
+    // What the statements and their quotes say, for a look for names in them.
+    pub(crate) fn spoken(&self, store: &Store) -> std::rc::Rc<crate::goals::SpokenText> {
+        let read = || std::rc::Rc::new(crate::goals::SpokenText::of(store));
+        self.spoken.get_or_init(read).clone()
+    }
+
+    // Subject to the record that explains a ledger goal on it.
+    pub(crate) fn ledger_causes(&self, store: &Store) -> &std::collections::HashMap<String, Cause> {
+        self.ledger_causes
+            .get_or_init(|| crate::goals::ledger_causes(store))
+    }
+
+    // Requirement id to its sticky partners, in diagnostic order.
+    pub(crate) fn sticky(&self, store: &Store) -> &std::collections::HashMap<String, Vec<String>> {
+        self.sticky.get_or_init(|| store.sticky_pairs())
     }
 
     // Parent id to its direct children, by id.

@@ -7,4 +7,4 @@ workflow: >-
 used_by:
   - "bootstrap/src/goals/reconcile_section.rs"
 ---
-{} is claimed covered, but nothing accounts for what the edit added or changed here: {}. Quote each sentence whole in the requirement or criterion that carries it, or repeat it in the coverage note and say why it states nothing.
+{} is claimed covered, but nothing accounts for what the edit added or changed here: {}. Quote each sentence whole in the requirement or criterion that carries it, or repeat its first words in the coverage note and say why it states nothing.

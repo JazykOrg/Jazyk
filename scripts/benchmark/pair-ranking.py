@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 OUTCOMES = ("merge", "contradiction", "duplicate-diagnostic", "consistent")
-DEFAULT_SCORE_CUTS = (4, 8)
+DEFAULT_SCORE_CUTS = (50, 75)
 
 
 @dataclass(frozen=True)
@@ -222,7 +222,7 @@ def main():
     for command in (sampling, evaluation):
         command.add_argument("candidates", type=Path, help="frozen candidate JSONL")
         command.add_argument("--score-cut", action="append", type=positive_integer,
-                             help="inclusive lower bound of a score band, repeatable (default: 4 and 8)")
+                             help="inclusive lower bound of a score band, repeatable (default: 50 and 75)")
     sampling.add_argument("--per-stratum", required=True, type=positive_integer)
     sampling.add_argument("--seed", type=int, default=0)
     evaluation.add_argument("--labels", required=True, type=Path, help="gate-reviewed label JSONL")

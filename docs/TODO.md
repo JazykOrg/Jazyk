@@ -173,8 +173,14 @@ landed: `settle_pairs`, a batch-level verdict list so one claim settles a batch'
 pairs, one entry per goal under the single calls' gates
 ([goal tools](./compiler/tools.md#goal-tools)); measured under Claude Code on the
 saas snapshot, a six-pair batch went from one claim per pair to one `settle_pairs`
-call plus `done`. Next: a `pairs-per-entity` limit in the registry (the lexically
-closest pairs, the rest left to `review-entity`, which reads every statement anyway).
+call plus `done`. Fourth, landed (2027-01-01): a pair scores by how much of the lighter
+statement the two share, rare words first, where a count of shared words decided before,
+and a requirement picks its best three. Measured on two finished extractions with no LLM
+call. This project's own graph (3618 requirements) goes from 13272 pairs to 1488, 613 of
+them mandatory, and 98 of its 124 merges still pair where 108 did. A large doc-first
+project (13167 requirements) goes from 56463 to 19791, 12703 of them mandatory. One
+session of this project settled a median of 46 pairs. Next: measure the optional pairs
+below 50 under a model, and drop them when they keep finding nothing.
 
 ### Pair progress and exact settlement (2026-11-30)
 

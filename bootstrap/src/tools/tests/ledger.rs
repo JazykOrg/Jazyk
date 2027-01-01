@@ -62,7 +62,7 @@ fn feedback_logs_with_its_caller_and_stages_nothing() {
     let dir = std::env::temp_dir().join(format!("jazyk-tool-fb-{}", crate::sys::process_id()));
     crate::vfs::remove_dir_all(&dir).ok();
     let mut t = session();
-    t.snapshot.out = dir.clone();
+    t.snapshot_mut().out = dir.clone();
     t.caller = crate::feedback::Caller {
         source: "turn".into(),
         target: "shop.md".into(),
@@ -154,7 +154,7 @@ fn ledger_sessions_own_the_tasks_they_add_and_other_scopes_do_not() {
         let _scope = crate::vfs::Scope::enter(&files);
         let mut tool = session();
         tool.gen.deliverable = "/project".into();
-        tool.snapshot.out = "/project/.jazyk/ds_main".into();
+        tool.snapshot_mut().out = "/project/.jazyk/ds_main".into();
         let goal = format!("g:{kind}:req:a-1");
         tool.scope.goals = vec![GoalScope {
             goal: goal.clone(),

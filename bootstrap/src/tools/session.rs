@@ -27,9 +27,11 @@ impl CallMemory {
     }
 }
 
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub struct ToolSession {
-    pub snapshot: Store,
+    // Shared: the batch, its saved record, and its commit all hold the store it read.
+    #[serde(default)]
+    pub snapshot: std::sync::Arc<Store>,
     pub scope: WorkScope,
     pub staged: Vec<Op>,
     pub done: Option<String>,
@@ -117,7 +119,7 @@ pub struct ToolSession {
     // checks the claims of its batch.
     // Mirrors docs/compiler/goals/review-entity.md#gate.
     #[serde(skip)]
-    pub opened: Option<Box<Store>>,
+    pub opened: Option<std::sync::Arc<Store>>,
     // The gate messages of the current call that did not refuse it.
     // Mirrors docs/compiler/follow-ups.md#edit-replies.
     #[serde(default)]
@@ -143,11 +145,12 @@ pub fn opened_package(name: &str, value: &mut Value, generation_in_prompt: bool)
 
 impl ToolSession {
     pub fn new(
-        snapshot: Store,
+        snapshot: impl Into<std::sync::Arc<Store>>,
         scope: WorkScope,
         mutation_limit: usize,
         default_budget: usize,
     ) -> ToolSession {
+        let snapshot = snapshot.into();
         // Placeholder; sessions that reach the gen tools (MCP, the runner) overwrite
         // it with the project-resolved settings.
         let gen = crate::gen::GenSettings::from_out(&snapshot.out);
@@ -199,6 +202,12 @@ impl ToolSession {
         }
     }
 
+    // The store of a fixture that changes after its session opened.
+    #[cfg(test)]
+    pub(crate) fn snapshot_mut(&mut self) -> &mut Store {
+        std::sync::Arc::make_mut(&mut self.snapshot)
+    }
+
     // A session whose writes are conversational edits.
     pub fn conversational(mut self) -> ToolSession {
         self.policy = crate::store::EditPolicy::Open;
@@ -247,7 +256,7 @@ impl ToolSession {
             repeats: self.repeats.clone(),
             last_answers: self.last_answers.clone(),
             feedback_count: self.feedback_count,
-            loaded: Some(self.loaded.clone()),
+            loaded: Some(self.loaded.for_next_snapshot()),
             skills: Some(self.skills.clone()),
             generation: Some(self.snapshot.status.generation),
             file_hashes: self.file_hashes.clone(),
@@ -299,35 +308,13 @@ impl ToolSession {
             all_or_nothing: false,
             rebased_from: None,
             policy: self.policy,
-            base: Some(Box::new(self.snapshot.clone())),
+            base: Some(self.snapshot.clone()),
             intake: None,
             actor: serde_json::to_value(&self.caller).ok(),
             work_id: None,
             validation: None,
             progress: None,
         }
-    }
-
-    // Move the open session onto a newer store after a commit conflict: reads see the
-    // current generation, the conflicting staged mutations (by index) and the goal
-    // outcomes another commit settled are dropped, the rest stay staged.
-    // Mirrors docs/compiler/graph.md#commit-conflicts.
-    pub fn rebase_onto(
-        &mut self,
-        store: crate::store::Store,
-        drop_ops: &BTreeSet<usize>,
-        drop_goals: &BTreeSet<String>,
-    ) {
-        self.snapshot = store;
-        let mut index = 0;
-        self.staged.retain(|_| {
-            let keep = !drop_ops.contains(&index);
-            index += 1;
-            keep
-        });
-        self.outcomes.retain(|goal, _| !drop_goals.contains(goal));
-        self.claims.retain(|goal, _| !drop_goals.contains(goal));
-        self.done = None;
     }
 
     pub fn unstage(&mut self, indices: &BTreeSet<usize>) -> Result<(), ToolError> {

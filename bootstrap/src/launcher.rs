@@ -72,6 +72,7 @@ pub(crate) const COMMAND_GROUPS: &[(&str, &[(&str, &str)])] = &[
         ("viewer [--out FILE]", "render the graph to a self-contained HTML page"),
     ]),
     ("run by IDEs and agents, not by hand", &[
+        ("call <tool> [JSON] [--work ID]", "one tool of the MCP server, in a folder that no server serves; --list names the tools"),
         ("mcp <toolsets>", "the MCP server: all, compile,generate,verify,runtime,decompile,benchmark,chat,graph"),
         ("acp [install --ide CLIENT]", "the IDE-facing ACP proxy; `install` registers it with an editor"),
         ("lsp", "language server over stdio (reads the graph; writes only through its explicit commands)"),
@@ -200,6 +201,7 @@ const VALUE_OPTIONS: &[&str] = &[
     "--input",
     "--severity",
     "--reason",
+    "--work",
 ];
 
 // How many positional arguments a command takes (None: any number), and the
@@ -248,6 +250,7 @@ pub(crate) fn command_shape(cmd: &str) -> Option<(Option<usize>, &'static [&'sta
         ),
         "dismiss" => (Some(1), &["--reason", "--undo", "--base", "--json"]),
         "revert" => (Some(1), &["--json"]),
+        "call" => (Some(2), &["--input", "--work", "--list", "--json"]),
         "decompile" => (None, &[]),
         "status" => (Some(0), &["--json", "--costs"]),
         "version" => (Some(0), &["--json"]),
@@ -365,7 +368,7 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              with its counts last.\n\n\
              options:\n  \
              --sessions N    run at most N sessions, then stop with an honest incomplete\n  \
-             \x20               (0 derives the board and parks every goal without an LLM call)\n  \
+             \x20               (0 derives the board without an LLM call)\n  \
              --select PART   only a part of the documents: PATH, PATH:12-40 (lines),\n  \
              \x20               PATH#SECTION, or `change` for what your change touched\n  \
              --verbose, -v   every session's prompt, the goal cascade, raw payloads\n  \
@@ -501,6 +504,25 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              --json   the reply of the revert tool instead of text\n\
              {}\n\n\
              exit: 0; 1 when the generation kept no copy; 2 on a usage error",
+            COMMON_OUT
+        ),
+        "call" => format!(
+            "usage: jazyk call <tool> [JSON] [--input FILE] [--work ID] [--json]\n       \
+             jazyk call [tool] --list [--json]\n\n\
+             Call one tool of the MCP server (`jazyk mcp all`) and print its reply, for an\n\
+             agent in a folder that no server serves. Paths in the arguments are relative\n\
+             to the project root. A batch stays open between two calls: the reply that\n\
+             opens it ends with its --work ID, and each later call on it names that ID.\n\n\
+             arguments:\n  \
+             <tool>   e.g. begin_goals, done, get_entity, update_requirement\n  \
+             JSON     the arguments of the tool as one object\n\n\
+             options:\n  \
+             --list         name the tools; with a tool, show its arguments\n  \
+             --input FILE   read the arguments from a JSON or YAML file, - for stdin\n  \
+             --work ID      the open batch the call works on; its first characters do\n  \
+             --json         the whole reply as JSON\n\
+             {}\n\n\
+             exit: 0; 1 when the tool refused the call; 2 on a usage error",
             COMMON_OUT
         ),
         "watch" => format!(
@@ -952,6 +974,7 @@ pub fn run() {
                 "--input" => opts.input = Some(v),
                 "--severity" => opts.severity = Some(v),
                 "--reason" => opts.reason = Some(v),
+                "--work" => opts.work = Some(v),
                 _ => unreachable!("every value option is matched"),
             }
             i += 1;
@@ -1099,6 +1122,7 @@ pub fn run() {
         "sync",
         "follow-ups",
         "dismiss",
+        "call",
     ]
     .contains(&cmd.as_str())
         && !opts.strict
@@ -1183,6 +1207,7 @@ pub fn run() {
             }
             cli::run_revert(&positional, &opts)
         }
+        "call" => cli::run_call(&positional, &opts),
         "watch" => cli::run_watch(&positional, &opts),
         "status" => cli::run_status(&opts),
         "version" => {
@@ -1223,12 +1248,10 @@ pub fn run() {
             Some(arg) => {
                 // The toolsets served, comma separated: compile, generate, verify,
                 // decompile, benchmark, chat, graph.
-                // `all` is the union an agent working a whole project needs
-                // (docs/frontends/mcp.md#toolsets): benchmark and graph stay out.
                 let mut modes: Vec<String> = Vec::new();
                 for m in arg.split(',').map(|m| m.trim()).filter(|m| !m.is_empty()) {
                     let expanded: &[&str] = if m == "all" {
-                        &["compile", "generate", "verify", "decompile", "chat"]
+                        mcp::ALL
                     } else {
                         std::slice::from_ref(&m)
                     };

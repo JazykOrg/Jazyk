@@ -425,7 +425,7 @@ fn borrowed<'a, T: Clone>((id, n): (&'a String, &'a T)) -> (&'a String, Cow<'a, 
 // what this process last wrote or verified there from a value with the same
 // fingerprint: then its bytes already equal the serialized value, and the save skips
 // serializing it. Mirrors docs/compiler/graph.md#writes-and-unreadable-files.
-fn write_tracked<T: Serialize, V: Serialize>(
+pub(super) fn write_tracked<T: Serialize, V: Serialize>(
     path: &Path,
     key: &str,
     source: &T,
@@ -456,14 +456,14 @@ thread_local! {
 // modification time, inode) then. Any other write to the file replaces its inode or
 // moves its time, so a file whose identity still matches holds those bytes. An
 // in-memory tree keeps none: its reads cost no disk.
-mod written {
+pub(super) mod written {
     use serde::Serialize;
     use std::collections::HashMap;
     use std::path::{Path, PathBuf};
     use std::sync::{LazyLock, Mutex};
 
     #[derive(Clone, Copy, PartialEq)]
-    struct Identity {
+    pub(in crate::store) struct Identity {
         len: u64,
         modified: std::time::SystemTime,
         inode: u64,
@@ -472,11 +472,18 @@ mod written {
     static SEEN: LazyLock<Mutex<HashMap<PathBuf, (u128, Identity)>>> =
         LazyLock::new(|| Mutex::new(HashMap::new()));
 
-    fn tracked() -> bool {
+    // The highest generation each run file names, with the file it was read from.
+    static FLOORS: LazyLock<Mutex<HashMap<PathBuf, (u64, Identity)>>> =
+        LazyLock::new(|| Mutex::new(HashMap::new()));
+
+    pub(in crate::store) fn tracked() -> bool {
         cfg!(not(target_arch = "wasm32")) && !crate::vfs::is_scoped()
     }
 
-    fn identity(path: &Path) -> Option<Identity> {
+    pub(in crate::store) fn identity(path: &Path) -> Option<Identity> {
+        if !tracked() {
+            return None;
+        }
         let m = std::fs::metadata(path).ok()?;
         #[cfg(unix)]
         let inode = std::os::unix::fs::MetadataExt::ino(&m);
@@ -502,7 +509,7 @@ mod written {
 
     // A 128-bit hash of the key and the value's JSON form: equal fingerprints mean
     // equal values, so equal serialized bytes.
-    pub(super) fn fingerprint<T: Serialize>(key: &str, value: &T) -> Option<u128> {
+    pub(in crate::store) fn fingerprint<T: Serialize>(key: &str, value: &T) -> Option<u128> {
         use siphasher::sip128::Hasher128;
         if !tracked() {
             return None;
@@ -514,7 +521,7 @@ mod written {
         Some(w.0.finish128().as_u128())
     }
 
-    pub(super) fn holds(path: &Path, fp: u128) -> bool {
+    pub(in crate::store) fn holds(path: &Path, fp: u128) -> bool {
         let Some(seen) = SEEN.lock().unwrap().get(path).copied() else {
             return false;
         };
@@ -533,6 +540,18 @@ mod written {
     pub(super) fn forget(path: &Path) {
         if tracked() {
             SEEN.lock().unwrap().remove(path);
+        }
+    }
+
+    pub(in crate::store) fn floor(path: &Path) -> Option<u64> {
+        let (floor, file) = FLOORS.lock().unwrap().get(path).copied()?;
+        (identity(path) == Some(file)).then_some(floor)
+    }
+
+    // `file` is what stood there before the read that found `floor`.
+    pub(in crate::store) fn set_floor(path: &Path, file: Option<Identity>, floor: u64) {
+        if let Some(file) = file {
+            (FLOORS.lock().unwrap()).insert(path.to_path_buf(), (floor, file));
         }
     }
 }
@@ -688,7 +707,7 @@ pub(super) fn write_durable(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
 // fsync. On Apple platforms `sync_all` issues F_FULLFSYNC, a drive cache flush per
 // file; plain fsync gives the same ordering against a crash of the system.
 #[cfg(not(target_arch = "wasm32"))]
-fn sync_file(f: &std::fs::File) -> std::io::Result<()> {
+pub(crate) fn sync_file(f: &std::fs::File) -> std::io::Result<()> {
     #[cfg(target_vendor = "apple")]
     {
         use std::os::fd::AsRawFd;
@@ -1074,16 +1093,6 @@ impl Store {
         .unwrap_or_else(|| Self::load(out).graph.redirects)
     }
 
-    pub(crate) fn committed_generation(out: &Path) -> u64 {
-        Self::stable_metadata(out, || {
-            if !crate::layout::store_file(out).vexists() {
-                return None;
-            }
-            disk_generation(out).ok().flatten()
-        })
-        .unwrap_or_else(|| Self::load(out).status.generation)
-    }
-
     pub fn load(out: &Path) -> Store {
         // The browser engine's tree changes only through its own writes: a load of an
         // unchanged tree is the last one's copy (docs/frontends/wasm.md#filesystem).
@@ -1383,7 +1392,7 @@ impl Store {
             let (decisions, lookalikes) = super::v5::load_decisions(out, &mut errors);
             store.decisions = decisions;
             store.status.lookalikes = lookalikes;
-            let run: super::v5::RunFile = shard(&crate::layout::run_file(out), &mut errors);
+            let run = super::v5::load_run(out, &mut errors);
             store.status.changes = run.changes;
             store.status.parked = run.parked;
             store.status.alignment =
@@ -1756,8 +1765,9 @@ impl Store {
         }
     }
 
-    // A commit's write: the mentions in their canonical order, then the files.
-    pub(super) fn verify_publication(&self) -> Result<(), String> {
+    // A commit reads back what it wrote. The result is the store as the files hold it,
+    // without the findings that a load adds.
+    pub(super) fn verify_publication(&self) -> Result<Store, String> {
         let loaded = Self::load_once(&self.out, false);
         if !loaded.load_errors.is_empty() {
             return Err(loaded.load_errors.join("; "));
@@ -1799,9 +1809,10 @@ impl Store {
                 return Err(format!("saved source differs: {doc}"));
             }
         }
-        Ok(())
+        Ok(loaded)
     }
 
+    // A commit's write: the mentions in their canonical order, then the files.
     pub(super) fn persist(&mut self) {
         if let Err(error) = self.persist_retiring_sources(&[]) {
             eprintln!("[jazyk] error: {error}");

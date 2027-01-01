@@ -551,7 +551,7 @@ impl ToolSession {
     // The graph the authored fields of a diagram are checked against. A conversational
     // edit may name nodes that do not exist, so each one stands in as an empty node.
     fn diagram_snapshot(&self, authored: &BTreeMap<String, Value>) -> Store {
-        let mut available = self.snapshot.clone();
+        let mut available = Store::clone(&self.snapshot);
         available
             .graph
             .entities

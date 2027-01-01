@@ -6,7 +6,8 @@ prose and builds a graph; this consumer reads the graph, through the
 [read tools](../compiler/tools.md#read-tools), and produces pages, rendered diagrams,
 reports, and proposals that improve the prose. Nothing is written to a source file
 without human review. The outputs are deterministic. `jazyk docsgen` renders them on
-demand. Compilation renders them during finalization, including a build that parks work.
+demand. Compilation renders them during finalization, including a build that leaves work
+open.
 
 ## The requirements document
 

@@ -274,7 +274,7 @@ fn criteria_goals_pack_up_to_the_cap() {
     );
 }
 
-// A pair batch charges each requirement once: one long statement paired with six
+// A pair batch charges each requirement once: one long statement picked by six
 // others loads once, so its six pairs ride one session where charging both sides
 // per pair would cut them in two. Mirrors docs/compiler/reconciler.md#batching.
 #[test]
@@ -315,14 +315,17 @@ fn a_shared_side_is_charged_once_per_pair_batch() {
         );
     }
     s.status.generation = 5;
-    record(
-        &mut s,
-        5,
-        store::CHANGE_REQ_REVISED,
-        "req:t-0",
-        "fields",
-        json!({}),
-    );
+    for i in 1..=words.len() {
+        let id = format!("req:t-{i}");
+        record(
+            &mut s,
+            5,
+            store::CHANGE_REQ_REVISED,
+            &id,
+            "fields",
+            json!({}),
+        );
+    }
     let b = derive(&s);
     let pairs: Vec<&Goal> = b
         .goals
@@ -663,14 +666,17 @@ fn an_overflowing_pair_recharges_in_full() {
         );
     }
     s.status.generation = 5;
-    record(
-        &mut s,
-        5,
-        store::CHANGE_REQ_REVISED,
-        "req:t-0",
-        "fields",
-        json!({}),
-    );
+    for i in 1..=words.len() {
+        let id = format!("req:t-{i}");
+        record(
+            &mut s,
+            5,
+            store::CHANGE_REQ_REVISED,
+            &id,
+            "fields",
+            json!({}),
+        );
+    }
     let b = derive(&s);
     let pairs: Vec<&Goal> = b
         .goals
@@ -896,4 +902,56 @@ fn mixed_judgment_and_retrace_work_has_separate_commit_boundaries() {
         batches.iter().any(|b| b.goals.len() == 2),
         "same-kind goals still batch"
     );
+}
+
+// Pairs batch by closeness, whatever their age. A looser batch never counts as newer than a
+// closer one, so a review with newer evidence goes before both. At the same age the pairs go
+// first. Mirrors docs/compiler/reconciler.md#batch-order.
+#[test]
+fn the_closest_pairs_go_first() {
+    let mut store = Store::default();
+    // One pair fills a batch.
+    let long = "The till rings. ".repeat(3_000);
+    for id in ["req:a", "req:b", "req:c", "req:d"] {
+        let requirement = Requirement {
+            statement: long.clone(),
+            entities: vec!["ent:till".into()],
+            ..Default::default()
+        };
+        store.graph.requirements.insert(id.into(), requirement);
+    }
+    let goals = [
+        ("rejudge-pair", "req:a~req:b", 9, 60),
+        ("rejudge-pair", "req:c~req:d", 3, 90),
+        ("review-entity", "ent:till", 5, 0),
+    ];
+    let mut board = derive(&store);
+    board.goals.clear();
+    board.readiness.clear();
+    board.closeness.clear();
+    for (kind, target, age, score) in goals {
+        let goal = Goal {
+            id: format!("g:{kind}:{target}"),
+            kind: kind.into(),
+            target: target.into(),
+            class: "compile".into(),
+            mandatory: true,
+            ..Default::default()
+        };
+        board.readiness.insert(goal.id.clone(), Ready::Ready);
+        board.ages.insert(goal.id.clone(), age);
+        if kind == "rejudge-pair" {
+            board.closeness.insert(goal.id.clone(), score);
+        }
+        board.goals.push(goal);
+    }
+    let order = |board: &Board| -> Vec<String> {
+        let batches = board.form_batches(&store, &project_for(&store));
+        batches.iter().map(|b| b.goals.join(" ")).collect()
+    };
+    let (close, loose) = ("g:rejudge-pair:req:c~req:d", "g:rejudge-pair:req:a~req:b");
+    let review = "g:review-entity:ent:till";
+    assert_eq!(order(&board), [review, close, loose]);
+    board.ages.insert(review.into(), 3);
+    assert_eq!(order(&board), [close, loose, review]);
 }

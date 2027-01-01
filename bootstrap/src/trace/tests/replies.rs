@@ -126,6 +126,72 @@ fn an_empty_change_says_where_to_look() {
     assert!(v["change"].get("note").is_none(), "{v}");
 }
 
+// The default branch was thousands of commits ahead of its upstream, and a trace there listed
+// them all. Mirrors docs/compiler/trace.md#the-change.
+#[test]
+fn an_upstream_far_behind_is_no_base() {
+    let s = Sample::new("far-upstream");
+    let pushed = s.git(&["rev-parse", "HEAD"]);
+    s.git(&["update-ref", "refs/remotes/origin/main", pushed.trim()]);
+    for (key, value) in [
+        ("remote.origin.url", "."),
+        ("remote.origin.fetch", "+refs/heads/*:refs/remotes/origin/*"),
+        ("branch.main.remote", "origin"),
+        ("branch.main.merge", "refs/heads/main"),
+    ] {
+        s.git(&["config", key, value]);
+    }
+    s.write(CODE, "LEAD = 7\n");
+    s.git(&["commit", "-q", "-am", "Not pushed"]);
+    let change = |s: &Sample| s.trace(json!({}))["change"].clone();
+    let seen = change(&s);
+    assert_eq!(
+        (&seen["base"], &seen["files"]),
+        (&json!("origin/main"), &json!(1)),
+        "{seen}"
+    );
+    for n in 0..crate::limits::UNPUSHED_COMMITS {
+        s.git(&["commit", "-q", "--allow-empty", "-m", &format!("Step {n}")]);
+    }
+    let seen = change(&s);
+    assert_eq!(
+        (&seen["base"], &seen["files"]),
+        (&json!("HEAD"), &json!(0)),
+        "{seen}"
+    );
+    assert!(seen["note"].as_str().unwrap().contains("`base`"), "{seen}");
+}
+
+// The default branch of this machine was far ahead of the remote one, and every trace showed
+// the whole distance. Mirrors docs/compiler/trace.md#the-change.
+#[test]
+fn a_branch_is_compared_with_the_nearer_default_branch() {
+    let s = Sample::new("nearer-base");
+    let pushed = s.git(&["rev-parse", "HEAD"]);
+    s.git(&["update-ref", "refs/remotes/origin/main", pushed.trim()]);
+    s.write(CODE, "LEAD = 7\n");
+    s.git(&["add", "-A"]);
+    s.git(&["commit", "-q", "-m", "Merged here, not pushed"]);
+    s.git(&["checkout", "-q", "-b", "feature"]);
+    s.write("src/mail.py", "SUBJECT = 1\n");
+    let change = |s: &Sample| s.trace(json!({}))["change"].clone();
+    let seen = change(&s);
+    assert_eq!(
+        (&seen["base"], &seen["files"]),
+        (&json!("main"), &json!(1)),
+        "{seen}"
+    );
+    // Once the remote has it, both forks are the same commit.
+    let merged = s.git(&["rev-parse", "main"]);
+    s.git(&["update-ref", "refs/remotes/origin/main", merged.trim()]);
+    let seen = change(&s);
+    assert_eq!(
+        (&seen["base"], &seen["files"]),
+        (&json!("origin/main"), &json!(1)),
+        "{seen}"
+    );
+}
+
 #[test]
 fn a_search_for_candidates_says_when_there_are_none() {
     let s = Sample::new("no-candidates");

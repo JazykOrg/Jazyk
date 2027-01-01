@@ -105,8 +105,10 @@ neighborhood, one view), filled until the context budget says stop. A GC goal is
 when the open or parked compile work that blocks its cone under
 [GC gating](./reconciler.md#gc-gating) has settled. Compile and GC interleave in bursts. Sessions run concurrently,
 synchronized only by their commits ([concurrent work](./control-plane.md#concurrent-work)). Hard thresholds
-[escalate](./reconciler.md#escalation) optional goals to mandatory. Exhausted budgets
-[park](./reconciler.md#parked-and-failed) goals; the next build derives the same work.
+[escalate](./reconciler.md#escalation) optional goals to mandatory. A goal that four
+sessions left open [parks](./reconciler.md#parked-and-failed). An exhausted budget
+[stops the build](./reconciler.md#a-build-that-stops-early); the next build derives the
+same work.
 [Flip detection](./reconciler.md#flip-detection) parks oscillation for a human.
 
 ### The serving
@@ -204,8 +206,8 @@ re-deriving after each → checks → verdict
   [docsgen](../consumers/docsgen.md) renders, and the
   [verdict](./compilation.md#convergence) closes the build: `converged` with its
   `backlog`, `blocked` and `optional` counts, or `incomplete` with open, failed, blocked,
-  and optional counts. Budget exhaustion parks the leftovers in the build's progress; the
-  next build derives the same work and resumes it.
+  and optional counts. A build that exhausts its budget leaves the remaining goals open;
+  the next build derives the same work.
 
 [Compilation](./compilation.md#a-build) states the sequence in full, with the
 [edit paths](./compilation.md#edit-paths) that feed it and the

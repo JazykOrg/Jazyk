@@ -2,6 +2,7 @@
 //! never runs a repository's configured monitor or diff driver, never takes an optional
 //! lock, and gives up at its limit. Mirrors docs/compiler/trace.md#the-change.
 use std::cell::Cell;
+use std::collections::BTreeSet;
 use std::io::{Read, Write};
 use std::path::Path;
 use std::process::{Command, Stdio};
@@ -52,6 +53,15 @@ impl<'a> Git<'a> {
             self.late.set(true);
         }
         answer
+    }
+
+    // The ones among these paths that the repository ignores, in one process.
+    pub(crate) fn ignored(&self, paths: impl Iterator<Item = String>) -> BTreeSet<String> {
+        let input = paths.flat_map(|path| (path + "\0").into_bytes()).collect();
+        let told = self.output(&["check-ignore", "-z", "--stdin"], Some(input));
+        records(&told.unwrap_or_default())
+            .map(String::from)
+            .collect()
     }
 
     // The contents of several objects in one process, each None when git has no such object.

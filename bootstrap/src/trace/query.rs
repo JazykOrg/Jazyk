@@ -7,7 +7,7 @@ use super::items::{place, Anchor};
 use super::links::{overlap, Holder, Intent};
 use super::lists::strings;
 use super::report::{counts, listed, Item};
-use super::resolve::relative;
+use super::resolve::{choices, did_you_mean, relative};
 use super::topic::Topic;
 use super::world::{At, Part, Refusal, World};
 use super::TEXT;
@@ -34,7 +34,8 @@ struct Asked {
     components: Vec<(usize, String)>,
     // What the reply's follow-ups are about.
     scopes: Vec<String>,
-    unknown: Vec<(String, String)>,
+    // What names nothing, and how to repair that.
+    unknown: Vec<(String, Option<String>)>,
     // The call names sections, so the reply has room for more of each.
     close: bool,
     // The sections it names, not the ones that came with a whole document or folder.
@@ -111,13 +112,14 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
         world.find(query, &mut asked);
     }
     if !asked.unknown.is_empty() && asked.unknown.len() == paths.len() && query.is_empty() {
-        let (name, near) = &asked.unknown[0];
+        let (name, repair) = &asked.unknown[0];
         return Err(Refusal::new(
             "unknown-path",
-            if near.is_empty() {
-                TEXT.fill("traces-nothing", &[("name", name)])
-            } else {
-                TEXT.fill("traces-nothing-near", &[("name", name), ("near", near)])
+            match repair {
+                None => TEXT.fill("traces-nothing", &[("name", name)]),
+                Some(repair) => {
+                    TEXT.fill("traces-nothing-near", &[("name", name), ("repair", repair)])
+                }
             },
         ));
     }
@@ -210,10 +212,10 @@ pub fn trace(at: &At, args: &Value) -> Result<Value, Refusal> {
         v["unknown"] = asked
             .unknown
             .iter()
-            .map(|(name, near)| {
+            .map(|(name, repair)| {
                 let mut u = json!({"path": name});
-                if !near.is_empty() {
-                    u["repair"] = json!(TEXT.fill("did-you-mean", &[("name", near)]));
+                if let Some(repair) = repair {
+                    u["repair"] = json!(repair);
                 }
                 u
             })
@@ -255,7 +257,7 @@ impl World {
             .find(|k| bare.starts_with(**k))
         {
             if !self.ask_id(id, bare, asked) {
-                asked.unknown.push((name.into(), String::new()));
+                asked.unknown.push((name.into(), None));
             }
             return;
         }
@@ -271,9 +273,7 @@ impl World {
                     }
                 }
                 Err(_) if self.ask_removed(bare, asked) => {}
-                Err(why) => asked
-                    .unknown
-                    .push((name.into(), why.repair.unwrap_or_default())),
+                Err(why) => asked.unknown.push((name.into(), why.repair)),
             }
             return;
         }
@@ -325,8 +325,15 @@ impl World {
             asked.file(&path);
             return;
         }
-        let near = self.nearest_path(&path).unwrap_or_default();
-        asked.unknown.push((name.into(), near));
+        let ends = self.ending_in(&path);
+        if let [one] = ends.as_slice() {
+            return self.ask(one, asked);
+        }
+        let repair = match ends.is_empty() {
+            false => Some(choices(ends)),
+            true => self.nearest_path(&path).map(|near| did_you_mean(&near)),
+        };
+        asked.unknown.push((name.into(), repair));
     }
 
     // Whether a name is a section or a document that is gone and that something still

@@ -594,6 +594,27 @@ impl World {
         HashMap::new()
     }
 
+    // The paths git keeps out of the project. One that is not there counts too, e.g. a folder
+    // that only a build makes.
+    pub(super) fn ignored_by_git(&self, paths: &BTreeSet<&str>) -> BTreeSet<String> {
+        #[cfg(not(target_arch = "wasm32"))]
+        if !paths.is_empty() {
+            // A pattern for a folder fits what lies in it, and the folder itself only when it
+            // is there.
+            let inside = |path: &str| path.trim_end_matches('/').to_string() + "/-";
+            let asked = paths
+                .iter()
+                .flat_map(|path| [path.to_string(), inside(path)]);
+            let told = Git::new(&self.root, PATIENCE).ignored(asked);
+            let paths = paths.iter().map(|path| path.to_string());
+            return paths
+                .filter(|path| told.contains(path) || told.contains(&inside(path)))
+                .collect();
+        }
+        let _ = paths;
+        BTreeSet::new()
+    }
+
     // The commits before the change that wrote some files last, the latest first, each with
     // the ones it wrote. None when one of them is in no commit.
     pub(super) fn last_writes(

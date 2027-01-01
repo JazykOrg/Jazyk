@@ -481,7 +481,7 @@ mod tests {
                 ("because-named", &["name"]),
                 ("because-titled", &["name"]),
                 ("traces-nothing", &["name"]),
-                ("traces-nothing-near", &["name", "near"]),
+                ("traces-nothing-near", &["name", "repair"]),
                 ("matches-nothing", &["query"]),
                 ("says-nothing-of", &["words"]),
                 ("no-text-linked", &["files"]),

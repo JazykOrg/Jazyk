@@ -424,6 +424,7 @@ impl World {
         let mut out: Vec<Stated> = Vec::new();
         for (doc, d) in &self.docs {
             for part in &d.parts {
+                let of_tests = is_about_tests(&part.section);
                 for sentence in &part.sentences {
                     for span in code_spans(sentence) {
                         let leads = sentence
@@ -434,6 +435,7 @@ impl World {
                         // them.
                         let found = match self.resolve_path(doc, span) {
                             Resolved::Missing => None,
+                            _ if of_tests => continue,
                             Resolved::Found(path) if leads || path.ends_with('/') => Some(path),
                             Resolved::Ends(path) if leads => Some(path),
                             _ => continue,
@@ -468,6 +470,9 @@ impl World {
                 }
             }
         }
+        let lost = out.iter().filter(|s| s.found.is_none());
+        let ignored = self.ignored_by_git(&lost.map(|s| s.span.as_str()).collect());
+        out.retain(|s| s.found.is_some() || !ignored.contains(&s.span));
         out
     }
 
@@ -577,23 +582,20 @@ impl World {
         if let Some(path) = crate::md::resolve_rel(doc, bare).and_then(|p| known(&p)) {
             return Resolved::Found(path);
         }
-        // The unique folder or file whose path ends in it.
-        let tail = format!("/{bare}");
-        let last = bare.rsplit('/').next().unwrap_or(bare);
-        let mut ends: BTreeSet<&String> = self
-            .by_last_segment()
-            .get(last)
-            .into_iter()
-            .flatten()
-            .filter(|p| match p.strip_suffix('/') {
-                Some(folder) => folder.ends_with(&tail),
-                None => !folder_named && p.ends_with(&tail),
-            })
-            .collect();
-        if ends.len() == 1 {
-            return ends
-                .pop_first()
-                .map_or(Resolved::Other, |p| Resolved::Ends(p.clone()));
+        // The unique folder or file whose path ends in it, or that fits around the folders
+        // it leaves out.
+        let mut ends = self.ending_in(bare);
+        ends.retain(|p| !folder_named || p.ends_with('/'));
+        for gap in ["/.../", "/…/"] {
+            if let Some((from, to)) = bare.split_once(gap) {
+                let (from, to) = (format!("{from}/"), format!("/{to}"));
+                let below = self.files.range(from.clone()..);
+                let below = below.take_while(|file| file.starts_with(&from));
+                ends.extend(below.filter(|file| file.ends_with(&to)));
+            }
+        }
+        if let [one] = ends.as_slice() {
+            return Resolved::Ends((*one).clone());
         }
         // Something else on disk answers to it: a document, an asset, an ignored folder.
         // Or it would be a document.
@@ -609,6 +611,17 @@ impl World {
         } else {
             Resolved::Other
         }
+    }
+
+    // The files and the folders whose path ends in a name. The path of a folder ends in `/`.
+    pub(super) fn ending_in(&self, name: &str) -> Vec<&String> {
+        let bare = name.trim_matches('/');
+        let last = bare.rsplit('/').next().unwrap_or(bare);
+        let tail = format!("/{bare}");
+        let named = self.by_last_segment().get(last).into_iter().flatten();
+        named
+            .filter(|path| path.trim_end_matches('/').ends_with(&tail))
+            .collect()
     }
 
     fn exists_at_all(&self, path: &str) -> bool {
@@ -767,6 +780,12 @@ impl Resolved {
             Resolved::Missing | Resolved::Other => None,
         }
     }
+}
+
+// Whether a section or one above it is about tests, by the words of their headings.
+fn is_about_tests(section: &str) -> bool {
+    let mut words = section.split(['/', '-']);
+    words.any(|word| matches!(word, "test" | "tests" | "testing"))
 }
 
 pub(super) fn code_spans(sentence: &str) -> impl Iterator<Item = &str> {

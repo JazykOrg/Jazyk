@@ -138,6 +138,8 @@ pub(crate) struct ScriptedRunner {
     token: Mutex<Option<String>>,
     derivation: Mutex<Option<Derivation>>,
     fail: Mutex<Option<FailPlan>>,
+    // What happens elsewhere between the opening of a batch and its work.
+    meanwhile: Option<Box<dyn Fn(&BatchRun, &Store) + Send + Sync>>,
     pub calls: Arc<Mutex<Vec<Call>>>,
     pub boards: Arc<Mutex<Vec<BoardSnapshot>>>,
 }
@@ -235,6 +237,7 @@ impl ScriptedRunner {
             token: Mutex::new(None),
             derivation: Mutex::new(None),
             fail: Mutex::new(None),
+            meanwhile: None,
             calls: Default::default(),
             boards: Default::default(),
         }
@@ -871,9 +874,11 @@ impl SessionRunner for ScriptedRunner {
             "begin_goals",
             json!({"goals": batch.goal_ids()}),
         );
-        // The graph as the batch sees it: the same committed state the session's
-        // snapshot holds.
-        let snapshot = Store::load(&self.out);
+        // The graph as the batch sees it. Another session can have committed since it opened.
+        let snapshot = server.batch_snapshot();
+        if let Some(meanwhile) = &self.meanwhile {
+            meanwhile(batch, &snapshot);
+        }
         let mut ids: BTreeMap<String, String> = snapshot
             .graph
             .entities
@@ -2843,6 +2848,46 @@ fn two_slots_run_disjoint_batches_at_once_and_converge() {
         "[e2e two-slots] {} sessions, {} GC session(s) beside compile work",
         report.sessions, f.gc_beside_compile
     );
+}
+
+// The review of a diagram opens beside a session that still reads, and that one commits two
+// entities into its area first. The diagram lands, and the review opens again for them.
+// Mirrors docs/compiler/graph.md#commit-conflicts.
+#[test]
+fn a_review_whose_area_grew_meanwhile_lands_and_opens_again() {
+    let (_dir, project) = two_roots("grown-area");
+    let mut runner = Concurrent::new(&project, 2);
+    let out = project.out.clone();
+    let reviews = std::sync::atomic::AtomicUsize::new(0);
+    runner.inner.meanwhile = Some(Box::new(move |batch, opened| {
+        use std::sync::atomic::Ordering::SeqCst;
+        let wait = |until: &dyn Fn() -> bool| {
+            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
+            while !until() {
+                assert!(std::time::Instant::now() < deadline, "{} waits", batch.id);
+                std::thread::sleep(std::time::Duration::from_millis(5));
+            }
+        };
+        let known = opened.graph.entities.len();
+        if batch.kind() == "reconcile-section" && known > 0 {
+            wait(&|| reviews.load(SeqCst) > 0);
+        }
+        let review = "g:diagram-coverage:structure:scope:public";
+        if batch.goal_ids().iter().any(|id| id == review) && reviews.fetch_add(1, SeqCst) == 0 {
+            assert_eq!(known, 2);
+            wait(&|| Store::load(&out).graph.entities.len() == 4);
+        }
+    }));
+    let (report, events) = build(&project, &runner);
+    assert_clean_build(&report, &events);
+    let resolved = goal_events(&events, "resolved");
+    let reviews = resolved
+        .iter()
+        .filter(|goal| goal.contains("diagram-coverage:"));
+    assert!(reviews.count() > 1, "{resolved:?}");
+    let views = Store::load(&project.out).graph.views;
+    let members: Vec<usize> = views.values().map(|view| view.members.len()).collect();
+    assert!(members.contains(&4), "{views:?}");
 }
 
 // One slot is the sequential loop: the same sessions in the same order as the plain

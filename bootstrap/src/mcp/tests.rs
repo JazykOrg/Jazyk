@@ -18,6 +18,15 @@ mod selection;
 mod transport;
 mod workers;
 
+impl McpServer {
+    // The graph as the session of the open batch sees it, for a stand-in model.
+    pub(crate) fn batch_snapshot(&self) -> Arc<Store> {
+        let open = self.open.lock().unwrap();
+        let open = open.as_ref().expect("an open batch");
+        open.session.snapshot.clone()
+    }
+}
+
 // The project-level chat serving, the one `jazyk mcp chat` builds at the root.
 fn workspace_chat(dir: &std::path::Path, flags: BridgeFlags) -> McpServer {
     let project = crate::document_sets::Workspace::load(dir)

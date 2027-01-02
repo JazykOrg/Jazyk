@@ -1,6 +1,15 @@
 use super::*;
 use std::borrow::Cow;
 
+// The rules that measure an area, where other sessions write too.
+const AREA_RULES: [&str; 5] = [
+    "diagram-coverage",
+    "fan-out-over-limit",
+    "count-over-limit",
+    "over-limit",
+    "dangling-reference",
+];
+
 impl ToolSession {
     fn undecided_proposals(&self, proposals: &[String]) -> Vec<String> {
         crate::goals::undecided_proposals(&self.snapshot, &self.staged, proposals)
@@ -1964,12 +1973,21 @@ impl ToolSession {
                 problems.extend(self.claim_evidence(gs, &gs.goal, evidence));
             }
         }
-        ToolError::all(problems)?;
-        ToolError::all(self.batch_gates(checkpoint))?;
+        ToolError::all(self.as_opened(problems))?;
+        ToolError::all(self.as_opened(self.batch_gates(checkpoint)))?;
         let summary = Self::opt_str(args, "summary").unwrap_or_default();
         self.done = Some(summary);
         self.checkpoint = checkpoint;
         Ok(json!({"ok": true}))
+    }
+
+    // A commit answers for an area as its batch found it. What landed there since opens the
+    // goal again. Mirrors docs/compiler/graph.md#commit-conflicts.
+    fn as_opened(&self, mut problems: Vec<ToolError>) -> Vec<ToolError> {
+        if self.opened.is_some() {
+            problems.retain(|problem| !AREA_RULES.contains(&problem.rule.as_str()));
+        }
+        problems
     }
 
     // What the batch lacks for its commit. A refused claim names everything its own goal lacks.

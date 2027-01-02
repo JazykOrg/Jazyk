@@ -495,6 +495,15 @@ changed node receives a notice on its next reply and at `done`. Notices never
 drop staged work. Goal claims are revalidated on the current candidate graph;
 a previous resolution alone does not refuse a commit.
 
+A goal about an area answers for the area as its batch found it. Another commit can add to
+that area while the batch is open, and the session sees none of it. So the work lands, the
+goal is resolved, and it opens again with the change that the other commit made. This holds
+for the gate of a [diagram review](./goals/diagram-coverage.md#gate), for the counts of an
+[abstraction](./goals/abstract-entity.md#gate) and of a [split view](./goals/split-view.md#gate),
+and for the references that a [retrace](./goals/retrace.md#gate) looks for. A build of two
+sessions once refused a finished diagram because the other session had added two entities to
+its area.
+
 ### A document that changes while a batch is open
 
 A batch commits what it read. Its gates judge the text it opened with, also when the

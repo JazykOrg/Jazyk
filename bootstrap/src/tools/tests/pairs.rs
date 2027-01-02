@@ -312,3 +312,42 @@ fn settle_pairs_duplicate_resolved_and_the_per_entry_guard() {
         .unwrap_err();
     assert_eq!(err.rule, "bad-args");
 }
+
+fn repetition(t: &mut ToolSession, subjects: &[&str]) {
+    let finding = json!({"rule": "duplicate-requirement", "severity": "warning",
+        "subjects": subjects, "message": "Both say the same."});
+    let finding = serde_json::from_value(finding).unwrap();
+    let findings = &mut t.snapshot_mut().graph.diagnostics;
+    findings.insert("diag:duplicate-requirement-1".into(), finding);
+}
+
+// A verdict settles the finding on its pair: the merge ends it, and a conflict is no
+// repetition. Mirrors docs/compiler/goals/rejudge-pair.md#tools.
+#[test]
+fn a_verdict_settles_the_repetition_on_its_pair() {
+    let ended = json!(["diag:duplicate-requirement-1"]);
+    let mut t = pair_session();
+    repetition(&mut t, &["req:a", "req:b"]);
+    let merge = json!({"verdicts": [{"goal": "g:rejudge-pair:req:a~req:b",
+        "verdict": "duplicate", "justification": "The same obligation stated twice."}]});
+    let v = t.dispatch(PAIR_SETTLE_TOOL, &merge).unwrap();
+    assert_eq!(v["results"][0]["resolved"], ended, "{v}");
+    assert_eq!(t.staged.len(), 1, "{:?}", t.staged);
+
+    let conflict = json!({"verdicts": [{"goal": "g:rejudge-pair:req:a~req:c",
+        "verdict": "contradiction", "severity": "error",
+        "message": "held until checkout versus dropped after one hour",
+        "justification": "Both cannot hold."}]});
+    let mut t = pair_session();
+    repetition(&mut t, &["req:a", "req:c"]);
+    let v = t.dispatch(PAIR_SETTLE_TOOL, &conflict).unwrap();
+    assert_eq!(v["results"][0]["resolved"], ended, "{v}");
+    let resolved = |o: &Op| matches!(o, Op::ResolveDiagnostic { .. });
+    assert!(t.staged.iter().any(resolved), "{:?}", t.staged);
+
+    // One that names a third statement may be right about that one.
+    let mut t = pair_session();
+    repetition(&mut t, &["req:a", "req:b", "req:c"]);
+    let v = t.dispatch(PAIR_SETTLE_TOOL, &conflict).unwrap();
+    assert!(v["results"][0]["resolved"].is_null(), "{v}");
+}

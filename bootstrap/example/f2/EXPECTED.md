@@ -191,7 +191,7 @@ levels exist. What the pictures show:
    `buyer-shipping` and draws an actor named Buyer beside Customer: a visible failure.
 3. Contradiction: orders.md says an Order is paid within 21 days of placement,
    payment.md says within 30 days. Expect exactly one `contradiction` diagnostic on
-   `ent:order`, filed by `rejudge-pair`. Extracted as transitions, the two deadlines are
+   `ent:order`, filed by `review-entity`. Extracted as transitions, the two deadlines are
    two guards on one `placed → cancelled` pair, drawn as two arrows on `state/order`;
    `nondeterministic-transition` does not fire on them.
 4. Non-normative trap: inventory.md "Examples" section hides a real rule ("the Stock

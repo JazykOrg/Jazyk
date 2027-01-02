@@ -130,16 +130,8 @@ pub(super) fn claimed_after(claimed: &Option<String>, generation: u64) -> bool {
         .is_some_and(|n| n >= generation)
 }
 
-// Content tokens of a statement: normalized tokens minus stop words and the named
-// entities' own name tokens, crudely stemmed. The pair scorer's vocabulary.
-pub fn content_tokens(store: &Store, statement: &str, entities: &[String]) -> BTreeSet<String> {
-    content_token_words(store, statement, entities)
-        .into_iter()
-        .map(|(stemmed, _)| stemmed)
-        .collect()
-}
-
-// The content tokens of a statement in order, each stem paired with the word the
+// The content tokens of a statement in order: normalized tokens minus stop words and the
+// named entities' own name tokens, crudely stemmed. Each stem comes with the word the
 // statement wrote, for a hint that shows a word and never a stem.
 pub fn content_token_words(
     store: &Store,

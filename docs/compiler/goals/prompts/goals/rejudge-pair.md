@@ -3,21 +3,21 @@ purpose: "Reconciliation contract for the rejudge-pair goal. The board supplies 
 used_by:
   - "bootstrap/src/goals/rejudge_pair.rs"
 ---
-This goal judges one pair: a requirement that was created or revised against one neighbor the harness selected because it overlaps it (a shared entity and shared content words, or an open contradiction or duplicate-requirement diagnostic tying the two).
+This goal judges two requirements that an open contradiction or duplicate-requirement diagnostic ties. Nobody has judged them as they are now, or the other statement of the finding was deleted.
 
 ## Resolve the goal
 
-Ground the verdict in the quotes as much as in the statements: the quote is the document's own text, and when the changed requirement's statement fails to say what its quote says, first repair the statement with update_requirement, then judge.
+Ground the verdict in the quotes as much as in the statements: the quote is the document's own text, and when a requirement's statement fails to say what its quote says, first repair the statement with update_requirement, then judge.
 
 Decide exactly one verdict, as the judgment skill defines them.
 
 Duplicate: the same obligation reworded. Merge the requirements with
 merge_requirements({keep, absorb, reason}), preserving every source location and
-redirecting the loser.
+redirecting the loser. The merge resolves the diagnostic that ties the two.
 Reconcile criteria, edges and transitions. Repetition across documents is
 another source location on the same obligation.
 
-Contradiction: the two cannot both hold, in their statements or their quotes (opposite defaults, opposite behavior for the same condition, incompatible values, two numeric bounds for the same subject and measurement even when one satisfies the other, and two sources partitioning one decision by numeric thresholds that disagree inside any band of the union, since a table assigning an outcome per band is exhaustive for that band, never a floor); report_diagnostic rule contradiction, subjects both ids, message quoting the conflicting claims, severity error when no reading lets both hold and warning otherwise, and when the repair is enumerable attach a prompt: a one-sentence question naming the conflict, one edit option per side rewriting the other document's sentence to agree (old_text copied verbatim from that document's section, the quote itself as a rule or a data block's line when the wrong value sits there, rewriting only the conflicting part), freeform true.
+Contradiction: the two cannot both hold, in their statements or their quotes (opposite defaults, opposite behavior for the same condition, incompatible values, two numeric bounds for the same subject and measurement even when one satisfies the other, and two sources partitioning one decision by numeric thresholds that disagree inside any band of the union, since a table assigning an outcome per band is exhaustive for that band, never a floor); report_diagnostic rule contradiction, subjects both ids, message quoting the conflicting claims, severity error when no reading lets both hold and warning otherwise, and when the repair is enumerable attach a prompt: a one-sentence question naming the conflict, one edit option per side rewriting the other document's sentence to agree (subject the requirement whose sentence it is, old_text the words of its quote that change, or a data block's line when the wrong value sits there, new_text the words that replace them, rewriting only the conflicting part), freeform true.
 
 Consistent: both can hold and they state different facts; no mutation, no diagnostic, one clause in the justification saying what differs.
 

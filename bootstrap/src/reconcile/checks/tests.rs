@@ -571,7 +571,7 @@ fn broken_links_use_current_files_and_resolve_without_model_calls() {
 #[test]
 fn one_stemmer_in_two_stages() {
     use crate::store::{content_stem, suffix_stem};
-    // Mirrors docs/compiler/reconciler.md#pairs.
+    // Mirrors docs/compiler/goals/review-entity.md#near-order.
     for (word, suffix, content) in [
         ("files", "file", "fil"),
         ("filed", "fil", "fil"),

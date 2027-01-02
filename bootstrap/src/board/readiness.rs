@@ -96,48 +96,6 @@ impl Board {
         self.records.get(goal_id).cloned().unwrap_or_default()
     }
 
-    // The pair waiting under the degree cap for a goal id or a pair target.
-    pub fn waiting_pair(&self, id_or_target: &str) -> Option<&goals::WaitingPair> {
-        let id = if id_or_target.starts_with("g:rejudge-pair:") {
-            id_or_target.to_string()
-        } else {
-            goals::goal_id("rejudge-pair", id_or_target)
-        };
-        self.waiting.get(&id)
-    }
-
-    // One line for a waiting pair: that it waits, its score, the full side.
-    pub(super) fn explain_waiting(&self, store: &Store, w: &goals::WaitingPair) -> String {
-        let mandatory = match goals::is_close(w.score) {
-            true => "mandatory",
-            false => "optional",
-        };
-        let mut s = format!(
-            "g:rejudge-pair:{}  rejudge-pair, compile, {}, waiting under the cap\n",
-            w.target, mandatory
-        );
-        s.push_str(&format!(
-            "  waits:  score {}; {} hold(s) {} open pairs ({})\n",
-            w.score,
-            w.full.join(" and "),
-            crate::limits::PAIRS_PER_REQUIREMENT_CAP,
-            crate::limits::PAIRS_PER_REQUIREMENT
-        ));
-        s.push_str(&format!(
-            "  cause:  g{} mutation {} via {}\n",
-            w.cause.generation, w.cause.mutation, w.cause.via
-        ));
-        if let Some((a, b)) = goals::pair_members(&w.target) {
-            for c in store.status.changes.iter().filter(|c| {
-                goals::record_kinds("rejudge-pair").contains(&c.kind.as_str())
-                    && (c.subject == a || c.subject == b)
-            }) {
-                s.push_str(&format!("  record: {}\n", c.id));
-            }
-        }
-        s
-    }
-
     pub fn is_ready(&self, goal_id: &str) -> bool {
         self.readiness.get(goal_id).is_some_and(|r| r.is_ready()) && !self.gated.contains(goal_id)
     }
@@ -375,12 +333,6 @@ impl Board {
         }
         if c.blocked > 0 {
             s.push_str(&format!(", {} blocked", c.blocked));
-        }
-        if !self.waiting.is_empty() {
-            s.push_str(&format!(
-                ", {} pair(s) waiting under the cap",
-                self.waiting.len()
-            ));
         }
         s
     }

@@ -3,7 +3,7 @@ use crate::project::Linting;
 use serde_json::Value;
 use std::collections::BTreeMap;
 
-const CASE_FILES: [&str; 33] = [
+const CASE_FILES: [&str; 34] = [
     include_str!("../../../docs/benchmark/cases/criteria-observation.md"),
     include_str!("../../../docs/benchmark/cases/enumeration.md"),
     include_str!("../../../docs/benchmark/cases/paragraph-layout.md"),
@@ -22,6 +22,7 @@ const CASE_FILES: [&str; 33] = [
     include_str!("../../../docs/benchmark/cases/review-lookalike.md"),
     include_str!("../../../docs/benchmark/cases/review-lint.md"),
     include_str!("../../../docs/benchmark/cases/rejudge-pair.md"),
+    include_str!("../../../docs/benchmark/cases/review-statements.md"),
     include_str!("../../../docs/benchmark/cases/dedupe-candidates.md"),
     include_str!("../../../docs/benchmark/cases/abstract-entity.md"),
     include_str!("../../../docs/benchmark/cases/split-view.md"),
@@ -38,6 +39,9 @@ const CASE_FILES: [&str; 33] = [
     include_str!("../../../docs/benchmark/cases/verify-judge.md"),
     include_str!("../../../docs/benchmark/cases/feature-loop.md"),
 ];
+
+// The target of a case that takes a whole batch. Mirrors docs/benchmark/cases.md#case-format.
+pub(super) const WHOLE_BATCH: &str = "*";
 
 // The kinds whose case builds the goal from kind and target alone, by their internal
 // task names; every other kind derives its goal from the seeded fixture.
@@ -71,6 +75,8 @@ pub struct Case {
     pub views: BTreeMap<String, Value>,
     // Criteria seeded on the fixture's requirements, for the ledger-tier kinds.
     pub criteria: BTreeMap<String, Value>,
+    // Findings that are open when the session starts.
+    pub diagnostics: BTreeMap<String, Value>,
     pub coverage: BTreeMap<String, String>,
     pub lint: Linting,
     pub checks: Vec<(String, Value)>,
@@ -109,7 +115,8 @@ impl Case {
     // Whether the case's goal is derived from the seeded fixture rather than
     // assembled from kind and target. Mirrors docs/benchmark/cases.md#derived-goals.
     pub fn derives_goal(&self) -> bool {
-        !self.is_conversation() && !ASSEMBLED_TASKS.contains(&self.task_type.as_str())
+        let assembled = ASSEMBLED_TASKS.contains(&self.task_type.as_str());
+        !self.is_conversation() && (!assembled || self.target == WHOLE_BATCH)
     }
 
     // Whether the case is a request to a conversation instead of a goal.
@@ -214,6 +221,7 @@ pub fn case_from_value(v: &Value) -> Case {
             requirements: obj(&v["given"]["graph"]["requirements"]),
             views: obj(&v["given"]["graph"]["views"]),
             criteria: obj(&v["given"]["graph"]["criteria"]),
+            diagnostics: obj(&v["given"]["graph"]["diagnostics"]),
             coverage: obj(&v["given"]["graph"]["coverage"])
                 .into_iter()
                 .map(|(k, s)| (k, s.as_str().unwrap_or_default().to_string()))

@@ -52,9 +52,9 @@ goal: merges, deletes, and contradiction verdicts in
 and [`dedupe-candidates`](../goals/dedupe-candidates.md). The `judgment` skill
 ([`skills/judgment.md`](../skills/judgment.md)) carries it into those sessions.
 
-Judgment gates verify completeness, not correctness. The `rejudge-pair` gate checks that
-a verdict with reasoning exists per neighbor; it cannot know that a `consistent` verdict
-is true. Verdict quality is measured by the [benchmark](../../benchmark/benchmark.md),
+Judgment gates verify completeness, not correctness. The `review-entity` gate checks that
+every listed item has a verdict; it cannot know that a `separate` verdict is true, or that a
+contradiction in the list of statements was overlooked. Verdict quality is measured by the [benchmark](../../benchmark/benchmark.md),
 not by a gate.
 
 ## Calibration

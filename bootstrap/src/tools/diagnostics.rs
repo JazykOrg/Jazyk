@@ -3,7 +3,10 @@ use super::*;
 impl ToolSession {
     // Parse an edit option's `facts` argument: a list of {id, field, value}. Absent or
     // empty is no facts. Mirrors docs/compiler/model/diagnostic.md#prompts.
-    fn parse_facts(&self, v: &Value) -> Result<Vec<crate::model::FactChange>, ToolError> {
+    pub(super) fn parse_facts(
+        &self,
+        v: &Value,
+    ) -> Result<Vec<crate::model::FactChange>, ToolError> {
         if !Self::present(v) {
             return Ok(Vec::new());
         }
@@ -179,13 +182,12 @@ impl ToolSession {
     }
 
     // Parse and gate a diagnostic prompt argument: at most 4 options, label
-    // required, exactly one of edit or answer per option, and an edit's old_text
-    // must locate in its section. Mirrors docs/compiler/model/diagnostic.md#prompts.
+    // required, exactly one of edit or answer per option, and an edit whose text its
+    // section holds. Mirrors docs/compiler/model/diagnostic.md#prompts.
     pub(super) fn parse_prompt(
         &self,
         v: &Value,
     ) -> Result<Option<crate::model::DiagnosticPrompt>, ToolError> {
-        use crate::model::{DiagnosticPrompt, PromptOption, SuggestedEdit};
         // Empty means absent (docs/compiler/tools.md#validation-and-errors): a
         // hollow prompt (no question, no options) was filled in, not asked. The
         // content fields decide; `freeform: false` is a filler's default, not content.
@@ -198,134 +200,66 @@ impl ToolSession {
                 "prompt.question is required: one sentence addressed to a person".into(),
             ));
         };
-        let mut options = Vec::new();
-        if let Some(arr) = v["options"].as_array() {
-            if arr.len() > 4 {
-                return Err(ToolError::new(
-                    "bad-prompt",
-                    "a prompt carries at most 4 options".into(),
-                ));
-            }
-            for (i, o) in arr.iter().enumerate() {
-                // An all-empty option item is a filled-in blank; drop it.
-                if !Self::present(o) {
-                    continue;
-                }
-                let Some(label) = o["label"].as_str().filter(|s| !s.trim().is_empty()) else {
-                    return Err(ToolError::new(
-                        "bad-prompt",
-                        format!("option {} needs a label", i),
-                    ));
-                };
-                let has_edit = Self::present(&o["edit"]);
-                let answer = o["answer"].as_str().filter(|s| !s.trim().is_empty());
-                if has_edit && answer.is_some() {
-                    return Err(ToolError::new(
-                        "bad-prompt",
-                        format!(
-                            include_str!(concat!(
-                                env!("OUT_DIR"),
-                                "/payloads/goals/prompts/inline/tools-diagnostics/option-carries-both-edit-and-answer-keep-49d3f.md"
-                            )),
-                            i
-                        ),
-                    ));
-                }
-                if !has_edit && answer.is_none() {
-                    return Err(ToolError::new(
-                        "bad-prompt",
-                        format!(
-                            include_str!(concat!(
-                                env!("OUT_DIR"),
-                                "/payloads/goals/prompts/inline/tools-diagnostics/option-carries-neither-edit-nor-answer-give-db0ae.md"
-                            )),
-                            i
-                        ),
-                    ));
-                }
-                let edit = if has_edit {
-                    let e = &o["edit"];
-                    let get = |k: &str| -> Result<String, ToolError> {
-                        e[k].as_str()
-                            .filter(|s| !s.trim().is_empty())
-                            .map(|s| s.to_string())
-                            .ok_or_else(|| {
-                                ToolError::new(
-                                    "bad-prompt",
-                                    format!("option {}: edit.{} is required", i, k),
-                                )
-                            })
-                    };
-                    let (doc, mut section) = (get("doc")?, get("section")?);
-                    // Both reference forms are accepted: `/ref` and the full
-                    // `doc.md#/ref` the packs display.
-                    if let Some((sd, sr)) = crate::model::split_section_ref(&section) {
-                        if sd == doc {
-                            section = sr;
-                        } else {
-                            return Err(ToolError::new(
-                                "bad-prompt",
-                                format!("option {}: edit.section names document `{}` but edit.doc says `{}`", i, sd, doc),
-                            ));
-                        }
-                    }
-                    // An empty old_text appends new_text to the section's body, and an empty
-                    // new_text takes old_text out.
-                    let old_text = e["old_text"].as_str().unwrap_or_default().to_string();
-                    let new_text = match e["new_text"].as_str() {
-                        Some(new) if new.trim().is_empty() && !old_text.trim().is_empty() => {
-                            String::new()
-                        }
-                        _ => get("new_text")?,
-                    };
-                    let Some(rec) = self.snapshot.docs.get(&doc) else {
-                        return Err(ToolError::new(
-                            "bad-prompt",
-                            format!("option {}: unknown document `{}`", i, doc),
-                        ));
-                    };
-                    let Some(sec) = rec.sections.get(&section) else {
-                        return Err(ToolError::new(
-                            "bad-prompt",
-                            format!("option {}: unknown section `{}#{}`", i, doc, section),
-                        ));
-                    };
-                    if !old_text.trim().is_empty()
-                        && crate::md::locate_bytes(&sec.raw, &old_text).is_none()
-                    {
-                        return Err(ToolError::new(
-                            "bad-prompt",
-                            format!(include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/tools-diagnostics/option-old-text-does-not-locate-in-6b974.md")), i, doc, section),
-                        ));
-                    }
-                    let facts = self.parse_facts(&e["facts"]).map_err(|err| {
-                        ToolError::new(&err.rule, format!("option {}: {}", i, err.message))
-                    })?;
-                    self.fact_ops(&doc, &section, &facts).map_err(|err| {
-                        ToolError::new(&err.rule, format!("option {}: {}", i, err.message))
-                    })?;
-                    Some(SuggestedEdit {
-                        doc,
-                        section,
-                        old_text,
-                        new_text,
-                        facts,
-                    })
-                } else {
-                    None
-                };
-                options.push(PromptOption {
-                    label: label.to_string(),
-                    edit,
-                    answer: answer.map(|s| s.to_string()),
-                });
-            }
+        let given = v["options"].as_array().map_or(&[][..], Vec::as_slice);
+        if given.len() > 4 {
+            return Err(ToolError::new(
+                "bad-prompt",
+                "a prompt carries at most 4 options".into(),
+            ));
         }
-        Ok(Some(DiagnosticPrompt {
+        // An all-empty option item is a filled-in blank; drop it. What one option gets
+        // wrong says nothing about the next, so one error names them all.
+        let (options, refused): (Vec<_>, Vec<_>) = given
+            .iter()
+            .enumerate()
+            .filter(|(_, o)| Self::present(o))
+            .map(|(i, o)| self.parse_option(i, o))
+            .partition(Result::is_ok);
+        let refused: Vec<ToolError> = refused.into_iter().filter_map(Result::err).collect();
+        if let Some(first) = refused.first() {
+            let all: Vec<&str> = refused.iter().map(|e| e.message.as_str()).collect();
+            return Err(ToolError::new(&first.rule, all.join("\n")));
+        }
+        Ok(Some(crate::model::DiagnosticPrompt {
             question: question.to_string(),
-            options,
+            options: options.into_iter().filter_map(Result::ok).collect(),
             freeform: v["freeform"].as_bool().unwrap_or(false),
         }))
+    }
+
+    fn parse_option(&self, i: usize, o: &Value) -> Result<crate::model::PromptOption, ToolError> {
+        let bad = |message: String| Err(ToolError::new("bad-prompt", message));
+        let Some(label) = o["label"].as_str().filter(|s| !s.trim().is_empty()) else {
+            return bad(format!("option {} needs a label", i));
+        };
+        let has_edit = Self::present(&o["edit"]);
+        let answer = o["answer"].as_str().filter(|s| !s.trim().is_empty());
+        if has_edit && answer.is_some() {
+            return bad(format!(
+                include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/tools-diagnostics/option-carries-both-edit-and-answer-keep-49d3f.md"
+                )),
+                i
+            ));
+        }
+        if !has_edit && answer.is_none() {
+            return bad(format!(
+                include_str!(concat!(
+                    env!("OUT_DIR"),
+                    "/payloads/goals/prompts/inline/tools-diagnostics/option-carries-neither-edit-nor-answer-give-db0ae.md"
+                )),
+                i
+            ));
+        }
+        Ok(crate::model::PromptOption {
+            label: label.to_string(),
+            edit: match has_edit {
+                true => Some(self.parse_edit(i, &o["edit"])?),
+                false => None,
+            },
+            answer: answer.map(|s| s.to_string()),
+        })
     }
 
     pub(super) fn report_diagnostic_tool(&mut self, args: &Value) -> Result<Value, ToolError> {

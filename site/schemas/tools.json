@@ -1503,6 +1503,70 @@
         "nonconformant-instance"
       ]
     },
+    "filedPrompt": {
+      "description": "A prompt as a tool call carries it. An edit names its place with doc and section, or the subject whose quote it changes. The stored prompt always names the place",
+      "type": "object",
+      "required": [
+        "question"
+      ],
+      "properties": {
+        "question": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "edit": {
+                "type": "object",
+                "required": [
+                  "new_text"
+                ],
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "description": "A requirement or a criterion"
+                  },
+                  "doc": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": "string"
+                  },
+                  "old_text": {
+                    "type": "string",
+                    "description": "With a subject, left out, the whole quote changes. With a place, empty, the edit inserts a sentence"
+                  },
+                  "new_text": {
+                    "type": "string"
+                  },
+                  "facts": {
+                    "$ref": "graph.json#/definitions/diagnosticPrompt/properties/options/items/properties/edit/properties/facts"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "answer": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "freeform": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
     "reportDiagnostic": {
       "description": "Request payload of report_diagnostic. Keys on rule plus subjects. A decision carries a prompt",
       "type": "object",
@@ -1534,7 +1598,7 @@
           "type": "string"
         },
         "prompt": {
-          "$ref": "graph.json#/definitions/diagnosticPrompt"
+          "$ref": "#/definitions/filedPrompt"
         }
       },
       "additionalProperties": false
@@ -1552,7 +1616,7 @@
         "prompt": {
           "oneOf": [
             {
-              "$ref": "graph.json#/definitions/diagnosticPrompt"
+              "$ref": "#/definitions/filedPrompt"
             },
             {
               "type": "null"
@@ -1631,8 +1695,7 @@
       "type": "object",
       "required": [
         "id",
-        "reason",
-        "expectedAreaHash"
+        "reason"
       ],
       "properties": {
         "decision": {
@@ -2023,7 +2086,7 @@
         },
         "evidence": {
           "type": "object",
-          "description": "Kind-specific evidence the gate reads, e.g. a verdict per neighbor for rejudge-pair"
+          "description": "Kind-specific evidence the gate reads, e.g. the verdict of a rejudge-pair goal"
         }
       },
       "additionalProperties": false
@@ -2074,7 +2137,7 @@
                 "type": "string"
               },
               "prompt": {
-                "$ref": "graph.json#/definitions/diagnosticPrompt"
+                "$ref": "#/definitions/filedPrompt"
               }
             },
             "additionalProperties": false

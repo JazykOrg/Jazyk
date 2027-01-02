@@ -81,9 +81,8 @@ fn is_open_elsewhere(board: &Board, batch: &Batch) -> bool {
 }
 
 // The next batch to open, or none while every candidate waits: the executor's free slots,
-// and no overlap with this build's sessions in flight. Readiness already keeps a goal
-// behind the extraction it reads, so a later tier runs beside an earlier one. A batch
-// another worker has open runs only when nothing else may.
+// and no overlap with this build's sessions in flight. A batch another worker has open runs
+// only when nothing else may.
 fn pick(
     lp: &Loop,
     t: &Tally,
@@ -160,7 +159,8 @@ pub(super) fn run(
                     .map(|f| (f.batch.id.clone(), f.batch.goals.clone()))
                     .collect();
                 board.hold_in_flight(&held, store, lp.proj);
-                let candidates = lp.candidates(board, t);
+                let running = flight.iter().map(|f| &f.batch);
+                let candidates = lp.candidates(board, t, running);
                 if candidates.is_empty() {
                     break;
                 }

@@ -111,9 +111,7 @@ impl McpServer {
             }
         }
         drop(_lock);
-        // One call ranks the pairs of one graph once, however many boards it derives.
-        let mut reply =
-            crate::store::with_pair_scoring_reuse(|| self.handle_local_inner(method, params))?;
+        let mut reply = self.handle_local_inner(method, params)?;
         let _lock = work::Lock::acquire(&self.out).map_err(|e| (-32603, e))?;
         let saved_result = (|| -> Result<Option<Value>, String> {
             let mut guard = self.open.lock().unwrap();

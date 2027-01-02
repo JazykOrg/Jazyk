@@ -178,7 +178,7 @@ caused by local commits persist in `local/run.yaml` and carry the local cause.
   | goal | writes |
   |---|---|
   | `rejudge-pair` | `graph/decisions/pairs/<a~b>` with both statement hashes |
-  | `review-entity` | `graph/decisions/reviews/<entity>` with the entity's fact hash |
+  | `review-entity` | `graph/decisions/reviews/<entity>` with the hash of its own facts and of every statement read |
   | `conform-instance` | `graph/decisions/conformance/<instance>` with the instance's and the type's fact hashes |
   | `declare-edges` judged not structural | `graph/decisions/structure/<requirement>` with the statement hash |
   | `dedupe-candidates` kept apart | `graph/decisions/lookalikes/<a~b>` with the score |
@@ -186,6 +186,8 @@ caused by local commits persist in `local/run.yaml` and carry the local cause.
 
 - A decision lapses by itself when what it judged changes, and its finding returns.
   The sweep deletes a decision whose subject left the graph.
+- A `pairs/` decision is kept while somebody would ask again: while an open finding
+  ties the pair, or when a consolidation found the two distinct.
 - A finding whose evidence lapses on its own goes without a session: a
   `threshold-crossed` count falls back under its threshold, a requirement gains edges by
   any path.
@@ -198,9 +200,9 @@ The kinds, what each is computed from, and what derives from it:
 | `section-dirty` | section reference | a section hash differing from `sources/`, or a section `sources/` lacks | `reconcile-section` |
 | `anchor-stale` | section reference | a quote that no longer locates | `reconcile-section` |
 | `section-removed` | section reference | a section in `sources/` gone from disk | nothing (the sweep) |
-| `requirement-revised` | requirement | a candidate pair with no `pairs/` decision matching both statements | `rejudge-pair` per [neighbor](#pairs) |
+| `requirement-created`, `requirement-revised` | requirement | a statement written by a local commit, until it is read | nothing: it tells later goals what changed |
 | `node-deleted` | a live node naming a dead one | a reference to no live node | `retrace` (view, instance, derived fact); `rejudge-pair` (a surviving diagnostic subject) |
-| `entity-changed` | entity | a fact hash differing from the entity's `reviews/` decision, or none | `review-entity` |
+| `entity-changed` | entity | a statement or own facts that the entity's `reviews/` decision does not hold ([when](./goals/review-entity.md#created-when)) | `review-entity` |
 | `instance-changed` | instance entity | fact hashes differing from its `conformance/` decision, or none | `conform-instance` |
 | `view-member-gone` | view | a curated view listing a dead node | `retrace` |
 | `ledger-stale` | requirement (`bind`, `verify`), entity (`generate`) | the ledger comparison, `detail.goal` naming the kind | `bind`, `generate`, `verify` by `detail.goal` |
@@ -258,158 +260,47 @@ section with a body of its own whose coverage is `unprocessed`.
 
 ### Pairs
 
-A `rejudge-pair` goal targets one pair of requirements. Neighbor selection is the
-reconciler's, never the model's. For every requirement, the neighbor set is computed
-deterministically, and a neighbor is a candidate when no `pairs/` decision holds the
-statement hashes of both sides now (a new requirement has none; a changed statement or
-a source `quote` changed in substance, normalized text and not punctuation, no longer
-matches its hash):
+Statements are compared where one session reads them together. The harness proposes no
+pair of its own:
 
-- candidates are requirements sharing an entity with it,
-- each is compared by its content tokens: the statement's tokens minus stop words and
-  the shared entities' own name tokens, reduced to crude stems, so "reverses" meets
-  "reverse" and "sorting" meets "sort". The stop
-  words are the function words (articles, prepositions, pronouns, auxiliaries,
-  quantifiers such as `their`, `has`, `once`, `every`, `within`), and a token under
-  three letters drops unless it is a number, since a five-document handbook once
-  derived 113 pair goals on shared tokens like `s`, `at`, and `their`. One tokenizer
-  and one stemmer serve every token comparison. The tokens are the words of the
-  statement's [normalized form](./graph.md#mutations). The stem drops one suffix
-  (`ing`, `ed`, `s`) from a word that keeps three letters, then a trailing `e` from a
-  stem longer than three letters, so "files" and "filed" both land on `fil`. The goal
-  hints' token lists (the shared tokens of a `rejudge-pair` change, the cohesion
-  groups of `abstract-entity`) and the lookalike name tokens of
-  [`dedupe-candidates`](./goals/dedupe-candidates.md#the-lookalike-score) stop at the suffix stage,
-  because their stems ride in goal changes and remembered lookalike scores,
-- a pair shares at least two content tokens, or at least two entities and one content
-  token: a restatement built from the same
-  entities can share every noun and few other words, because the shared names leave
-  the token pool, but two entities alone are what every statement of one page shares
-  (Payment and Order sit together in each payment rule), and a same-entity
-  restatement with no word in common is review-entity's catch. It reads the entity's
-  statements whole and merges equivalent requirements while preserving their sources.
-- the score of a pair starts with its shared part: the weight of the tokens both
-  statements carry, in percent of the weight of all tokens of the lighter statement. A
-  rare word says more than a common one. A token that `c` of the `n` requirements carry
-  weighs `1 + log2(n) - log2(c)`, both logarithms rounded down: one more each time its
-  count halves. Whole steps keep the weights while a few requirements come or go. In a
-  small project how often a word occurs says little, so `n` counts as at least 1000. Two
-  shared entities beside the hub below add 10: their names left the tokens, and a glossary
-  entry that restates a rule shares little else.
-- two transitions of one subject with different `from` or `to` never pair: they are
-  siblings of one state machine, distinct by construction, and the machine's checks
-  (`nondeterministic-transition`) judge their conflicts; six transition bullets of a
-  hiring page once opened twenty-eight pairs, every one consistent.
-- a pair whose requirements both carry a `transition` with the same subject and the
-  same `from` and `to` needs no shared token and scores 50 more: a restated transition
-  is the likeliest duplicate (`expenses-1` against `expenses-15`, one sentence in the
-  opening paragraph and one in the steps).
-- an intro-versus-steps restatement (both sourced in one document, one in its opening
-  section, the other in a later section) needs one shared entity and one
-  shared content token, typically the verb stem, and scores 10 more: an opening
-  paragraph summarizes the steps below it (`expenses-5` against `expenses-6` share
-  `expense claim` and `file` and nothing else).
-- the graph's hub never counts as a shared entity: a pair whose only shared entity is
-  the hub needs three shared content
-  tokens, never two, and a pair sharing the hub plus one other entity counts that one
-  entity, so it needs the two shared tokens like any single-entity pair. The hub is
-  the entity co-referenced with the most other entities across requirements; a tie
-  names none. Sharing the hub says little: one hub-sharing flood derived forty-nine
-  pair goals with one real pair among them, and on a ten-document shop the hub plus
-  Product qualified every stock, catalog, and order statement against each other with
-  no word in common.
-- an entity's boilerplate never counts as a shared token, nor as weight of a statement
-  in the pair: a content token carried by
-  at least four of the statements naming the entity, and by at least half of them, is
-  the wording every statement of that entity shares, not a sign that two of them say
-  the same thing. The pair's shared entities each contribute their boilerplate, and
-  the pair hint drops those words too. Six operation bullets of one user management
-  page ("The user management system supports a `createUser` operation that ...",
-  `deleteUser`, `passwordReset`, ...) once opened twenty-three pair goals on
-  `supports` and `operation` alone; with the boilerplate out, the two bullets that set a
-  new password still pair on `password`, and the rest derive nothing.
-- a pair scores at least 40 (`pair-score` in the
-  [registry](./graph.md#budgets-and-thresholds)), and a requirement picks its best three
-  (`pairs-picked`), ties by id. Two long statements on one topic share
-  a few words by chance. In a project of thirteen thousand requirements, two shared
-  tokens alone once opened 41000 pairs, and the first thousand of them judged were all
-  consistent.
+- [`reconcile-section`](./goals/reconcile-section.md) files a conflict it meets while it
+  writes a section down.
+- [`review-entity`](./goals/review-entity.md#what-a-review-reads) reads every new or changed
+  statement beside the others on its entities. It finds what contradicts and what repeats.
+- [`rejudge-pair`](./goals/rejudge-pair.md) judges two requirements that an open finding
+  ties, when nobody has judged them as they are now.
 
-A pair is mandatory from a score of 50 (`pair-close-score`), and so is every sticky pair
-and every pair of a deleted subject below. A looser pair is optional. The
-[verdict](./compilation.md#convergence) counts it under `optional`, and it holds no
-[restructuring](#gc-gating). In this project's own compile about one of eight pairs from 50
-up was a repetition, and one of ninety below.
+Shared words cannot say which two statements conflict. On four entities of one large
+project, a judgment of every pair with shared words found half as many of the real
+contradictions as one reading of each entity's statements, at three times the cost.
 
-The scorer's inputs over the whole graph (the hub, each entity's statement count and
-token counts, the requirements naming each entity, each requirement's content tokens)
-are computed in one walk of the requirements and shared by every requirement the pass
-scores, once per goal derivation. A requirement's candidates are then the requirements
-naming one of its entities, so a pass over `n` requirements costs `n` candidate sets,
-not `n` walks of every requirement and its tokens.
+An open `contradiction` or `duplicate-requirement` diagnostic ties the first requirement it
+names, by id, to each other one. So a change of any of them touches a tied pair. The pair
+derives its goal when both of these hold:
 
-Open `contradiction` and `duplicate-requirement` diagnostics are sticky pairs: a
-requirement also pairs with every partner such a diagnostic ties it to, so editing one
-side of a known pair always re-judges the other. A requirement's candidates are its
-neighbors and sticky partners without a current `pairs/` decision. Resolving a pair
-writes the decision with both statement hashes (`verdict: consistent`, or `diagnosed`
-when the session filed a diagnostic on the pair), so the pair derives from neither side
-again until one statement changes. An `edit` option's answer on a pair's diagnostic is
-that pair's judgment and writes the decision the same way
-([answers](./model/diagnostic.md#answers)). A goal that leaves the board without a
-resolution (a pair waiting under the cap below, a side deleted by another goal) writes
-no decision. An accepted verdict is written for its exact pair even if the pair
-leaves the ranking before the commit. A recorded verdict stays reusable when the
-pair returns to the ranking and both live IDs and statement hashes still match.
-A requirement revision that opens re-review invalidates its decisions even
-while its pairs are outside the ranking.
-A merge reuses a matching decision already recorded for the survivor and its
-neighbor. A judgment that only named the absorbed requirement cannot settle a
-pair with the survivor, even when both requirements had the same statement.
+- No [`pairs/` decision](./jazyk-folder.md#graphdecisionskindidyaml) holds the statement
+  hashes of both sides as they are now. Filing the finding writes the decision, and so do
+  the verdict of a `rejudge-pair` goal and a review that lets the finding stand.
+- No review is due on an entity of either side. A due review lists the finding and settles
+  it, so the same question is not asked twice.
 
-The degree is capped. Each requirement picks three, but a broad statement is
-picked by many (on a sixteen-document corpus one requirement once sat in forty pairs).
-A requirement takes part in at most
-`pairs-per-requirement` open pair goals at once, 8 in the
-[registry](./graph.md#budgets-and-thresholds): its own three picks, and room
-for the pairs that picked it. The derivation places the pairs in one
-deterministic order and a pair opens when both sides have a slot:
+A decision names its exact pair. A statement that a session wrote itself counts as seen. One
+that another commit changed since the session opened does not, and the pair derives again.
+An `edit` option's answer resolves the diagnostic, so nothing ties its pair any more
+([answers](./model/diagnostic.md#answers)).
 
-- Pinned pairs go first, in target order, and never wait: a pair an open
-  `contradiction` or `duplicate-requirement` diagnostic ties (sticky), a pair a
-  `node-deleted` finding derives for a surviving diagnostic subject, a pair the build
-  parked. A pair blocked on a `goal-failed` diagnostic holds no slot: it is not open.
-- The rest follow by score, highest first, ties by target. The score is
-  the same from either side. A pair whose side already holds
-  `pairs-per-requirement` open pairs waits; it is no goal until a slot frees, and its
-  finding stands.
-- A re-derivation after a commit opens the best waiting pairs into the slots the
-  resolved ones freed. A commit that brings higher-scoring candidates to a saturated
-  side can send an open pair back to waiting; nothing is lost, its finding stands, and
-  the loop treats the vanished goal as unresolved.
+Deletion propagates the same way: a `node-deleted` finding on a surviving subject of an
+open judged diagnostic derives a `rejudge-pair` goal for it. The session sees the deleted
+subject marked and either resolves the diagnostic or refiles it against the surviving
+statements. A diagnostic left with no existing subjects at all is resolved by the store at
+commit, journaled as `settle-diagnostics`; no session is needed to bury it. The sweep is
+level-triggered: the [checks](./compilation.md#checks) settle every stranded diagnostic the
+same way, so a store deleted into a stranded state by hand edits heals at the next build.
 
-The hints on an open pair carry the score and, per side, how many of its pairs wait.
-The cap bounds the open board and orders the judgments by lexical closeness; it never
-drops a candidate. Deletion propagates the same way: a
-`node-deleted` finding on a surviving subject of an open judged diagnostic derives a
-`rejudge-pair` goal for it, and that open diagnostic alone is reason enough. The session
-sees the deleted subject marked and either resolves the diagnostic or refiles it against
-the surviving statements. A diagnostic left with no existing subjects at all is resolved
-by the store at commit, journaled as `settle-diagnostics`; no session is needed to bury
-it. The sweep is level-triggered: the [checks](./compilation.md#checks) settle every
-stranded diagnostic the same way, so a store deleted into a stranded state by hand edits
-heals at the next build.
+A pair is one goal, `g:rejudge-pair:req:a~req:b`, carried by the smaller id: judging A
+against B is judging B against A.
 
-A requirement with no undecided neighbor, no sticky partner, and no open diagnostic
-naming it derives no pair goal. A pair is one
-goal, `g:rejudge-pair:req:a~req:b`, carried by the smaller id: judging A against B is
-judging B against A, so two changed requirements that neighbor each other derive one
-goal, not two. The reach is lexical by design: a contradiction expressible only through
-concrete example values shares no tokens with its opposite and derives no pair.
-`review-entity` is the net for those; it sees the entity's whole statement set. A pair
-waiting under the cap is not one of those: it opens later.
-
-Requirement pairs: The Reconciler selects and tracks requirement pairs for judgment, preserving settled decisions while their evidence remains current.
+Requirement pairs: The Reconciler derives a pair judgment from an open finding that ties two requirements, and preserves settled decisions while their evidence remains current.
 
 ### Fan-out
 
@@ -483,7 +374,7 @@ tools.
 |---|---|---|---|---|---|
 | [`place-anchors`](./goals/place-anchors.md) | compile | 0 | M | document | `alignment-pending` |
 | [`reconcile-section`](./goals/reconcile-section.md) | compile | 1 | M | section | `section-dirty`, `anchor-stale`, `unprocessed` coverage |
-| [`rejudge-pair`](./goals/rejudge-pair.md) | compile | 2 | O→M | pair | `requirement-revised` (no current `pairs/` decision), sticky pairs, `node-deleted` |
+| [`rejudge-pair`](./goals/rejudge-pair.md) | compile | 2 | M | pair | an open finding that [ties two requirements](#pairs) and has no current `pairs/` decision, `node-deleted` |
 | [`review-entity`](./goals/review-entity.md) | compile | 2 | M | entity | `entity-changed` |
 | [`retrace`](./goals/retrace.md) | compile | 2 | M | node | `view-member-gone`, `node-deleted` |
 | [`conform-instance`](./goals/conform-instance.md) | compile | 2 | M | instance | `instance-changed` |
@@ -517,10 +408,15 @@ One build runs one loop. It keeps up to `max_sessions` sessions running, each wi
 one batch ([concurrent work](./control-plane.md#concurrent-work)); with
 `max_sessions = 1` the loop is the sequential one below.
 
-- Open batches in [batch order](#batch-order): the earliest tier with a ready goal
-  first. A batch of a later tier may run beside a session of an earlier tier. Its goals
-  are ready only when nothing they read is still being extracted
-  ([readiness](#readiness)), and it waits when the two overlap.
+- Work in steps: read (tiers 0 and 1), judge (tier 2), tidy (GC), draw (tier 3), then the
+  criteria and the ledger (tier 4). A step begins when no batch of an earlier step is ready
+  and no session of one runs. The sessions of a step run beside each other, in
+  [batch order](#batch-order).
+- So each check runs once, over everything the build read. A build that used its free
+  sessions for later steps while it still read a project of eleven pages once reviewed the
+  13 entities of the project 39 times.
+- The steps order the sessions of one build. Another worker takes whatever is
+  [ready](#readiness), and a goal that cannot run holds no step back.
 - Prefer ready batches whose cones do not overlap a batch already open by any worker
   (`openBy`). Overlap is allowed when nothing else is ready: the first commit wins and
   the other session gets a [commit conflict](./graph.md#commit-conflicts). Avoiding
@@ -568,9 +464,8 @@ Each session follows the same steps:
 - Scan inputs using the current persisted processing decisions. A classification
   can replace document sections with a blob or change its envelope. Never restore
   the build opening's parsed snapshot over committed state.
-- Re-derive the board. GC goals whose cone the commit quieted are ready; they run next,
-  in a burst, before the loop returns to the compile tiers, unless the build budget is
-  tight, in which case compile outranks GC.
+- Re-derive the board. The ready GC goals run in a burst, as a step of their own, unless the
+  build budget is tight, in which case compile outranks GC and GC comes last.
 - Repeat until no goal is ready or a budget is spent. Then the deterministic tail runs:
   [checks](./compilation.md#checks), rendering, docsgen, the verdict. The tail needs no
   model, so whichever consumer emptied the board runs it.
@@ -692,12 +587,11 @@ target's [cone](#cones). Diagram reviews and ledger work hold no cone: they read
 structure and change none of it. Blocked compile goals do not count, a goal blocked on
 a `goal-failed` diagnostic included: a ratification proposal that a GC goal itself
 created must not hold its own cone, and a section the model could not reconcile is as
-settled as it will get. Changed text nobody asked for does not count either, nor does an
-[optional pair](#pairs). Restructuring
-therefore always sees settled
-content: an entity is abstracted knowing every requirement this build gives it, never a
-stream of partial states. Nothing waits for a global phase: as each cone settles, its GC
-goals become ready and run right there, while the graph is loaded. Mandatory GC goals
+settled as it will get. Changed text nobody asked for does not count either. Restructuring
+therefore always sees settled content: an entity is abstracted knowing every requirement this build gives it, never a
+stream of partial states. Readiness knows no global phase: as each cone settles, its GC
+goals become ready, and any worker can take them. A build takes them
+[after it has read and judged](#scheduling). Mandatory GC goals
 run before optional ones within a burst.
 
 One GC goal yields to another: a [`split-view`](./goals/split-view.md) goal on a
@@ -755,16 +649,12 @@ The model never sees the whole board. Each session gets one batch. The scheduler
 a graph batch from goals of one class, one tier, and one kind that resolve to one
 [executor](./control-plane.md#executors), grouped by locality.
 Different goal kinds use separate batches so an unfinished review or reference repair
-cannot prevent completed pair judgments from committing. Goals of the same kind
+cannot prevent completed judgments from committing. Goals of the same kind
 still batch across compatible localities within the context budget:
 
 - document locality: `place-anchors` is one goal for the document; `reconcile-section`
   goals of one document batch in document order, adjacent sections together.
-- closeness: `rejudge-pair` goals batch in the order of their [score](#pairs), the closest
-  first, whatever entities they name. A batch holds mandatory pairs or optional ones,
-  never both. Most of the repetitions are among the closest pairs, so a run that
-  stops early has judged those.
-- node locality: `review-entity`, `retrace`, and `conform-instance`
+- node locality: `rejudge-pair`, `review-entity`, `retrace`, and `conform-instance`
   goals of the same kind whose targets share an entity, a requirement, or a view batch together, so a
   judgment sees the merges and diagnostics of its neighbors. Entities that share
   requirements or relationships form one group.
@@ -788,12 +678,8 @@ criteria localities of one class, tier, and executor pack on into the same batch
 neighborhood after neighborhood in [batch order](#batch-order), until the budget is spent. Criteria
 goals pack at most four to a batch (`CRITERIA_GOALS_PER_BATCH`, a
 [registry constant](./graph.md#limits)), since each lists several requirements with
-their source sections and grows the changeset's mutation budget. A pair batch charges
-each requirement once: a statement that sits in several of the batch's pairs loads
-once, so each further pair adds only its other side. Charging both sides per pair
-counted one changed requirement's six pairs as twelve statements and cut pair sessions
-at five to seven pairs where twelve fit. A corpus of hundreds
-of small pair judgments therefore runs as a few full sessions, never one session per
+their source sections and grows the changeset's mutation budget. A corpus of hundreds
+of small judgments therefore runs as a few full sessions, never one session per
 shared entity. The skills of the batch's goal kinds render
 into the same session context budget (96000 characters, a
 [registry constant](./graph.md#limits)), so the registry's `pack` computes the batch's
@@ -858,8 +744,8 @@ of them, and half of the time went into starting and ending sessions.
 Batches are formed and started in one order:
 
 - The tier first, the earliest before the later ones. GC batches follow the compile
-  batches, mandatory before optional. [Scheduling](#scheduling) says when a GC burst
-  runs before compile work.
+  batches, mandatory before optional. A build runs GC
+  [before the diagrams](#scheduling).
 - In tiers 0 and 1, the text somebody asked for before the text that
   [nobody asked for](./control-plane.md#compiling-needs-no-approval), whatever the tier. No
   batch holds both.
@@ -867,10 +753,8 @@ Batches are formed and started in one order:
   first. The age of a goal is the newest generation among its `cause` and its
   [change records](#change-records). A project with a backlog keeps up with current work
   before old debt, however few sessions a run has.
-- Batches of pairs keep the order of their scores. A batch of looser pairs never counts as
-  newer than a batch of closer ones.
 - Among batches of one age, the goals an earlier build parked, then the document's link
-  level, then pairs before the rest, then the locality key.
+  level, then the locality key.
 - Inside a batch, the sections of one document keep document order.
 - Generation keeps its leaf-first order
   ([order from relationships](../consumers/gen.md#order-from-relationships)), and
@@ -1010,8 +894,9 @@ while its build lives: `jazyk explain` (a `parked:` line), the whole-build repor
   three times, at up to fifty calls each, with the same honest reason. The
   [fan-out](#fan-out) variant's count is its child count: its coupling candidates move
   with every requirement on the level and change nothing on their own.
-- A parked pair that is no [candidate](#pairs) any more is gone: it was judged, or
-  closer pairs took its place.
+- A parked pair that [no finding ties](#pairs) any more is gone.
+- A diagram question that a diagram answers by now, or that nobody asks any more, is gone,
+  parked or failed. A later session often draws what an earlier one could not.
 - A ledger goal (`bind`, `generate`, `verify`) the ledger no longer derives is simply
   gone, parked or not: the ledger judges what landed, so a verify goal parked mid-run
   whose row reads verified since has nothing to resume. A `goal-failed` diagnostic on a

@@ -242,7 +242,7 @@ Terminal output, in order:
   goal count, the count per kind, and the blocked count. E.g.:
 
 ```
-compile: 27 goals (12 reconcile-section, 9 rejudge-pair, 6 retrace), 3 blocked
+compile: 27 goals (12 reconcile-section, 9 review-entity, 6 retrace), 3 blocked
 ```
 
 - The live trace while sessions run (below).
@@ -314,12 +314,14 @@ makes no LLM call ([incremental builds](../compiler/compilation.md#incremental-b
 
 Exit codes:
 
-- `0` on `converged`. The backlog, blocked, and optional counts do not change it.
+- `0` on `converged`. The backlog, blocked, and optional counts do not change it, also when
+  the `--sessions` count ran out with backlog left. A script that works the backlog in rounds
+  reads what is left from `backlog` in [`jazyk status --json`](#jazyk-status).
 - `1` on `incomplete`: a section the graph does not reflect yet, or a failed mandatory goal.
 - `2` on a usage error (see [help](#help)).
-- `3` when the build only ran out of its `--sessions` count. Nothing failed and nothing is
-  parked, and the same command goes on from there. So a script that compiles in rounds can tell
-  the end of a round from a build that could not go on.
+- `3` when the `--sessions` count ran out before every section was read. Nothing failed and
+  nothing is parked, and the same command goes on from there. So a script that reads documents
+  in rounds can tell the end of a round from a build that could not go on.
 
 With several sets, the first of `2`, `1`, and `3` that a set ended with is the code.
 
@@ -367,7 +369,7 @@ trace instead. E.g.:
 opened   g:reconcile-section:docs/orders.md#/orders/holds  (g87 via section-dirty)
 taken    g:reconcile-section:docs/orders.md#/orders/holds  b87-1
 resolved g:reconcile-section:docs/orders.md#/orders/holds  req:orders-6 revised (quote, statement, transition guard)
-opened   g:rejudge-pair:req:orders-6~req:payment-9  (g88 via entities)
+opened   g:review-entity:ent:order  (g88 via entities)
 ```
 
 A build that ends `incomplete` (work left open, e.g. by a transient endpoint outage)
@@ -635,8 +637,7 @@ store at the working directory. The lines, in order:
   [run file](../compiler/graph.md#a-builds-progress): its command, the sessions it
   started, its batches in flight, and the goals it parked so far,
 - the board counts: open goals by class (compile, GC), blocked, parked,
-  failed, optional advised, and the pairs waiting under the degree cap when any do
-  ([pairs](../compiler/reconciler.md#pairs)). The board is derived from disk the same
+  failed, and optional advised. The board is derived from disk the same
   way `compile` derives it, so on a tree with pending edits `status` shows the goals
   the next build will run,
 - the [meters](#meters) of the set,
@@ -917,10 +918,6 @@ g:retrace:view:usecase/holds  retrace, compile, mandatory, open
   hints:  load view:usecase/holds; skill flow-views
 ```
 
-- For a pair waiting under the degree cap ([pairs](../compiler/reconciler.md#pairs)),
-  named by its goal id or its target: that it waits, its score, which side holds
-  `pairs-per-requirement` open pairs, and the records it stands on. `preview` on such
-  a pair prints the same line and no prompt, since no session runs for it yet.
 - For a target (a node id, a section reference, a document path): the cone of goals a
   change to it would open, walking the stored references and the computed derivations
   from it, each with the kind, the target, and the edge it is reached through, plus
@@ -1165,7 +1162,7 @@ becomes "30 days"):
 edit g87 docs/orders.md#/orders/holds (human)
 └─ reconcile-section docs/orders.md#/orders/holds g88: req:orders-6 revised (quote, statement, transition guard)
    │  recomputed at commit: sm:order (held→expired guard), view:sequence/holds
-   ├─ rejudge-pair req:orders-6~req:payment-9 g89: consistent
+   ├─ review-entity ent:order g89: the definition still fits, no statement conflicts with the new deadline
    └─ bind req:orders-6 g90: row stale (requirement-changed), test rewritten, no file implements 30 days → unimplemented
       └─ generate ent:order g91: files rewritten
          └─ verify req:orders-6 g92: pass
@@ -1178,9 +1175,9 @@ several prints a header naming the kinds and the count, then one line per goal w
 target and its justification, indented under it:
 
 ```
-├─ rejudge-pair ×8 g44
-│    req:expenses-10~req:expenses-11: consistent, one states the deadline and the other the handoff
-│    req:expenses-11~req:expenses-17: consistent, different steps of the same claim
+├─ review-entity ×8 g44
+│    ent:expense-claim: two statements on the deadline merged, the definition fits
+│    ent:receipt: nothing conflicts
 ```
 
 Joining eight goals and their justifications into one line, as this once did, put the

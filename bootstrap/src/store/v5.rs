@@ -172,10 +172,10 @@ pub fn statement_hash(statement: &str) -> String {
     hash_hex(&normalize_statement(statement))
 }
 
-// An entity's fact hash: what a review judges. Its own fields, its mentions, its
-// children, the requirements naming it, and the edges touching it, order-insensitive,
-// so nothing but a change a review would see moves it.
-// Mirrors docs/compiler/goals/review-entity.md#created-when.
+// The hash of an entity that older versions wrote into the record of its review: its own
+// fields, its mentions, its children, the requirements naming it, and the edges touching
+// it, order-insensitive.
+// Mirrors docs/compiler/goals/review-entity.md#the-record-of-a-review.
 #[cfg(test)]
 pub fn entity_fact_hash(store: &Store, id: &str) -> String {
     EntityFacts::of(store).hash(store, id)
@@ -357,8 +357,9 @@ pub(super) fn load_decisions(
         }
     }
     for (id, v) in read_decision_files(&layout::decisions_dir(out, "reviews"), errors) {
-        if let Some(h) = v.get("facts").and_then(|x| x.as_str()) {
-            d.reviews.insert(id, h.to_string());
+        let older = v.get("read").is_none();
+        if let Ok(review) = serde_json::from_value::<ReviewDecision>(v) {
+            d.reviews.insert(id, ReviewDecision { older, ..review });
         }
     }
     for (id, v) in read_decision_files(&layout::decisions_dir(out, "conformance"), errors) {
@@ -416,12 +417,8 @@ pub(super) fn save_decisions(out: &Path, d: &Decisions, lookalikes: &[LookalikeV
     for (id, p) in &d.pairs {
         put("pairs", id, decision_value(id, p));
     }
-    for (id, h) in &d.reviews {
-        put(
-            "reviews",
-            id,
-            decision_value(id, &serde_json::json!({ "facts": h })),
-        );
+    for (id, review) in &d.reviews {
+        put("reviews", id, decision_value(id, review));
     }
     for (id, m) in &d.conformance {
         put(
@@ -623,37 +620,39 @@ impl Store {
         let open =
             |kind: &str, subject: &str| recorded.contains(&(kind.to_string(), subject.to_string()));
 
-        let hashes: BTreeMap<_, _> = self
-            .graph
-            .requirements
-            .iter()
-            .map(|(id, requirement)| (id.as_str(), statement_hash(&requirement.statement)))
-            .collect();
-        let redirects = &self.graph.redirects;
-        self.decisions.pairs.retain(|key, decision| {
-            let Some((left, right)) = crate::goals::pair_members(key) else {
-                return false;
-            };
-            left < right
-                && decision.statements.len() == 2
-                && !redirects.contains_key(left)
-                && !redirects.contains_key(right)
-                && hashes
-                    .get(left)
-                    .is_some_and(|hash| decision.statements.get(left) == Some(hash))
-                && hashes
-                    .get(right)
-                    .is_some_and(|hash| decision.statements.get(right) == Some(hash))
+        // A judgment of a pair is kept while both statements read as they did and somebody
+        // would ask again: a finding that ties them, or the consolidation of an entity.
+        let tied = self.tied_pairs();
+        let mut pairs = std::mem::take(&mut self.decisions.pairs);
+        pairs.retain(|key, decision| {
+            crate::goals::pair_members(key).is_some_and(|(a, b)| {
+                let asked = || tied.contains_key(&(a.to_string(), b.to_string()));
+                let stands = decision.verdict == "distinct" || asked();
+                stands && self.holds_both(decision, a, b)
+            })
         });
+        self.decisions.pairs = pairs;
 
-        // Reviews: an entity with no open entity-changed record was reviewed as it is.
-        let facts = EntityFacts::of(self);
+        // Reviews: an entity with no open entity-changed record was reviewed as it is. One
+        // that is due keeps what its last review read, while it still stands.
+        let scope = ReadScope::within(self);
         let mut reviews = BTreeMap::new();
         for id in self.graph.entities.keys() {
+            let now = self.reviewed_as_it_is(id);
             if !open(CHANGE_ENTITY, id) {
-                reviews.insert(id.clone(), facts.hash(self, id));
+                reviews.insert(id.clone(), now);
+            } else if let Some(last) = self.decisions.reviews.get(id) {
+                let mut last = last.clone();
+                last.read.retain(|rid, hash| match now.read.get(rid) {
+                    Some(stands) => stands == hash,
+                    // A statement that left the entity is what the next review is for.
+                    None => true,
+                });
+                reviews.insert(id.clone(), last);
             }
         }
+        drop(scope);
+        let facts = EntityFacts::of(self);
 
         // Conformance: an instance with no open instance-changed record conforms.
         let mut conformance = BTreeMap::new();
@@ -716,7 +715,10 @@ impl Store {
             goal.state = GoalState::default();
             let diagnostic = Diagnostic {
                 rule: RULE_GOAL_FAILED.to_string(),
-                severity: "warning".to_string(),
+                severity: match goal.mandatory {
+                    true => "warning".to_string(),
+                    false => "info".to_string(),
+                },
                 subjects,
                 message: format!("{} on {} failed: {}", goal.kind, goal.target, f.reason),
                 reasoning: Some(f.reason.clone()),
@@ -830,48 +832,26 @@ impl Store {
             ));
         }
 
-        // Requirement pairs without a decision that matches both statements now.
-        let scoring = self.pair_scoring();
-        let hashes: BTreeMap<&str, String> = (self.graph.requirements.iter())
-            .map(|(rid, r)| (rid.as_str(), statement_hash(&r.statement)))
-            .collect();
-        let rids: Vec<&String> = self.graph.requirements.keys().collect();
-        let neighbors = self.pair_sets(&rids, &scoring);
-        for (rid, nbrs) in rids.into_iter().zip(neighbors) {
-            if nbrs.is_empty() {
-                continue;
-            }
-            let judged: Vec<String> = nbrs
-                .iter()
-                .filter(|o| {
-                    let current = |id: &String, d: &PairDecision| {
-                        let now = hashes.get(id.as_str());
-                        now.is_some() && d.statements.get(id) == now
-                    };
-                    self.decisions
-                        .pairs
-                        .get(&pair_key(rid, o))
-                        .is_some_and(|d| current(rid, d) && current(o, d))
-                })
-                .cloned()
-                .collect();
-            if judged.len() < nbrs.len() {
-                found.push(rec(
-                    CHANGE_REQ_REVISED,
-                    rid,
-                    "decision",
-                    serde_json::json!({ "judged": judged }),
-                ));
-            }
-        }
-
-        // Entities whose facts differ from their review.
+        // Entities with something that their last review did not see.
         let facts = EntityFacts::of(self);
+        let scope = ReadScope::within(self);
+        let mut reviews = self.decisions.reviews.clone();
+        // A record of an older version stands for the entity with all its statements.
+        reviews.retain(|id, review| {
+            let stands = !review.older || review.facts == facts.hash(self, id);
+            if stands && review.older {
+                *review = self.reviewed_as_it_is(id);
+            }
+            stands
+        });
         for id in self.graph.entities.keys() {
-            if self.decisions.reviews.get(id) != Some(&facts.hash(self, id)) {
-                found.push(rec(CHANGE_ENTITY, id, "decision", serde_json::Value::Null));
+            if let Some(via) = self.review_news(id, reviews.get(id)) {
+                found.push(rec(CHANGE_ENTITY, id, via, serde_json::Value::Null));
             }
         }
+        drop(scope);
+        self.decisions.reviews = reviews;
+        let facts = EntityFacts::of(self);
 
         // Instances whose or whose type's facts differ from their conformance check.
         for (inst, ty) in crate::derive::instance_types(self) {

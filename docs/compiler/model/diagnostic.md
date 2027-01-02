@@ -87,6 +87,12 @@ prompt:
     `old_text` non-empty: `new_text` overwrites it, and an empty `new_text` takes it out;
     `old_text` empty: `new_text` is appended to the end of the section's body. Choosing an
     `edit` is deterministic: no model runs.
+    - Whoever files the finding can name a statement in place of the location:
+      `{subject, old_text?, new_text, facts?}`. `subject` is a requirement or a criterion,
+      and `old_text` is the part of its quote that changes. Without `old_text` the whole
+      quote changes. The harness finds the place and stores the shape above. When the
+      section holds `old_text` more than once, it stores the whole quote with that part
+      replaced, so the edit lands on the right sentence.
     - `facts`: optional, the fact changes the rewrite implies for the requirements it
       touches, each `{id, field, value}`. `id` is a requirement quoted from the
       edit's section; `field` is one of `statement`, `entities`, `edges`,
@@ -131,7 +137,9 @@ standing question).
 
 Gates: an `edit` option's `old_text` must locate in its section
 (whitespace-insensitively) when it is non-empty, `label` is required, and `edit` and
-`answer` are mutually exclusive per option. Each of an edit's `facts` names a
+`answer` are mutually exclusive per option. With a `subject`, `old_text` must locate in a
+quote of it or in a section that holds one, and the error shows the quotes. One error names
+every option that failed. Each of an edit's `facts` names a
 requirement quoted from the edit's section and an editable field, and its `value`
 passes the same gates `update_requirement` runs on that field (a transition's subject
 among the requirement's entities, edge ends among them,
@@ -200,13 +208,11 @@ answer:
   state: the transition becomes `to: rival` in the same changeset. Rewritten to "Theo
   turns against her.", one run removes `moves from acquaintance to ally`, wider than
   either state: the transition stays and the review decides.
-- The answer is the judgment of the pair the diagnostic concerned. When its subjects
-  are two requirements (a `contradiction`, a `duplicate-requirement`), the commit
-  writes the pair's decision under `graph/decisions/pairs/` with both statements' hashes
-  after the edit ([what needs building](../graph.md#what-needs-building)). The rewrite
-  opens no `rejudge-pair` goal for that pair. Every other goal it opens stays: pairs with the revised
-  requirement's other neighbors, `review-entity`, `declare-edges`, `derive-criteria`,
-  so a conflict the rewrite creates elsewhere is still caught.
+- The answer settles the conflict the diagnostic concerned. Nothing ties its statements any
+  more ([pairs](../reconciler.md#pairs)), so no `rejudge-pair` goal follows. The goals that
+  the rewrite opens stay: `review-entity`, which reads the new statement beside the others,
+  `declare-edges`, and `derive-criteria`. So a conflict the rewrite creates elsewhere is
+  still caught.
 - Choosing an `answer` option or replying freeform journals an `answer` entry
   and records the text with `status: handling`. The chat's agent handles the reply
   with its tools. A native reply uses a standalone
@@ -237,6 +243,9 @@ answer:
   entry. See [journal](../graph.md#journal).
 - A judged diagnostic whose subjects are all gone from the graph is resolved by the
   checks and journaled as `settle-diagnostics`.
+- A merge ends the open `contradiction` or `duplicate-requirement` whose statements it
+  makes one. The commit resolves the finding beside the merge. A finding that names a
+  further requirement or a criterion stays open.
 - Some rules are the build's own bookkeeping, settled by the harness or a person and
   never a session's to judge: `goal-failed` (see below), `ratification-pending`
   (accept or retract), and `unstable-derivation` with every other `unstable-` rule (a
@@ -264,9 +273,9 @@ answer:
 | [parsing](../parsing.md#format-handlers), filed by the checks | `unsupported-format` | warning | retired, resolves when checks run; opaque inputs compile as blobs |
 | parsing, filed by the checks | `parse-error` | error | a matched file its format handler cannot read (not valid UTF-8, or unreadable) |
 | [coverage](../compilation.md#coverage) | `suspicious-non-normative` | warning | a `non-normative` section whose text still looks normative |
-| [`rejudge-pair`](../goals/rejudge-pair.md), [`review-entity`](../goals/review-entity.md) sessions | `contradiction` | warning or error | requirements on an entity that cannot all hold |
+| [`review-entity`](../goals/review-entity.md), [`rejudge-pair`](../goals/rejudge-pair.md) sessions | `contradiction` | warning or error | requirements on an entity that cannot all hold |
 | `review-entity`, [`dedupe-candidates`](../goals/dedupe-candidates.md) sessions | `duplicate-entity` | warning | two entities that look like one concept |
-| `rejudge-pair`, `review-entity` sessions, checks | `duplicate-requirement` | warning or info | warning: the same obligation recorded twice; info: the same fact intentionally restated in different documents (both kept) |
+| `review-entity`, `rejudge-pair` sessions, checks | `duplicate-requirement` | warning or info | warning: the same obligation recorded twice; info: the same fact intentionally restated in different documents (both kept) |
 | checks | `failing-binding` | warning | a bound requirement whose implementing files exist and whose tests fail: the deliverable contradicts the statement |
 | checks | `criterion-missing` | warning | a requirement with no criterion while its binding waits for one: the set has a nonempty `source`, generation is released, and no link settles it. One on file stays until the requirement has one |
 | checks, `upsert_criterion` gate | `criterion-restates` | warning | a criterion whose normalized text equals its requirement's statement |
@@ -295,7 +304,7 @@ answer:
 | checks | `unhandled-event` | info | a state and a trigger the subject's requirements name with no transition out of that state on that trigger; silent under two transitions |
 | checks | `provider-missing` | warning | an interface-like entity something depends on with no `realization` toward it |
 | checks | `provider-ambiguous` | warning | an interface-like entity with more than one realizer |
-| [sessions](../sessions.md#resolving-failing-parking) | `goal-failed` | warning | a goal a session marked failed, with its reason; no goal of that kind derives on its target until its computed change differs or a person resolves it |
+| [sessions](../sessions.md#resolving-failing-parking) | `goal-failed` | warning, or info on an optional goal | a goal a session marked failed, with its reason; no goal of that kind derives on its target until its computed change differs or a person resolves it |
 | the store | `ratification-pending` | info | a `derived` or `decree` fact with no sentence in the documents; the `prompt` proposes one |
 | [generation](../../consumers/gen.md), [`derive-criteria`](../goals/derive-criteria.md) sessions | `invented-choice` | error, warning, or info | a choice generation made that the documents leave open, graded by the scope of the invention: error when the invention is the product, warning for an unspecified behavior, suppressible info for an unspecified detail |
 | [decompilation](../../consumers/decompile.md#ratification) | `unratified` | info | a drafted document no human has edited since the draft landed |
@@ -382,9 +391,8 @@ The two ways out, for one proposal or for every proposal of a document at once
   landed sentence as the quote (`source` on a requirement, a mention on an entity, the
   attribute's `provenance`). The diagnostic resolves with `status: applied`, the fact is
   no longer a `provenance-pending` finding, the goal is gone. No session runs. A reworded
-  statement opens `rejudge-pair` as usual; the accepting commit writes the touched
-  entities' review decisions, so no `review-entity` follows the mention the sentence adds
-  ([edit paths](../compilation.md#edit-paths)).
+  statement is unread and opens a `review-entity` as usual. The mention that the sentence
+  adds opens none ([edit paths](../compilation.md#edit-paths)).
 - Retract. Choosing the retract option runs `retract_decree`
   ([mutations](../graph.md#mutations)) with reason `retracted`, journaled as `ratify`,
   deterministically. A node created by derivation or decree is deleted. A field decreed

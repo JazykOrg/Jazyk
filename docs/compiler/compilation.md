@@ -18,15 +18,14 @@ The compiler runs builds that reconcile a document set and bring its graph, diag
 ```
 parse all documents → align section trees against sources/ → compute the work (change records, in memory)
   → derive the board: "compile: N goals (k reconcile-section, ...), b blocked"
-  → sessions, one batch each, earliest ready tier first, newest evidence first:
-      tier 0  place-anchors        (a document's alignment proposals)
-      tier 1  reconcile-section    (link levels, roots first)
-      tier 2  rejudge-pair, review-entity, retrace, conform-instance
-      tier 3  diagram-coverage (review and author diagrams)
-      tier 4  derive-criteria, bind, generate, verify   (once generation is released)
+  → sessions, one batch each, step by step, newest evidence first:
+      read   tier 0  place-anchors        (a document's alignment proposals)
+             tier 1  reconcile-section    (link levels, roots first)
+      judge  tier 2  rejudge-pair, review-entity, retrace, conform-instance
+      tidy   GC      declare-edges, dedupe-candidates, curate-view, split-view, abstract-entity
+      draw   tier 3  diagram-coverage (review and author diagrams)
+             tier 4  derive-criteria, bind, generate, verify   (once generation is released)
     every commit recomputes derived data and decisions, re-derives the board
-    GC bursts fire as cones quiet: declare-edges, dedupe-candidates, curate-view,
-      split-view, abstract-entity
   → checks (deterministic)
   → render every view to diagrams, docsgen
   → verdict: converged with counts, or incomplete with the open work
@@ -43,7 +42,7 @@ makes zero LLM calls.
   written.
 - Derive the board. The terminal prints the summary first
   ([`jazyk compile`](../frontends/cli.md#jazyk-compile)). E.g.:
-  `compile: 27 goals (12 reconcile-section, 9 rejudge-pair, 6 retrace), 3 blocked`.
+  `compile: 27 goals (12 reconcile-section, 9 review-entity, 6 retrace), 3 blocked`.
 - Sessions. The [scheduler](./reconciler.md#scheduling) takes the earliest ready tier,
   groups goals by locality, fills one batch under the context budget, and runs one
   [session](./sessions.md) for it. The session sees exactly the batch's goals, the
@@ -152,7 +151,8 @@ A build may contain a build selection that identifies the part of one document s
 
 ## Compile and garbage collection
 
-Goals come in two classes, and a build interleaves them in bursts.
+Goals come in two classes. A build brings the graph in line first and tidies it then
+([scheduling](./reconciler.md#scheduling)).
 
 - Compile goals bring the graph in line with the documents: dirty sections, changed
   statements needing re-judgment, dangling references, instance conformance, stale
@@ -169,7 +169,7 @@ half, the GC goals the judgment half ([garbage collection](./graph.md#garbage-co
 
 [GC gating](./reconciler.md#gc-gating) ties the classes together. A GC goal becomes
 ready when the open or parked compile work that blocks its cone has settled. Cones
-become ready independently. The scheduler runs ready GC goals in their cone, often in the session that just finished the cone
+become ready independently. A ready GC goal can run in the session that just finished its cone
 ([bubbling](./reconciler.md#bubbling)). The trace prints one line per burst. E.g.:
 
 ```
@@ -178,9 +178,8 @@ gc burst: abstract-entity ent:order (54 > 50)
 
 A GC session sees the cone's final counts, so an entity that doubled its requirements
 this build is abstracted once, holistically. GC mutations can reopen compile goals: a
-split entity changes the facts of the new parents and children, so their reviews lapse,
-and the statements it moved meet new neighbors without a pair decision, so the next
-derivation finds compile work in that cone and the loop returns to it. [Flip detection](./reconciler.md#flip-detection) and the budgets
+statement that a session rewrote, or moved to an entity that never read it, is unread there.
+The next derivation finds that review in the cone and the loop returns to it. [Flip detection](./reconciler.md#flip-detection) and the budgets
 bound the alternation; compile outranks GC when the build budget is tight.
 
 ## Edit paths
@@ -203,16 +202,13 @@ journals its own generation, so the root of every ripple is itself a generation
   declared it. A prose replacement re-anchors overlapping criterion quotes in the
   same section in the same changeset. Criterion IDs and acceptance conditions stay
   in place. The commit absorbs the new section hashes, so the edit does not dirty the
-  document it just changed. A human edit is the review: the person just read the
-  sentence, and the mention it adds to each entity it names is the quote they
-  confirmed, so a `dual-write` commit writes each touched entity's review decision with
-  its new fact hash and opens no `review-entity`; an answer whose chosen option carries a suggested edit lands the
-  same way (journal entry `answer` with the prose edit). An accepted
+  document it just changed. The person confirms what the edit says about each entity it
+  names, so its own facts need no review. An answer whose chosen option carries a suggested
+  edit lands the same way (journal entry `answer` with the prose edit). An accepted
   [suggestion](./model/diagnostic.md#suggestions) without `facts` is an edit of the
-  prose alone. A revised statement still
-  owes its judgment against other
-  requirements: its pair decisions no longer match its statement, so `rejudge-pair`
-  derives per neighbor ([pairs](./reconciler.md#pairs)). A deletion leaves dangling
+  prose alone. A new or revised statement still owes its comparison with the others: it is
+  unread, so a small [`review-entity`](./goals/review-entity.md#created-when) derives on
+  each of its entities. A deletion leaves dangling
   references as usual, and `retrace` derives on them. When no proposed rewrite is accepted, the edit falls
   through to the decree path: the compiler never rewrites a source document without an
   accepted proposal.
@@ -228,12 +224,11 @@ journals its own generation, so the root of every ripple is itself a generation
   resolves, and the `ratify` goal is gone. The commit absorbs the new section hashes
   like a dual write, so the inserted sentence dirties no section and no
   `reconcile-section` follows it: the flip is the ratify changeset's own work, never a
-  later session's. An accepted proposal is a human edit too: the accepting `ratify`
-  commit writes the touched entities' review decisions, so the mention the landed
-  sentence adds opens no `review-entity`; a sentence the person reworded no longer
-  matches its pair decisions, and `rejudge-pair` derives per neighbor. Retracting
-  deletes the decree and writes no review: the facts that remain were not what the
-  person read, so `review-entity` derives. The compiler never overwrites a
+  later session's. An accepted proposal is a human edit too: it confirms the own facts of
+  the entities it touches, and the mention that the landed sentence adds opens no
+  `review-entity`. A sentence the person reworded is unread and opens one. Retracting
+  deletes the decree and confirms nothing: a statement that a review read is gone, so
+  `review-entity` derives. The compiler never overwrites a
   decree; it files diagnostics against it. Derived facts a GC session creates
   (`abstract-entity`'s new parents) take the same path.
 - Edit the deliverable or tests. Ledger statuses flip (`stale-code`, `stale-test`;
@@ -319,11 +314,11 @@ run at the end of the work.
   warning. Repeated normalized statements at other locations produce an info.
   Near-identical statements across documents also produce an info. Both signals
   request consolidation into one requirement with the union of its sources.
-  Rephrased duplicates are [`rejudge-pair`](./goals/rejudge-pair.md)'s judgment, and a
-  pair a session already judged is left to it: when an open `contradiction` or
-  `duplicate-requirement` diagnostic names both statements, the check files nothing,
-  since a one-subject twin beside the session's two-subject finding is the same
-  finding twice.
+  Rephrased duplicates are [`review-entity`](./goals/review-entity.md)'s judgment. The
+  check files nothing for two statements that somebody judged: a review of one entity has
+  read both as they are now, or a [pair decision](./goals/rejudge-pair.md#created-when)
+  holds them. So the finding is there before the review, and its verdict ends it. Two
+  statements that an open finding names together get no second one.
 - Input readability, over the files the docs glob matches: `parse-error` for an
   unreadable input or failed format projection. Unknown formats compile as blobs.
   Earlier `unsupported-format` findings resolve on the next check.
@@ -517,7 +512,7 @@ renders it:
 edit g87 docs/orders.md#/orders/holds (human)
 └─ reconcile-section docs/orders.md#/orders/holds g88: req:orders-6 revised (quote, statement, transition guard)
    │  recomputed at commit: relationships and machines of orders
-   ├─ rejudge-pair req:orders-6~req:payment-9 g89: consistent
+   ├─ review-entity ent:order g89: the new expiry fits the other 11 statements
    └─ bind req:orders-6 g90: row stale (requirement-changed), test rewritten, no file implements 30 days → unimplemented
       └─ generate ent:order g91: files rewritten
          └─ verify req:orders-6 g92: pass

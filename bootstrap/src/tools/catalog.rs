@@ -372,7 +372,7 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef { name: "list_views", description: "List authored diagram definitions and summaries.", parameters: obj(json!({"entity":{"type":"string"},"kind":{"type":"string"},"area":{"type":"string"},"offset":{"type":"integer"},"limit":{"type":"integer"}}), &[]) },
         ToolDef { name: "list_diagram_suppressions", description: "Read diagram suppression baselines and reasons.", parameters: obj(json!({}), &[]) },
-        ToolDef { name: "suppress_diagram_coverage", description: "Record a reasoned suppression of this area finding.", parameters: obj(json!({"decision":{"type":"string"},"id":{"type":"string"},"reason":{"type":"string"},"expectedAreaHash":{"type":"string"}}), &["id","reason","expectedAreaHash"]) },
+        ToolDef { name: "suppress_diagram_coverage", description: "Record a reasoned suppression of this area finding.", parameters: obj(json!({"decision":{"type":"string"},"id":{"type":"string","description":"the question, a goal's ID without g:diagram-coverage:"},"reason":{"type":"string"},"expectedAreaHash":{"type":"string","description":"refuses the call when the area has another hash by now; not needed for a goal of this batch"}}), &["id","reason"]) },
         ToolDef { name: "unsuppress_diagram_coverage", description: "Remove a diagram suppression and reconsider its area.", parameters: obj(json!({"id":{"type":"string"},"reason":{"type":"string"}}), &["id","reason"]) },
         ToolDef {
             name: "upsert_view",
@@ -382,10 +382,33 @@ pub fn catalog() -> Vec<ToolDef> {
                     "kind": {"type": "string", "enum": VIEW_KINDS},
                     "title": {"type": "string"},
                     "purpose": {"type":"string"}, "description":{"type":"string"},
-                    "area":{"type":"object"}, "perspective":{"type":"string"},
-                    "relationships":{"type":"object"}, "labels":{"type":"array"},
-                    "notes":{"type":"array"}, "groups":{"type":"array"},
-                    "layout":{"type":"object"}, "fragments":{"type":"array"}, "links":{"type":"array"},
+                    "area": area_schema(),
+                    "perspective": {"type":"string","enum":["context","container","component"]},
+                    "relationships": {"type":"object","properties":{
+                        "mode":{"type":"string","enum":["all","selected"]},
+                        "include":{"type":"array","items":arrow_schema()},
+                        "exclude":{"type":"array","items":{"type":"object","properties":{
+                            "selector":arrow_schema(),"reason":{"type":"string"}}}}}},
+                    "labels": {"type":"array","items":{"type":"object","properties":{
+                        "target":{"type":"string"},"text":{"type":"string"}}}},
+                    "notes": {"type":"array","items":{"type":"object","properties":{
+                        "text":{"type":"string"},"targets":{"type":"array","items":{"type":"string"}}}}},
+                    "groups": {"type":"array","items":{"type":"object","properties":{
+                        "id":{"type":"string"},"title":{"type":"string"},"parent":{"type":"string"},
+                        "members":{"type":"array","items":{"type":"string"}}}}},
+                    "layout": {"type":"object","properties":{
+                        "direction":{"type":"string","enum":["left-to-right","top-to-bottom"]}}},
+                    "fragments": {"type":"array","items":{"type":"object","properties":{
+                        "id":{"type":"string"},
+                        "operator":{"type":"string","enum":["alt","opt","loop","par","break","critical","ref"]},
+                        "view":{"type":"string"},
+                        "operands":{"type":"array","items":{"type":"object","properties":{
+                            "guard":{"type":"object","properties":{
+                                "text":{"type":"string"},"sources":{"type":"array","items":{"type":"string"}}}},
+                            "members":{"type":"array","items":{"type":"string"}},
+                            "fragments":{"type":"array","items":{"type":"object"}}}}}}}},
+                    "links": {"type":"array","items":{"type":"object","properties":{
+                        "view":{"type":"string"},"relation":{"type":"string","enum":["detail","phase"]}}}},
                     "members": {"type": "array", "items": {"type": "string"}},
                     "query": query_schema(),
                     "collapse": {"type": "array", "items": {"type": "string"}},
@@ -398,14 +421,14 @@ pub fn catalog() -> Vec<ToolDef> {
         },
         ToolDef {
             name: "update_view",
-            description: "Update a view. members replaces the whole ordered list; add_members and remove_members edit it; exclude adds one {id, note} pair or a list of them (each member leaves the list and stays out). All diagrams are authored and remain editable.",
+            description: "Update a view. members replaces the whole ordered list; add_members and remove_members edit it; exclude adds one {id, note} pair or a list of them (each member leaves the list and stays out). The other fields take the shapes of upsert_view. All diagrams are authored and remain editable.",
             parameters: obj(
                 json!({
                     "decision":{"type":"string"},
                     "id": {"type": "string"},
                     "title": {"type": "string"},
                     "purpose": {"type":"string"}, "description":{"type":["string","null"]},
-                    "area":{"type":"object"}, "perspective":{"type":["string","null"]},
+                    "area": area_schema(), "perspective":{"type":["string","null"]},
                     "relationships":{"type":["object","null"]}, "labels":{"type":["array","null"]},
                     "notes":{"type":["array","null"]}, "groups":{"type":["array","null"]},
                     "layout":{"type":["object","null"]}, "fragments":{"type":["array","null"]}, "links":{"type":["array","null"]},
@@ -1129,6 +1152,27 @@ fn query_schema() -> Value {
     })
 }
 
+// What a diagram is about. Mirrors docs/compiler/model/view.md#fields.
+fn area_schema() -> Value {
+    json!({
+        "type": "object",
+        "properties": {
+            "target": {"type": "string", "description": "an entity, or scope:<scope> for a top level"},
+            "extent": {"type": "string", "enum": ["area", "selection"], "description": "area when the diagram shows all of the target, selection when it shows a part on purpose"},
+            "document": {"type": "string"}
+        },
+        "required": ["target", "extent"]
+    })
+}
+
+fn arrow_schema() -> Value {
+    json!({
+        "type": "object",
+        "properties": {"a": {"type": "string"}, "b": {"type": "string"}, "type": {"type": "string"}},
+        "required": ["a", "b", "type"]
+    })
+}
+
 fn exclusion_schema() -> Value {
     json!({
         "type": "object",
@@ -1147,16 +1191,18 @@ pub(crate) fn prompt_schema() -> Value {
             "options": {"type": "array", "maxItems": 4, "items": {"type": "object", "properties": {
                 "label": {"type": "string"},
                 "edit": {"type": "object", "properties": {
+                    "subject": {"type": "string", "description": "the requirement or criterion whose quote the edit changes, in place of doc and section"},
                     "doc": {"type": "string"},
                     "section": {"type": "string", "description": "the section, as /ref or the full doc.md#/ref"},
-                    "old_text": {"type": "string"}, "new_text": {"type": "string"},
+                    "old_text": {"type": "string", "description": "the words that change; with a subject, left out, the whole quote changes"},
+                    "new_text": {"type": "string"},
                     "facts": {"type": "array", "description": "the fact changes the rewrite implies for the requirements quoted from this section (e.g. a transition's new `to`), applied with the prose",
                         "items": {"type": "object", "properties": {
                             "id": {"type": "string", "description": "a requirement quoted from the edit's section"},
                             "field": {"type": "string", "enum": ["statement", "entities", "edges", "transition"]},
                             "value": {"description": "the field's whole new value, in the shape update_requirement takes"}},
                             "required": ["id", "field", "value"]}}},
-                    "required": ["doc", "section", "old_text", "new_text"]},
+                    "required": ["new_text"]},
                 "answer": {"type": "string"}
             }, "required": ["label"]}},
             "freeform": {"type": "boolean"}

@@ -382,8 +382,9 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              --quiet, -q     only the board summary, gc bursts, and the verdict\n  \
              --record        write a graph snapshot per batch to the log directory, for replays\n\
              {}\n\n\
-             exit: 0 on converged, 1 on incomplete, 2 on a usage error, 3 when the build only\n\
-             ran out of its --sessions count and the same command goes on from there",
+             exit: 0 on converged, also with backlog left (`jazyk status` counts it), 1 on\n\
+             incomplete, 2 on a usage error, 3 when the --sessions count ran out before\n\
+             every section was read and the same command goes on from there",
             COMMON_LLM
         ),
         "check" => format!(

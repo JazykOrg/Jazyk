@@ -156,12 +156,6 @@ pub struct Board {
     // ledger goals is not scanned once per goal. Built once the goals are final.
     by_id: BTreeMap<String, usize>,
     open_kinds: BTreeSet<(String, String)>,
-    // The pairs the degree cap holds back, by goal id: they derive no goal until a
-    // slot frees. Mirrors docs/compiler/reconciler.md#pairs.
-    pub waiting: BTreeMap<String, goals::WaitingPair>,
-    // The score of each open pair, by goal id: the order its batches come in.
-    // Mirrors docs/compiler/reconciler.md#batch-order.
-    closeness: BTreeMap<String, usize>,
     // The goals outside the selection of a selected build, or outside the work of a run
     // that has a part of the board: never ready, held by nothing.
     // Mirrors docs/compiler/reconciler.md#selection.

@@ -806,5 +806,41 @@ pub(super) fn diagram_areas(store: &Store, ix: &Indices) -> Vec<(String, String,
                 .map(|(doc, ids)| (level.target.clone(), doc, ids)),
         );
     }
-    out
+    asked_once(store, out)
+}
+
+// The statements of one document reach several levels. The question that holds them all
+// stays, the deeper one of two equal ones.
+// Mirrors docs/compiler/goals/diagram-coverage.md#questions.
+fn asked_once(
+    store: &Store,
+    areas: Vec<(String, String, Vec<String>)>,
+) -> Vec<(String, String, Vec<String>)> {
+    let depth = |target: &str| match store.graph.entities.contains_key(target) {
+        true => 1 + super::views::depth_of(store, target),
+        false => 0,
+    };
+    let mut of_document: BTreeMap<&str, Vec<(usize, usize, BTreeSet<&String>)>> = BTreeMap::new();
+    for (at, (target, doc, ids)) in areas.iter().enumerate() {
+        let question = (at, depth(target), ids.iter().collect());
+        of_document.entry(doc).or_default().push(question);
+    }
+    let mut repeated: BTreeSet<usize> = BTreeSet::new();
+    for questions in of_document.values() {
+        for (at, depth, ids) in questions {
+            let holds = |(other, deep, all): &(usize, usize, BTreeSet<&String>)| {
+                let stays = match all.len() == ids.len() {
+                    true => deep > depth || (deep == depth && other < at),
+                    false => true,
+                };
+                stays && ids.is_subset(all)
+            };
+            if questions.iter().any(holds) {
+                repeated.insert(*at);
+            }
+        }
+    }
+    let areas = areas.into_iter().enumerate();
+    let kept = areas.filter(|(at, _)| !repeated.contains(at));
+    kept.map(|(_, area)| area).collect()
 }

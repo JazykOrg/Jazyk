@@ -190,7 +190,7 @@ as two areas. Accepting a merged handlers-and-renderers grouping with a reason i
 acceptable but weaker.
 
 The API Server goal is ready only when every compile goal in its cone is closed: every
-class page reconciled, every `rejudge-pair` in the subtree done. The data model goal is
+class page reconciled, every `review-entity` in the subtree done. The data model goal is
 ready only after the API Server goal commits (the grouping does not exist before).
 
 ## Level views

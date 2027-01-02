@@ -11,6 +11,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 mod apply;
+mod closeness;
 mod files;
 mod followers;
 mod gc;
@@ -18,31 +19,34 @@ mod intake;
 mod journal;
 mod lock;
 mod minting;
-mod neighbors;
 mod pairs;
 mod placements;
 mod prose;
 mod read_scope;
 mod rebase;
 mod recovery;
+mod reviews;
 mod runs;
 mod status;
 mod sync;
+mod text;
 mod tombstones;
 mod undo;
 mod v5;
 
 pub(crate) use self::apply::same_origin;
 use self::apply::*;
+pub(crate) use self::closeness::Closeness;
 pub use self::files::*;
 pub use self::intake::*;
 pub use self::journal::*;
 pub use self::lock::*;
-pub use self::neighbors::*;
-pub use self::pairs::*;
+pub(crate) use self::pairs::merged_into_one;
 pub use self::read_scope::*;
+use self::reviews::Author;
 pub(crate) use self::runs::{paragraph, swap};
 pub use self::status::*;
+pub use self::text::*;
 pub use self::tombstones::*;
 pub use self::undo::*;
 
@@ -515,9 +519,7 @@ pub const TRAIL_KINDS: [&str; 3] = [
     CHANGE_REQ_DELETED,
     CHANGE_ENTITY_DELETED,
 ];
-// The kinds that feed rejudge-pair on a requirement, and review-entity on an entity.
-pub const REQ_REVIEW_KINDS: [&str; 3] =
-    [CHANGE_REQ_CREATED, CHANGE_REQ_REVISED, CHANGE_NODE_DELETED];
+// The kinds that feed review-entity on an entity.
 pub const ENTITY_REVIEW_KINDS: [&str; 2] = [CHANGE_ENTITY, CHANGE_NODE_DELETED];
 
 // What a changeset lands as: the journal kind, the goals it served, the goals it

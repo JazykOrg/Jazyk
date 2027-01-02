@@ -328,8 +328,8 @@ the graph is deleted by the sweep.
 | Kind | Decides | Lapses when |
 |---|---|---|
 | `lookalikes/<pair>.yaml` | Two entities with similar names are different things ([dedupe](./goals/dedupe-candidates.md#verdicts-are-remembered)). | Their lookalike score changes (a rename, a new alias, a new document mentioning them). |
-| `pairs/<pair>.yaml` | Two requirements were judged against each other: consistent, or a diagnostic was filed ([rejudge-pair](./goals/rejudge-pair.md)). | Either statement changes. |
-| `reviews/<id>.yaml` | An entity's definition, parent, and attributes were reviewed against its requirements ([review-entity](./goals/review-entity.md)). | The entity's facts change. |
+| `pairs/<pair>.yaml` | Two requirements that a finding ties were judged against each other ([rejudge-pair](./goals/rejudge-pair.md)). | Either statement changes, or no open finding ties them. |
+| `reviews/<id>.yaml` | The statements on an entity were read together, and the entity was checked against them ([review-entity](./goals/review-entity.md#the-record-of-a-review)). | A statement is added or changes, or the entity's own facts change. |
 | `conformance/<id>.yaml` | An instance was checked against its type ([conform-instance](./goals/conform-instance.md)). | The instance or its type changes. |
 | `structure/<id>.yaml` | A requirement naming several entities states no structural link between them ([declare-edges](./goals/declare-edges.md)). | The statement changes. |
 | `curation/<id>.yaml` | The nodes a curated view's query matched were reviewed: kept or excluded ([curate-view](./goals/curate-view.md)). | The query matches a node it does not list. |
@@ -347,17 +347,20 @@ score: 0.5          # asked again when the score changes
 # Jazyk decision: two requirements judged against each other. Written by jazyk.
 # yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
 id: req:orders-holds-4k7q~req:payment-refund-2m9d
-verdict: consistent
+verdict: diagnosed
 statements:
   req:orders-holds-4k7q: 9f2c41aa07b3d118
   req:payment-refund-2m9d: 41d0e7c2b9aa6f30
 ```
 
 ```yaml
-# Jazyk decision: an entity reviewed against its requirements. Written by jazyk.
+# Jazyk decision: what the reviews of an entity have read. Written by jazyk.
 # yaml-language-server: $schema=https://jazyk.org/schemas/review.json
 id: ent:order
 facts: 554cea9f27e74ea7
+read:
+  req:orders-holds-4k7q: 9f2c41aa07b3d118
+  req:payment-refund-2m9d: 41d0e7c2b9aa6f30
 ```
 
 ### `graph/alignment.yaml`

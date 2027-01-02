@@ -265,11 +265,7 @@ pub(super) fn select<'a>(
                 None
             };
             if !board.open(id) {
-                return Err(if board.waiting.contains_key(id) {
-                    "waiting"
-                } else {
-                    "not-open"
-                });
+                return Err("not-open");
             }
             if board.gated.contains(id) {
                 return Err("awaiting-release");
@@ -324,7 +320,7 @@ pub(super) fn select<'a>(
             .filter_map(|side| diagnostics.get(side))
             .flatten()
             .collect();
-        // Cause, hints and waiting counts can change as other pairs are repacked.
+        // Cause and hints can change as other work lands.
         let fingerprint = digest(&json!([
             "jazyk-review-v1",
             project.set_id,

@@ -635,8 +635,13 @@ impl ToolSession {
                 "A source diagram obligation cannot be suppressed".into(),
             ));
         }
-        if Self::str_arg(args, "expectedAreaHash")? != finding.hash() {
-            return Err(ToolError::new("area-moved", "Diagram area changed".into()));
+        // A session judges the area its batch opened on. A person's page can be older.
+        let now = finding.hash();
+        if let Some(read) = Self::opt_str(args, "expectedAreaHash").filter(|read| *read != now) {
+            return Err(ToolError::new(
+                "area-moved",
+                format!("the area of {id} is no longer the one with the hash {read}; its hash is {now} now"),
+            ));
         }
         let human = self.diagram_human_decision(args)?;
         let mut decision = finding.value();

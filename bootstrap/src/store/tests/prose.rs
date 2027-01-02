@@ -122,11 +122,12 @@ fn dual_write_rolls_back_prose_and_graph_when_a_later_operation_is_refused() {
 // hashes so the document is not dirty against the graph, re-anchors the quoted
 // facts in the section, and puts the file back when the commit skips.
 // Mirrors docs/compiler/compilation.md#edit-paths.
-// An answer whose option carried a suggested edit is a human edit too: the commit
-// lands as `answer` with the prose edit and writes no `entity-changed`.
+// An answer whose option carried a suggested edit is a human edit too: the commit lands as
+// `answer` with the prose edit. It confirms what the order is, and nobody compared the new
+// sentence with the others yet.
 // Mirrors docs/compiler/compilation.md#edit-paths.
 #[test]
-fn an_answer_carrying_an_edit_writes_no_entity_changed() {
+fn an_answer_carrying_an_edit_leaves_only_its_sentence_unread() {
     let root = own_dir("answer-edit");
     let text = "# Pay\n\nAn Order is paid within 30 days.\n";
     crate::vfs::create_dir_all(root.join("docs")).unwrap();
@@ -196,14 +197,8 @@ fn an_answer_carrying_an_edit_writes_no_entity_changed() {
         )
         .unwrap();
     assert!(report.skipped.is_empty(), "{:?}", report.skipped);
-    assert!(
-        !s.status
-            .changes
-            .iter()
-            .any(|c| c.kind == CHANGE_ENTITY && c.subject == "ent:order"),
-        "{:?}",
-        s.status.changes
-    );
+    assert!(s.status.has_change(CHANGE_ENTITY, "ent:order"));
+    assert_eq!(s.unread_statements("ent:order"), ["req:pay-1"]);
     assert!(
         s.status
             .changes
@@ -345,14 +340,14 @@ fn dual_write_absorbs_its_own_hashes_and_rolls_back_a_stale_edit() {
         .mentions
         .iter()
         .any(|m| m.quote == "An Order is paid within 21 days."));
-    // A human edit is the review: the mention opens no review of the Order, while
-    // the revised statement keeps its pair judgment against other requirements.
-    // Mirrors docs/compiler/compilation.md#edit-paths.
+    // A human edit confirms what it says about the Order. The revised statement still owes
+    // its comparison with the others. Mirrors docs/compiler/compilation.md#edit-paths.
     assert!(
-        !s.status.has_change(CHANGE_ENTITY, "ent:order"),
+        s.status.has_change(CHANGE_ENTITY, "ent:order"),
         "{:?}",
         s.status.changes
     );
+    assert_eq!(s.unread_statements("ent:order"), ["req:pay-1"]);
     assert!(
         s.status.has_change(CHANGE_REQ_REVISED, "req:pay-1"),
         "{:?}",

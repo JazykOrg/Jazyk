@@ -74,7 +74,7 @@ that it cut the batch from, and reads neither again. The parts, in order:
    [`gates.md`](./goals/prompts/session/gates.md)), and the hints. The contract paragraph renders once
    per kind, under the first goal of that kind in the batch; a later goal of the same
    kind carries `Contract: as the first <kind> goal above` in its place, so a batch of
-   eight pairs reads the pair contract once. Section goals carry a shorter one when
+   eight reviews reads the review contract once. Section goals carry a shorter one when
    [nothing is new](./goals/reconcile-section.md#nothing-new) in any of them. The change line renders the change record
    as `field: value` pairs (`section unprocessed`, `req:orders-6 revised: statement,
    transition`), never as raw JSON. Each `review-entity` goal renders all its hints
@@ -86,7 +86,8 @@ that it cut the batch from, and reads neither again. The parts, in order:
    same text `load` returns for each (section bodies with their diff marks, nodes in
    full with their edges and stubs). What the block says is loaded is in the prompt:
    a session starts working, never with a round of reads for text the harness already
-   chose.
+   chose. A batch of reviews ends with its [list of
+   statements](./goals/review-entity.md#what-a-review-reads), which counts beside the budget.
 6. The protocol line, with `{target}` set to the batch id. There is one per way that a batch
    opens:
    - [`open-batch-protocol.md`](./goals/prompts/session/open-batch-protocol.md.mustache): the batch is
@@ -119,29 +120,30 @@ shortened here; the real ones are the payload files):
 - lint: [1] warning: An em dash appears in prose. Use commas, periods, parentheses, or colons instead.
 
 ## Goals
-- [g:rejudge-pair:req:orders-6~req:payment-9] mandatory
-  This goal judges one pair: a revised requirement against one neighbor that overlaps
-  it. Decide exactly one verdict: duplicate, contradiction, or consistent. Ground it in
-  the quotes. A wrong delete destroys information; when in doubt, keep both and file.
-  Change: req:orders-6 revised (g413: statement, transition guard).
-  Gate: a verdict for the pair in evidence; for an acting verdict, the mutation or
-  diagnostic that carried it.
-  Hints: load req:orders-6; load req:payment-9; skill judgment.
 - [g:review-entity:ent:order] mandatory
-  This goal judges one entity whose fact set changed. Read its requirements as a whole,
-  refresh the definition when it drifted, judge every listed lookalike, file or resolve
-  diagnostics. When everything is coherent, mark the goal done with no mutation.
-  Change: entity-changed (g413 via requirements: req:orders-6).
+  This goal judges one entity by everything the documents say about it. Work through the
+  list topic by topic, and file what cannot both hold. Merge what is said twice. Refresh the
+  definition when it drifted. When everything is coherent, mark the goal done with no
+  mutation.
+  Change: statements: 7; unread: 1; via: entities (g413 via entities)
   Gate: definition claimed; one backed verdict per listed lookalike, unreferenced
   statement, open diagnostic, and composition part.
-  Hints: load ent:order; skill judgment.
+  Hints: entity-changed via entities in g413; 7 statement(s) on it, 1 unread; skill judgment.
+- [g:review-entity:ent:payment] mandatory
+  Contract: as the first review-entity goal above
+  Change: statements: 5; unread: 1; via: entities (g413 via entities)
+  ...
 
-## Loaded (9.8k of 96k chars)
-- req:orders-6    full: statement, transition placed → expired (guard 30 days), source docs/orders.md#/orders/holds
-- req:payment-9   full: statement, source docs/payment.md#/payment/declines
-- ent:order       full: 7 requirements, parent ent:order-service   [3 more edges: h:ent:order:related]
-- ent:order-service   stub (definition only)   [5 edges loadable: h:ent:order-service]
+## Loaded (1.8k of 96k chars)
+- ent:order       card, 7 statements, parent ent:order-service   [3 edges loadable: h:ent:order:related]
+- ent:payment     card, 5 statements
+- statements      10 of 10 on the 2 entities of this batch, 1.1k chars beside the budget
 Skills: judgment (active, 6.4k); extraction, flow-views, structural-views, abstraction, conformance (load_skill)
+
+### Statements (10 of 10 on the 2 entities of this batch)
+- req:payment-9 (ent:payment): A payment hold releases after 14 days.
+* req:orders-6 (ent:order, ent:payment): An order on hold expires after 30 days. [placed → expired]
+...
 
 PROTOCOL: the `jazyk` tools carry this batch, b413-3, which is already open: ...
 ```

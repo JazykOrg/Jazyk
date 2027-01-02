@@ -641,6 +641,16 @@ pub struct Diagnostic {
 }
 
 impl Diagnostic {
+    // Close the finding in a build. Resolving while an answer is being handled is the
+    // handling session finishing its work.
+    pub fn resolve(&mut self, build: &str) {
+        self.lifecycle = "resolved".to_string();
+        if let Some(answer) = self.answer.as_mut().filter(|a| a.status == "handling") {
+            answer.status = "handled".to_string();
+        }
+        self.updated = Some(build.to_string());
+    }
+
     // Take an open finding along with the sections it is about, in its subjects and in the
     // edits it suggests. The report of a failed goal keeps the goal as it was.
     // Mirrors docs/compiler/alignment.md#what-goes-along.
@@ -1054,34 +1064,6 @@ impl ChangeRecord {
             && self.subject == subject
             && (kind != crate::store::CHANGE_THRESHOLD_CROSSED
                 || self.detail["limit"] == detail["limit"])
-    }
-
-    // The partners a requirement-created or requirement-revised record has been
-    // judged against: `detail.judged`, empty when the record carries none.
-    // Mirrors docs/compiler/graph.md#change-records.
-    pub fn judged(&self) -> Vec<String> {
-        self.detail["judged"]
-            .as_array()
-            .map(|a| {
-                a.iter()
-                    .filter_map(|v| v.as_str().map(String::from))
-                    .collect()
-            })
-            .unwrap_or_default()
-    }
-
-    // Append a judged partner to `detail.judged`, once. A null detail becomes an
-    // object holding only the list.
-    pub fn add_judged(&mut self, partner: &str) {
-        let mut judged = self.judged();
-        if judged.iter().any(|j| j == partner) {
-            return;
-        }
-        judged.push(partner.to_string());
-        if !self.detail.is_object() {
-            self.detail = serde_json::json!({});
-        }
-        self.detail["judged"] = serde_json::Value::from(judged);
     }
 
     pub fn cause(&self) -> Cause {
@@ -1530,9 +1512,9 @@ pub struct Decisions {
     // `a~b` (smaller id first) to the pair's verdict and both statement hashes.
     #[serde(default)]
     pub pairs: BTreeMap<String, PairDecision>,
-    // Entity id to its fact hash when reviewed.
+    // Entity id to what its reviews have read.
     #[serde(default)]
-    pub reviews: BTreeMap<String, String>,
+    pub reviews: BTreeMap<String, ReviewDecision>,
     // Instance id to the instance's and its type's fact hashes when checked.
     #[serde(default)]
     pub conformance: BTreeMap<String, BTreeMap<String, String>>,
@@ -1542,6 +1524,20 @@ pub struct Decisions {
     // Curated view id to the nodes its query matched when reviewed.
     #[serde(default)]
     pub curation: BTreeMap<String, Vec<String>>,
+}
+
+// What the reviews of an entity have read.
+// Mirrors docs/compiler/goals/review-entity.md#the-record-of-a-review.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct ReviewDecision {
+    // The hash of the entity's own facts when last reviewed.
+    pub facts: String,
+    // Each requirement a review read, with the hash of its statement.
+    #[serde(default)]
+    pub read: BTreeMap<String, String>,
+    // Written by an older version: `facts` covers the entity with all its statements.
+    #[serde(skip)]
+    pub older: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

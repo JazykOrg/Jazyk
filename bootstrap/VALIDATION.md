@@ -1173,3 +1173,70 @@ Codex (`@agentclientprotocol/codex-acp` 2.4.0, `gpt-6.1-sol`) with its automatic
 the same document in one session each. Without [tool hints](../docs/frontends/mcp.md#tool-hints)
 the session took 106 seconds. The reviewer judged each of its 25 calls, 37 seconds together.
 With tool hints the session made 24 calls in 60 seconds, and the reviewer judged none.
+
+## Comparison of statements in one list, 2027-01-02
+
+A [review](../docs/compiler/goals/review-entity.md#what-a-review-reads) reads the statements of
+an entity as one list. Before, every two statements that shared words were a goal of their own.
+All sessions ran on Claude Code with `claude-opus-5-5`, unless a line names another model. The
+cost counts every token at the price of a new input token, as in the entry above. Each line is
+one run. They show what the change does, not its exact size.
+
+Lists of public statements of this repository got ten contradictions and ten repetitions
+planted into them. Lists of 60, 193, 400, and 800 statements gave all ten of both. So did a list
+whose contradictions were a clause inside a long statement. `claude-haiku-5-5` found all ten
+contradictions in the list of 193 and nine in the list of 800. The list of 800 took 25 seconds
+and cost 53,000 input and 3,000 output tokens.
+
+Two small projects with planted statements were judged by a build. The larger one has ten
+contradictions, ten that are a clause inside a long statement, and ten repetitions.
+
+| project | version | found | review sessions | duration | cost |
+| --- | --- | --- | --- | --- | --- |
+| 72 statements, 16 entities, 12 planted | a goal per pair | 12 | 3 | 1 min 40 s | 177,000 |
+| the same | one list | 12 | 1 | 58 s | 93,000 |
+| 368 statements, 13 entities, 30 planted | one list | 27 | 2 | 2 min 4 s | 308,000 |
+
+With one list, all contradictions came as a question with an exact edit for each side. No run
+merged statements that differ or reported a contradiction that was none. The larger project
+missed one contradiction and two repetitions. One of the two was merged with another statement
+that says the same.
+
+Four entities of a large project were read in several ways. Nobody knows all the contradictions
+in it, so the share is the one of what all the ways found together, in the three entities that
+were compared in detail.
+
+| way | contradictions | repetitions | cost |
+| --- | --- | --- | --- |
+| a goal per pair | 36% | 42% | 3 |
+| one list | 50% | 62% | 1 |
+
+About 23 of the contradictions were confirmed by reading the documents. The best single reading
+found 65% of them, the goals per pair 30%, and two readings in different orders 85%.
+
+A review of new statements adds the closest ones that were read before. The other side of a
+contradiction stood among the closest 5 in 52% of the cases, among 10 in 64%, 20 in 74%, 40 in
+86%, 60 in 90%, and 100 in 95%. For a repetition it stood among the closest 40 in 99%.
+
+### A whole build
+
+`example/f2` (eleven pages, 708 words) was built from empty with four sessions at once: once
+with reviews and diagrams in the free sessions while the build still read, and once with
+[steps](../docs/compiler/reconciler.md#scheduling) and with the
+[questions](../docs/compiler/goals/diagram-coverage.md#questions) that count what a diagram
+shows, whatever area it names.
+
+| | free sessions | steps |
+| --- | --- | --- |
+| Sessions | 14 | 10 |
+| Duration | 6 min 9 s | 5 min 37 s |
+| Cost | 951,000 | 675,000 |
+| Reviews of its 13 entities | 39 | 21 |
+| Diagram questions | 29 | 10 |
+| Diagram questions that failed | 15 | 0 |
+
+Both graphs hold 13 entities and 52 requirements. Both builds found the one planted
+contradiction, asked a question with an edit for each side, and reported no other one. The
+second review of eight entities followed the step that tidies, which put them under their
+system. One of the ten diagram questions compared a context diagram with the parts it leaves
+out. The harness does not ask it any more.

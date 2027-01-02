@@ -374,6 +374,56 @@ fn review_prompt_keeps_each_goals_lookalikes_and_shared_diagnostics() {
     }
 }
 
+// A batch of reviews reads one list, whatever it takes: the statements are the work itself.
+// Mirrors docs/compiler/goals/review-entity.md#what-the-model-sees.
+#[test]
+fn a_review_prompt_lists_the_statements_of_its_batch_beside_the_loaded_set() {
+    let mut store = fixture();
+    let order = Entity {
+        name: "Order".into(),
+        ..Default::default()
+    };
+    store.graph.entities.insert("ent:order".into(), order);
+    let mut state = |id: &str, text: &str, on: &[&str]| {
+        let requirement = Requirement {
+            statement: text.into(),
+            entities: on.iter().map(|e| e.to_string()).collect(),
+            ..Default::default()
+        };
+        store.graph.requirements.insert(id.into(), requirement);
+    };
+    let both = ["ent:order", "ent:shopping-cart"];
+    state("req:empty", "An order empties the cart.", &both);
+    for at in 0..200 {
+        let text = format!("Rule {at} of an order {}.", "reads on and on ".repeat(15));
+        state(&format!("req:rule-{at:03}"), &text, &["ent:order"]);
+    }
+    let batch = both.map(|id| Goal {
+        id: format!("g:review-entity:{id}"),
+        kind: "review-entity".into(),
+        class: "compile".into(),
+        mandatory: true,
+        target: id.into(),
+        ..Goal::default()
+    });
+    let prompt = preview(&store, &batch);
+    let (_, list) = prompt.split_once("\n### Statements (").expect("the list");
+    assert!(list.starts_with("201 of 201 on the 2 entities of this batch)\n"));
+    let shared = "* req:empty (ent:order, ent:shopping-cart): An order empties the cart.";
+    assert_eq!(list.lines().filter(|line| *line == shared).count(), 1);
+    assert_eq!(
+        list.lines().filter(|l| l.starts_with("* req:")).count(),
+        201
+    );
+    assert!(prompt.contains("  card, 201 statements"));
+    let (loaded, _) = initial_loaded(&store, &batch);
+    assert!(
+        list.len() > 50_000 && loaded.used() < 5_000,
+        "{}",
+        loaded.used()
+    );
+}
+
 #[test]
 fn every_contract_paragraph_names_its_goal_first() {
     for k in goals::REGISTRY.iter() {

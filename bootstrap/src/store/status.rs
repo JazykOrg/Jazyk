@@ -497,21 +497,17 @@ impl Store {
         report_write(&path, write_yaml(&path, &entry));
     }
 
-    // Resolving a goal clears the records it stood on, except the created and revised
-    // records a pair stands on: those keep their other candidates, the commit marked
-    // the partner judged, and the sweep clears them when none remains.
-    // Mirrors docs/compiler/graph.md#change-records.
+    // Resolving a goal clears the records it stood on, except the one of an entity whose
+    // next review has more to read.
+    // Mirrors docs/compiler/goals/review-entity.md#the-record-of-a-review.
     pub fn clear_resolved(&mut self, ids: &[String]) -> bool {
-        let ids: Vec<String> = ids
-            .iter()
-            .filter(|id| {
-                !self.status.changes.iter().any(|c| {
-                    c.id == **id
-                        && matches!(c.kind.as_str(), CHANGE_REQ_CREATED | CHANGE_REQ_REVISED)
-                })
-            })
-            .cloned()
+        let goes_on = |c: &ChangeRecord| ids.contains(&c.id) && self.review_goes_on(c);
+        let goes_on: BTreeSet<&String> = (self.status.changes.iter())
+            .filter(|c| goes_on(c))
+            .map(|c| &c.id)
             .collect();
+        let ids = ids.iter().filter(|id| !goes_on.contains(id));
+        let ids: Vec<String> = ids.cloned().collect();
         self.clear_changes(&ids)
     }
 

@@ -204,10 +204,9 @@ fn commit_writes_change_records_and_clear_changes_removes_them() {
     assert_eq!(entry.resolved_goals.len(), 1);
     assert_eq!(entry.opened_goals[0].goal, "g:review-entity:ent:cart");
     assert_eq!(entry.rounds, 2);
-    // The created record fed no pair (the requirement has no neighbor), so the
-    // sweep behind the second commit cleared it; the entity record stood until
-    // cleared by id, persisted. Mirrors docs/compiler/reconciler.md#pairs.
-    assert!(!s.status.has_change(CHANGE_REQ_CREATED, "req:t-1"));
+    // Nobody reviewed the cart yet, so the created record stands. The entity record goes
+    // by its id, persisted. Mirrors docs/compiler/graph.md#change-records.
+    assert!(s.status.has_change(CHANGE_REQ_CREATED, "req:t-1"));
     let ids = s.status.change_ids(&[CHANGE_ENTITY], "ent:cart");
     assert_eq!(ids.len(), 1);
     s.clear_changes(&ids);
@@ -215,14 +214,9 @@ fn commit_writes_change_records_and_clear_changes_removes_them() {
     // The section was never covered, so a load finds it dirty again; the cleared
     // record stays cleared.
     let back = Store::load(&s.out);
-    assert!(
-        back.status
-            .changes
-            .iter()
-            .all(|c| c.kind == CHANGE_SECTION_DIRTY),
-        "{:?}",
-        back.status.changes
-    );
+    assert!(back.status.has_change(CHANGE_SECTION_DIRTY, "t.md#/t"));
+    assert!(!back.status.has_change(CHANGE_ENTITY, "ent:cart"));
+    assert!(back.unread_statements("ent:cart").is_empty());
 }
 
 #[test]
@@ -482,11 +476,12 @@ fn a_quote_given_again_with_other_line_breaks_changes_nothing() {
     assert!(!s.status.has_change(CHANGE_ENTITY, "ent:order"));
     assert_eq!(s.graph.entities["ent:order"].mentions.len(), 1);
     assert!(!std::fs::read_to_string(&file).unwrap().contains("Monday"));
-    // Another quote is a change.
+    // Another quote is a change. It leaves the statement as the reviews know it.
+    s.take_as_reviewed();
     s.apply(vec![requote(&other)], &session());
     assert!(unchanged(&s).is_null());
     assert_eq!(s.graph.requirements["req:t-1"].sources, [other]);
-    assert!(s.status.has_change(CHANGE_ENTITY, "ent:order"));
+    assert!(!s.status.has_change(CHANGE_ENTITY, "ent:order"));
 }
 
 // A deleted requirement's records name its own journal mutation; each cascaded

@@ -99,6 +99,8 @@ impl Finding {
             .count();
         removed + added < delta && self.candidates.len() < base.len() + delta
     }
+    // Whether the diagrams answer the question. What counts is what they show, whatever
+    // area they name. Mirrors docs/compiler/goals/diagram-coverage.md#questions.
     pub fn covered(&self, store: &Store) -> bool {
         if self.family == "source" {
             return store.graph.views.values().any(|v| !effective_members(store,v).is_empty() && matches!(&v.provenance,Some(Provenance::Quote(src)) if self.candidates.contains_key(&format!("{}#{}",src.doc,src.section)) && store.docs.get(&src.doc).and_then(|doc|doc.sections.get(&src.section)).is_some_and(|block|crate::md::locate(&block.raw,&src.quote).is_some())));
@@ -109,43 +111,31 @@ impl Finding {
         if self.candidates.is_empty() {
             return false;
         }
-        let mut represented = BTreeSet::new();
-        for v in store
-            .graph
-            .views
-            .values()
-            .filter(|v| area(v) == Some(self.target.as_str()) && self.kinds.contains(&v.kind))
-        {
+        let inside = (self.family == "system").then(|| descendants(store, &self.target));
+        let mut together = BTreeSet::new();
+        let kinds = |v: &&View| self.kinds.contains(&v.kind);
+        for v in store.graph.views.values().filter(kinds) {
             let effective = effective_members(store, v);
             if effective.is_empty() {
                 continue;
             }
-            if self.family == "system" {
-                let inside = descendants(store, &self.target);
-                let has_outside = self
-                    .candidates
-                    .keys()
-                    .filter(|id| !inside.contains(*id))
-                    .all(|id| effective.contains(id));
-                if !has_outside {
-                    continue;
+            let subject = effective.contains(&self.target);
+            match self.family.as_str() {
+                "system" => {
+                    let inside = inside.as_ref().expect("the system's own elements");
+                    let mut outside = self.candidates.keys().filter(|id| !inside.contains(*id));
+                    if !outside.all(|id| effective.contains(id)) {
+                        continue;
+                    }
+                    if subject {
+                        return true;
+                    }
                 }
-                if effective.contains(&self.target) {
-                    return true;
-                }
+                "state" | "timing" if subject => return true,
+                "structure" if subject && v.kind == "composite" => return true,
+                _ => {}
             }
-            if self.family == "structure"
-                && v.kind == "composite"
-                && effective.contains(&self.target)
-            {
-                return true;
-            }
-            if self.family == "state" && effective.contains(&self.target) {
-                return true;
-            }
-            if self.family == "timing" && effective.contains(&self.target) {
-                return true;
-            }
+            let mut represented = BTreeSet::new();
             if self.family == "overview" {
                 for link in v
                     .authored
@@ -172,8 +162,21 @@ impl Finding {
                     represented.insert(id.clone());
                 }
             }
+            // A part of a structure says nothing about how the whole fits together, so
+            // only the parts that name it add up.
+            let adds_up = !["structure", "system"].contains(&self.family.as_str())
+                || area(v) == Some(self.target.as_str());
+            if adds_up {
+                together.extend(represented);
+            } else if represented.len() >= self.need() {
+                return true;
+            }
         }
-        5 * represented.len() >= 4 * self.candidates.len()
+        together.len() >= self.need()
+    }
+    // How many elements of its area the diagrams show before the question is answered.
+    pub fn need(&self) -> usize {
+        (4 * self.candidates.len()).div_ceil(5)
     }
 }
 
@@ -296,8 +299,9 @@ pub fn findings(store: &Store) -> Vec<Finding> {
                 .get(*id)
                 .is_some_and(|e| e.stereotype.as_deref() == Some("actor"))
         });
-        let opportunity =
-            interaction && participants.len() >= crate::limits::DIAGRAM_COMMUNICATION_PARTICIPANTS;
+        let opportunity = ids.len() > 1
+            && interaction
+            && participants.len() >= crate::limits::DIAGRAM_COMMUNICATION_PARTICIPANTS;
         if candidates.len() > crate::limits::DIAGRAM_FLOW_SOFT || opportunity {
             let mut kinds = vec!["activity".into(), "sequence".into(), "communication".into()];
             if actors && !paths && !interaction {
@@ -532,15 +536,20 @@ pub fn findings(store: &Store) -> Vec<Finding> {
         {
             continue;
         }
-        if let Some(base) = out.iter().find(|f| {
+        let shown = effective_members(store, v);
+        let shows = |f: &Finding| f.candidates.keys().filter(|id| shown.contains(id)).count();
+        // An area has several questions. The diagram is about the one it shows the most of.
+        let about = |f: &&Finding| {
             area(v) == Some(f.target.as_str())
                 && f.kinds.contains(&v.kind)
                 && !["state", "timing", "system"].contains(&f.family.as_str())
-        }) {
+                && shows(f) > 0
+        };
+        if let Some(base) = out.iter().filter(about).max_by_key(|f| shows(f)) {
             let missing = base
                 .candidates
                 .iter()
-                .filter(|(id, _)| !effective_members(store, v).contains(id))
+                .filter(|(id, _)| !shown.contains(id))
                 .map(|(id, h)| (id.clone(), h.clone()))
                 .collect::<BTreeMap<_, _>>();
             if 5 * missing.len() > base.candidates.len() {
@@ -649,19 +658,21 @@ pub fn validate_fields(
         }
     }
     if let Some(a) = fields.get("area") {
-        let target = a["target"].as_str().ok_or("Area needs a target")?;
+        let target = a["target"]
+            .as_str()
+            .ok_or("area.target is an entity or scope:<scope>")?;
         if !target.starts_with("scope:") && !store.graph.entities.contains_key(target) {
             return Err(format!("Unknown area {target}"));
         }
         if !matches!(a["extent"].as_str(), Some("area" | "selection")) {
-            return Err("Invalid area extent".into());
+            return Err("area.extent is area or selection".into());
         }
     }
     if fields
         .get("perspective")
         .is_some_and(|p| !matches!(p.as_str(), Some("context" | "container" | "component")))
     {
-        return Err("Unknown diagram perspective".into());
+        return Err("perspective is context, container, or component".into());
     }
     for key in ["labels", "notes"] {
         for item in fields
@@ -702,7 +713,7 @@ pub fn validate_fields(
             return Err("Unknown linked diagram".into());
         }
         if !matches!(link["relation"].as_str(), Some("detail" | "phase")) {
-            return Err("Unknown diagram link relation".into());
+            return Err("links.relation is detail or phase".into());
         }
     }
     if let Some(layout) = fields.get("layout") {
@@ -714,7 +725,7 @@ pub fn validate_fields(
         }
         if let Some(d) = layout.get("direction") {
             if !matches!(d.as_str(), Some("left-to-right" | "top-to-bottom")) {
-                return Err("Unknown diagram direction".into());
+                return Err("layout.direction is left-to-right or top-to-bottom".into());
             }
         }
     }
@@ -768,7 +779,7 @@ pub fn validate_fields(
     }
     if let Some(rel) = fields.get("relationships") {
         if !matches!(rel["mode"].as_str(), Some("all" | "selected")) {
-            return Err("Unknown relationship mode".into());
+            return Err("relationships.mode is all or selected".into());
         }
         for s in rel["include"].as_array().into_iter().flatten().chain(
             rel["exclude"]
@@ -817,7 +828,9 @@ pub fn validate_fields(
                 f["operator"].as_str(),
                 Some("alt" | "opt" | "loop" | "par" | "break" | "critical" | "ref")
             ) {
-                return Err("Unknown fragment operator".into());
+                return Err(
+                    "fragments.operator is alt, opt, loop, par, break, critical, or ref".into(),
+                );
             }
             if f["operator"] == "ref"
                 && f["view"]
@@ -949,26 +962,158 @@ mod tests {
         );
         assert!(!findings(&s)[0].suppressed(&s));
     }
+    // Mirrors docs/compiler/goals/diagram-coverage.md#questions.
     #[test]
-    fn diagram_coverage_requires_compatible_kind_and_area() {
+    fn a_diagram_answers_by_what_it_shows() {
         let mut s = flat(4);
         let f = findings(&s).remove(0);
-        let mut view = View {
-            kind: "class".into(),
-            members: s.graph.entities.keys().cloned().collect(),
+        let all: Vec<String> = s.graph.entities.keys().cloned().collect();
+        let view = |kind: &str, members: &[String]| View {
+            kind: kind.into(),
+            members: members.to_vec(),
             ..Default::default()
         };
+        let mut show = |id: &str, v: View| {
+            s.graph.views.insert(id.into(), v);
+            f.covered(&s)
+        };
+        // Everything in a kind that explains something else.
+        assert!(!show("view:object/items", view("object", &all)));
+        // Two parts that do not say what they belong to, and then they do.
+        assert!(!show("view:class/some", view("class", &all[..2])));
+        assert!(!show("view:class/others", view("class", &all[2..])));
+        let area = json!({"target":"scope:public","extent":"selection"});
+        let mut part = view("class", &all[..2]);
+        part.authored.insert("area".into(), area.clone());
+        assert!(!show("view:class/some", part));
+        let mut part = view("class", &all[2..]);
+        part.authored.insert("area".into(), area);
+        assert!(show("view:class/others", part));
+        // One that shows everything and names no area.
+        s.graph.views.clear();
         s.graph
             .views
-            .insert("view:class/items".into(), view.clone());
-        assert!(!f.covered(&s));
-        view.authored.insert(
-            "area".into(),
-            json!({"target":"scope:public","extent":"area"}),
-        );
-        s.graph.views.insert("view:class/items".into(), view);
+            .insert("view:class/items".into(), view("class", &all));
         assert!(f.covered(&s));
         assert_eq!(references(&s, "ent:item-0").len(), 1);
+    }
+
+    // A shop with orders and stock, and a customer outside of it. Each statement joins two
+    // entities and stands in one document.
+    fn shop(statements: &[(&str, [&str; 2])]) -> Store {
+        let mut s = Store::default();
+        for (id, parent) in [
+            ("customer", None),
+            ("shop", None),
+            ("orders", Some("ent:shop")),
+            ("stock", Some("ent:shop")),
+        ] {
+            let entity = Entity {
+                name: id.into(),
+                parent: parent.map(String::from),
+                ..Default::default()
+            };
+            s.graph.entities.insert(format!("ent:{id}"), entity);
+        }
+        for (n, (doc, [a, b])) in statements.iter().enumerate() {
+            let quote = format!("The {a} uses the {b}.");
+            let source = SourceRef {
+                doc: (*doc).into(),
+                section: "/rules".into(),
+                quote: quote.clone(),
+            };
+            let statement = Requirement {
+                statement: quote,
+                entities: vec![format!("ent:{a}"), format!("ent:{b}")],
+                edges: vec![ReqEdge {
+                    a: format!("ent:{a}"),
+                    b: format!("ent:{b}"),
+                    rel_type: None,
+                    cardinality: None,
+                }],
+                sources: vec![source],
+                ..Default::default()
+            };
+            s.graph.requirements.insert(format!("req:r-{n}"), statement);
+        }
+        crate::derive::recompute_relationships(&mut s);
+        s
+    }
+    fn questions(s: &Store, family: &str) -> Vec<(String, usize)> {
+        let of_family = |f: &Finding| f.family == family;
+        let found = findings(s).into_iter().filter(of_family);
+        found.map(|f| (f.id.clone(), f.count())).collect()
+    }
+    // Mirrors docs/compiler/goals/diagram-coverage.md#questions.
+    #[test]
+    fn the_same_statements_are_asked_about_once() {
+        // The first statement reaches the level around the shop too.
+        let order = ("orders.md", ["customer", "orders"]);
+        let reserve = ("orders.md", ["orders", "stock"]);
+        let asked = questions(&shop(&[order, reserve]), "flow");
+        assert_eq!(asked, [("flow:ent:shop:orders.md".to_string(), 2)]);
+        // Both statements reach both levels: the one inside the shop stays.
+        let look = ("orders.md", ["customer", "stock"]);
+        let asked = questions(&shop(&[order, look]), "flow");
+        assert_eq!(asked, [("flow:ent:shop:orders.md".to_string(), 2)]);
+        // Another document asks its own question, and one statement asks none.
+        let asked = questions(&shop(&[order, reserve, ("stock.md", look.1)]), "flow");
+        assert_eq!(asked, [("flow:ent:shop:orders.md".to_string(), 2)]);
+    }
+    #[test]
+    fn a_flow_falls_behind_its_own_document_only() {
+        let order = ["customer", "orders"];
+        let reserve = ["orders", "stock"];
+        let statements = [
+            ("orders.md", order),
+            ("orders.md", reserve),
+            ("stock.md", reserve),
+            ("stock.md", order),
+        ];
+        let drawn = |s: &mut Store| {
+            let view = View {
+                kind: "sequence".into(),
+                members: vec!["req:r-2".into(), "req:r-3".into()],
+                authored: BTreeMap::from([(
+                    "area".into(),
+                    json!({"target":"ent:shop","extent":"area"}),
+                )]),
+                ..Default::default()
+            };
+            s.graph.views.insert("view:sequence/stock".into(), view);
+        };
+        let mut s = shop(&statements);
+        drawn(&mut s);
+        assert_eq!(questions(&s, "flow").len(), 2);
+        assert!(questions(&s, "drift").is_empty());
+        let more = [("stock.md", ["customer", "stock"])];
+        let mut s = shop(&[&statements[..], &more[..]].concat());
+        drawn(&mut s);
+        let behind = [("drift:view:sequence/stock".to_string(), 1)];
+        assert_eq!(questions(&s, "drift"), behind);
+    }
+    // A picture of what stands around a whole is not one of its parts.
+    #[test]
+    fn a_context_diagram_does_not_fall_behind_the_parts_it_leaves_out() {
+        let mut s = shop(&[("orders.md", ["orders", "stock"])]);
+        let around = |members: &[&str]| View {
+            kind: "component".into(),
+            members: members.iter().map(|id| id.to_string()).collect(),
+            authored: BTreeMap::from([(
+                "area".into(),
+                json!({"target":"ent:shop","extent":"area"}),
+            )]),
+            ..Default::default()
+        };
+        let context = around(&["ent:shop", "ent:customer"]);
+        s.graph.views.insert("view:component/shop".into(), context);
+        let parts = [("structure:ent:shop".to_string(), 2)];
+        assert_eq!(questions(&s, "structure"), parts);
+        assert!(questions(&s, "drift").is_empty());
+        let part = around(&["ent:shop", "ent:orders"]);
+        s.graph.views.insert("view:component/shop".into(), part);
+        let behind = [("drift:view:component/shop".to_string(), 1)];
+        assert_eq!(questions(&s, "drift"), behind);
     }
     #[test]
     fn invalid_presentation_is_rejected() {

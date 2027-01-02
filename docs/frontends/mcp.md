@@ -1290,9 +1290,8 @@ begin_goals {batch: b413-1}
      package: <the dirty section with its diff, its entities as stubs, stale anchors>}
 (agent stages upsert_requirement / set_coverage, then mark_goal_done ...)
 done → {committed: true, generation: 414,
-        opened: [g:rejudge-pair:req:orders-6~req:payment-9, g:review-entity:ent:order],
-        next: {batch: b414-1, goals: [g:rejudge-pair:req:orders-6~req:payment-9,
-                                      g:review-entity:ent:order]}}
+        opened: [g:review-entity:ent:order],
+        next: {batch: b414-1, goals: [g:review-entity:ent:order]}}
 ... judgment batches the same way; the cone settles and its GC goal is next:
 done → {committed: true, generation: 415, next: {batch: b415-1, goals: [g:declare-edges:req:orders-6]}}
 ... last done → {committed: true, generation: 418,

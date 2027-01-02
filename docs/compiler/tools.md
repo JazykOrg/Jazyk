@@ -293,7 +293,8 @@ midway stages neither the grouping nor any reparent).
   attaches a question with suggested resolutions
   ([prompts](./model/diagnostic.md#prompts)); a `decision` requires one. Its gates: at
   most 4 options, each with a `label` and exactly one of `edit` or `answer`, an
-  `edit`'s `old_text` must locate in its section when non-empty, and each of an
+  `edit`'s `old_text` must locate in its section when non-empty, an `edit` names its place
+  with `doc` and `section` or with the `subject` whose quote it changes, and each of an
   `edit`'s `facts` (`{id, field, value}`, the fact changes the rewrite implies) names a
   requirement quoted from that section and passes the gates `update_requirement` runs
   on the field. A diagnostic with an
@@ -419,8 +420,11 @@ editable and deletable. Mutations stage behind the normal session gates.
 - `list_views({entity?, area?, kind?, offset?, limit?})` returns bounded summaries
   and definitions. Entity matching includes participation and area context.
 - `list_diagram_suppressions({})` reads active or expired decisions and measures.
-- `suppress_diagram_coverage({id, reason, expectedAreaHash})` stages a reasoned
-  decision for a heuristic finding. Source-backed obligations cannot be waived.
+- `suppress_diagram_coverage({id, reason, expectedAreaHash?})` stages a reasoned
+  decision for a heuristic finding. Source-backed obligations cannot be waived. The
+  decision holds for the area as the session reads it. With `expectedAreaHash` an area with
+  another hash refuses it (`area-moved`), and the error shows the current one. The
+  [page](../frontends/gui.md#api) of a person can be older than the graph.
 - `unsuppress_diagram_coverage({id, reason})` removes the decision.
 
 Diagram review receives view mutations and suppression tools for its area.
@@ -483,14 +487,15 @@ graph mutation ([resolving, failing, parking](./sessions.md#resolving-failing-pa
   same gates:
   - `consistent`: stages nothing, marks the goal done with the justification.
   - `duplicate`: stages a requirement merge and marks the goal. The first side
-    survives; the merge preserves source locations from both sides. The same rule
-    applies to pairs from one document or several documents.
+    survives; the merge preserves source locations from both sides and ends the finding
+    that ties them. The same rule applies to pairs from one document or several documents.
   - `contradiction`: stages a `contradiction` diagnostic on the pair with the entry's
     `severity` (`error` or `warning`, required), `message` (required), `reasoning`,
     and `prompt`, then marks; when an open `contradiction` already names both sides
     (filed by an earlier batch, or by this session against a statement it was not
     paired with), that one carries the verdict, no second is filed, and the entry
-    needs only `goal`, `verdict`, and `justification`.
+    needs only `goal`, `verdict`, and `justification`. A new one resolves an open
+    `duplicate-requirement` that names only the two.
   - `resolved`: resolves every open `contradiction` or `duplicate-requirement`
     diagnostic naming both sides, the justification as the reason, then marks. A
     pair with no such diagnostic is refused (`no-pair-diagnostic`); a refile after a
@@ -1479,7 +1484,9 @@ with relative targets. No separate project file records link targets.
 natural-key match. `add_requirement_source` accepts `id`, `section`, and `quote`.
 `remove_requirement_source` accepts `id`, `section`, `quote`, and `reason`.
 `merge_requirements` accepts `keep`, `absorb`, and `reason`. Source attachment
-and removal preserve obligation hashes. A duplicate pair verdict merges its sides.
+and removal preserve obligation hashes. A duplicate pair verdict merges its sides. The
+reply of a merge names under `resolved` the findings that
+[end with it](./model/diagnostic.md#lifecycle-and-triage).
 
 ## Authored diagram operations
 

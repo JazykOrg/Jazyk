@@ -43,8 +43,8 @@ pair; the model never computes or adjusts it.
   mention documents, taken together, span at least two documents. A pair confined to one
   document is [`review-entity`](./review-entity.md#hints)'s to judge.
 - `tokens`: the name and aliases of each entity, lowercased, punctuation stripped, stop
-  words dropped, reduced to crude stems (the suffix stage of the stemmer
-  [pair selection](../reconciler.md#pairs) uses), as one token set per entity. Each
+  words dropped, reduced to crude stems (the suffix stage of the stemmer of the
+  [near order](./review-entity.md#near-order)), as one token set per entity. Each
   token carries a weight, its inverse document frequency over the entity names and
   aliases in the graph, so a token many names share (`service`, `store`) carries less
   signal than one two names share. With `E` the entities in the graph and `n` the
@@ -147,9 +147,9 @@ checks:
 
 Nothing else closes the goal. At `done`, the per-mutation gates hold
 ([validation gates](../graph.md#validation-gates)) and a clean batch commits
-([commit](../sessions.md#commit)). The survivor's fact hash no longer matches its
-review, which opens [`review-entity`](./review-entity.md) on it, which refreshes the definition over the
-merged statement set.
+([commit](../sessions.md#commit)). The statements that the survivor took over are unread on
+it, which opens [`review-entity`](./review-entity.md). It compares them with the survivor's
+own and refreshes the definition over the merged set.
 
 The review asymmetry governs the verdict
 ([the review asymmetry](../concepts/judgment.md#the-review-asymmetry)): a wrong merge

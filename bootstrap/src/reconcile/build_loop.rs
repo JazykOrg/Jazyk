@@ -475,6 +475,19 @@ pub(super) struct Loop<'a> {
     pub work: &'a Work,
 }
 
+// The step of a build that runs a batch: read, judge, tidy, draw, and then the criteria
+// and the ledger. Mirrors docs/compiler/reconciler.md#scheduling.
+fn step(batch: &crate::board::Batch, tight: bool) -> u8 {
+    match batch.tier {
+        Some(0 | 1) => 0,
+        Some(2) => 1,
+        Some(3) => 3,
+        Some(_) => 4,
+        None if tight => 5,
+        None => 2,
+    }
+}
+
 impl Loop<'_> {
     // The board the loop takes batches from, limited to the goals the loop works.
     pub(super) fn derive(&self, store: &Store) -> Board {
@@ -532,11 +545,16 @@ impl Loop<'_> {
         }
     }
 
-    // The batches the loop may open next, in the order it prefers them: a GC burst
-    // first, unless the cap is tight, when compile outranks GC and GC waits. A graph-only
-    // build leaves the work a generation asks for: the criteria and the ledger.
+    // The batches the loop may open beside the running ones, in batch order: those of the
+    // earliest step that has any. GC comes last when the cap is tight. A graph-only build
+    // leaves the work a generation asks for: the criteria and the ledger.
     // Mirrors docs/compiler/reconciler.md#scheduling.
-    fn candidates(&self, board: &Board, t: &Tally) -> Vec<crate::board::Batch> {
+    fn candidates<'b>(
+        &self,
+        board: &Board,
+        t: &Tally,
+        running: impl Iterator<Item = &'b crate::board::Batch>,
+    ) -> Vec<crate::board::Batch> {
         let runnable = |b: &crate::board::Batch| {
             !crate::workflow::graph_only()
                 || b.goals.iter().all(|id| {
@@ -545,23 +563,19 @@ impl Loop<'_> {
                         .is_some_and(|g| !crate::board::on_request(&g.kind))
                 })
         };
-        let compile: Vec<crate::board::Batch> = board
+        let mut next: Vec<crate::board::Batch> = board
             .batches
             .iter()
-            .filter(|b| b.class == goals::Class::Compile && runnable(b))
+            .filter(|b| runnable(b))
             .cloned()
             .collect();
-        let gc = board
-            .batches
-            .iter()
-            .filter(|b| b.class == goals::Class::Gc && runnable(b))
-            .cloned();
+        let compile = next.iter().filter(|b| b.class == goals::Class::Compile);
         let remaining = self.cap(t).saturating_sub(t.sessions as usize);
-        let mut next = if remaining <= compile.len() {
-            compile
-        } else {
-            gc.chain(compile).collect()
-        };
+        let tight = remaining <= compile.count();
+        let running = running.map(|b| step(b, tight)).min();
+        let ready = next.iter().map(|b| step(b, tight)).min();
+        let first = running.into_iter().chain(ready).min();
+        next.retain(|b| Some(step(b, tight)) == first);
         t.name(board, &mut next);
         next
     }
@@ -764,21 +778,6 @@ impl Loop<'_> {
         for id in &batch_goals {
             let still_open = board.open(id);
             let resolved = resolved_in_journal.contains_key(id);
-            // A pair the commit sent back to waiting under the cap is unresolved,
-            // not gone: its records stand and it opens again when a slot frees.
-            // Mirrors docs/compiler/reconciler.md#pairs.
-            if !still_open && !resolved && board.waiting.contains_key(id) {
-                trace.event(TraceEvent::Goal {
-                    label: batch_id.clone(),
-                    goal: id.clone(),
-                    event: "waiting".into(),
-                    cause: None,
-                    justification: None,
-                    reason: Some("sent back to waiting under the pair degree cap".into()),
-                });
-                *t.attempts.entry(id.clone()).or_insert(0) += 1;
-                continue;
-            }
             if !still_open || resolved {
                 let justification = resolved_in_journal
                     .get(id)
@@ -1201,7 +1200,7 @@ pub(super) async fn run_loop(
                     .extend(board.selected_open_goals().iter().map(|g| g.id.clone()));
                 // Goals parked this build take no batch; their neighbors still run.
                 board.withhold(&t.parked_ids, store, proj);
-                let candidates = lp.candidates(&board, &t);
+                let candidates = lp.candidates(&board, &t, std::iter::empty());
                 let next = lp.join(&t, runner, store, &board, &candidates, &|_| false);
                 let Some(batch) = next else {
                     // A selection widened during the last batch runs before the build

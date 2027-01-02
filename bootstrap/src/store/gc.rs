@@ -275,133 +275,17 @@ impl Store {
             .retain(|c| c.kind != CHANGE_LOOKALIKE || subjects.contains(&c.subject));
     }
 
-    // Persist the accepted verdict against the exact pair, even if ranking changes.
-    pub(super) fn mark_pairs_judged(
-        &mut self,
-        resolved: &[Resolved],
-        revised: impl Fn(&str) -> bool,
-    ) {
-        for r in resolved {
-            if r.goal.starts_with("g:consolidate-requirements:") {
-                for pair in r.evidence["distinct"].as_array().into_iter().flatten() {
-                    let (Some(a), Some(b)) = (pair["a"].as_str(), pair["b"].as_str()) else {
-                        continue;
-                    };
-                    if !revised(a) && !revised(b) {
-                        self.write_pair_decision(a, b, "distinct");
-                    }
-                }
-            }
-            let Some(target) = r.goal.strip_prefix("g:rejudge-pair:") else {
-                continue;
-            };
-            let Some((a, b)) = crate::goals::pair_members(target) else {
-                continue;
-            };
-            if revised(a) || revised(b) {
-                continue;
-            }
-            let verdict = r
-                .evidence
-                .as_str()
-                .or_else(|| r.evidence["verdict"].as_str());
-            match verdict.map(str::trim) {
-                Some("consistent") => self.write_pair_decision(a, b, "consistent"),
-                Some("contradiction") => self.write_pair_decision(a, b, "diagnosed"),
-                _ => {}
-            }
-        }
-    }
-
-    // An edit option's answer is the judgment of the pair its diagnostic concerned:
-    // a diagnostic this commit answered `applied` and resolved, whose subjects hold
-    // two requirements, marks them judged against each other. Runs after the commit
-    // lands its records, so the revision the edit caused carries the pair too and
-    // re-judges only its other neighbors.
-    // Mirrors docs/compiler/model/diagnostic.md#answers.
-    pub(super) fn mark_answered_pairs_judged(&mut self, applied: &[Op]) {
-        let mut pairs: Vec<(String, String)> = Vec::new();
-        for op in applied {
-            let Op::AnswerDiagnostic { id, answer } = op else {
-                continue;
-            };
-            if answer.status != "applied" {
-                continue;
-            }
-            let Some(d) = self.graph.diagnostics.get(id) else {
-                continue;
-            };
-            if d.lifecycle != "resolved"
-                || !matches!(d.rule.as_str(), "contradiction" | "duplicate-requirement")
-            {
-                continue;
-            }
-            let mut reqs: Vec<String> = Vec::new();
-            for sub in &d.subjects {
-                let sid = self.resolve_id(sub).to_string();
-                if self.graph.requirements.contains_key(&sid) && !reqs.contains(&sid) {
-                    reqs.push(sid);
-                }
-            }
-            if let [a, b] = reqs.as_slice() {
-                pairs.push((a.clone(), b.clone()));
-            }
-        }
-        for (a, b) in pairs {
-            self.write_pair_decision(&a, &b, "consistent");
-        }
-    }
-
-    fn write_pair_decision(&mut self, a: &str, b: &str, verdict: &str) {
-        let (Some(left), Some(right)) = (
-            self.graph.requirements.get(a),
-            self.graph.requirements.get(b),
-        ) else {
-            return;
-        };
-        if a == b {
-            return;
-        }
-        self.decisions.pairs.insert(
-            super::v5::pair_key(a, b),
-            PairDecision {
-                verdict: verdict.into(),
-                statements: BTreeMap::from([
-                    (a.into(), super::v5::statement_hash(&left.statement)),
-                    (b.into(), super::v5::statement_hash(&right.statement)),
-                ]),
-            },
-        );
-        self.mark_pair_judged(a, b);
-    }
-
-    // Append each side to `detail.judged` on every created and revised record of the
-    // other. Mirrors docs/compiler/graph.md#change-records.
-    fn mark_pair_judged(&mut self, a: &str, b: &str) {
-        for c in self.status.changes.iter_mut() {
-            if c.kind != CHANGE_REQ_CREATED && c.kind != CHANGE_REQ_REVISED {
-                continue;
-            }
-            if c.subject == a {
-                c.add_judged(b);
-            } else if c.subject == b {
-                c.add_judged(a);
-            }
-        }
-    }
-
     // Drop records whose evidence lapsed or whose subject no longer exists (the trail
     // kinds excepted). Mirrors docs/compiler/reconciler.md#change-records.
     pub(super) fn prune_records(&mut self) {
-        // The scorer's inputs, computed once for the whole pass and only when a
-        // created or revised record needs them (docs/compiler/reconciler.md#pairs).
-        let scoring: std::cell::OnceCell<PairScoring> = std::cell::OnceCell::new();
         let scope = ReadScope::within(self);
+        let tied = self.unjudged_pairs().into_keys();
+        let tied: BTreeSet<String> = tied.flat_map(|(a, b)| [a, b]).collect();
         let alive: Vec<bool> = self
             .status
             .changes
             .iter()
-            .map(|c| self.record_stands(c, &scoring))
+            .map(|c| self.record_stands(c, &tied))
             .collect();
         drop(scope);
         let mut i = 0;
@@ -412,7 +296,7 @@ impl Store {
         });
     }
 
-    fn record_stands(&self, c: &ChangeRecord, scoring: &std::cell::OnceCell<PairScoring>) -> bool {
+    fn record_stands(&self, c: &ChangeRecord, tied: &BTreeSet<String>) -> bool {
         if TRAIL_KINDS.contains(&c.kind.as_str()) {
             return true;
         }
@@ -427,14 +311,10 @@ impl Store {
         };
         match c.kind.as_str() {
             CHANGE_SECTION_DIRTY => section_exists(&c.subject),
-            // A created or revised record stands while a candidate pair remains
-            // (neighbors and sticky partners minus the judged partners), open or
-            // waiting under the cap. Mirrors docs/compiler/reconciler.md#pairs.
+            // Until somebody read the statement as it is: the reviews of its entities, and
+            // whoever judges a finding that ties it to another one.
             CHANGE_REQ_CREATED | CHANGE_REQ_REVISED => {
-                self.graph.requirements.contains_key(&c.subject)
-                    && !self
-                        .pair_review_candidates_with(c, scoring.get_or_init(|| self.pair_scoring()))
-                        .is_empty()
+                self.is_unread(&c.subject) || tied.contains(&c.subject)
             }
             CHANGE_ANCHOR_STALE => c.detail["anchors"]
                 .as_array()
@@ -1078,6 +958,7 @@ impl Store {
                 };
                 batch.push(*m, kind, id, "sweep", serde_json::Value::Null);
             }
+            self.keep_due_reviews(&mut batch, Author::Anybody);
             self.settle_lookalikes(&[], generation, &mut batch);
             self.prune_records();
             self.commit_records(batch);

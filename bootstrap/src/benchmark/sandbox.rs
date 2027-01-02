@@ -2,6 +2,7 @@ use crate::model::*;
 use crate::store::Store;
 use std::collections::BTreeMap;
 
+use super::cases::WHOLE_BATCH;
 use super::*;
 
 // A sandbox store holding the fixture's documents and coverage, no graph nodes yet.
@@ -59,8 +60,17 @@ pub fn sandbox(case: &Case, tmp: &std::path::Path) -> Store {
             s.graph.criteria.insert(id.clone(), crit);
         }
     }
+    s.graph.diagnostics.extend(findings_of(case));
     crate::derive::recompute_relationships(&mut s);
     s
+}
+
+fn findings_of(case: &Case) -> BTreeMap<String, Diagnostic> {
+    let finding = |v: &serde_json::Value| serde_json::from_value::<Diagnostic>(v.clone()).ok();
+    let findings = case.diagnostics.iter();
+    findings
+        .filter_map(|(id, v)| finding(v).map(|d| (id.clone(), d)))
+        .collect()
 }
 
 // The fixture as one changeset: entities parents first, then requirements, then
@@ -159,7 +169,8 @@ pub fn fixture_gen_settings(tmp: &std::path::Path) -> Result<crate::gen::GenSett
     Ok(crate::gen::GenSettings::resolve(&project))
 }
 
-pub fn seed_derived(case: &Case, tmp: &std::path::Path) -> Result<(Store, Goal), String> {
+// The target `*` takes the first batch that the board forms of the kind, as a build would.
+pub fn seed_derived(case: &Case, tmp: &std::path::Path) -> Result<(Store, Vec<Goal>), String> {
     prepare_runtime_fixture(case, tmp)?;
     let mut store = sandbox_docs(case, tmp);
     let ops = fixture_ops(case)?;
@@ -169,6 +180,10 @@ pub fn seed_derived(case: &Case, tmp: &std::path::Path) -> Result<(Store, Goal),
             "the seeding commit refused: {}",
             report.skipped.join("; ")
         ));
+    }
+    if !case.diagnostics.is_empty() {
+        store.graph.diagnostics.extend(findings_of(case));
+        store.take_as_reviewed();
     }
     // A deliverable is configured so the ledger-tier kinds derive, holding the
     // fixture's files (docs/benchmark/cases.md#case-format).
@@ -183,9 +198,22 @@ pub fn seed_derived(case: &Case, tmp: &std::path::Path) -> Result<(Store, Goal),
     let control = crate::control::Control::load(&proj, &proj.out);
     let board = crate::board::Board::derive(&store, &proj, &control);
     let id = crate::goals::goal_id(&case.kind, &case.target);
-    match board.goals.iter().find(|g| g.id == id) {
-        Some(g) => Ok((store, g.clone())),
-        None => {
+    let of_kind = |g: &&Goal| g.kind == case.kind;
+    let goals: Vec<Goal> = if case.target == WHOLE_BATCH {
+        let batches = board.batches.iter().map(|batch| {
+            let goals = batch.goals.iter().filter_map(|id| board.goal(id));
+            goals.filter(of_kind).cloned().collect::<Vec<Goal>>()
+        });
+        batches
+            .into_iter()
+            .find(|goals| !goals.is_empty())
+            .unwrap_or_default()
+    } else {
+        board.goal(&id).cloned().into_iter().collect()
+    };
+    match goals.is_empty() {
+        false => Ok((store, goals)),
+        true => {
             let same_kind: Vec<&str> = board
                 .goals
                 .iter()

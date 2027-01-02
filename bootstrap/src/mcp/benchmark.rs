@@ -119,11 +119,11 @@ impl McpServer {
         }
         // A derived-goal case seeds through a real commit and takes its goal off the
         // board, as an endpoint run does (docs/benchmark/benchmark.md#agent-run-benchmarks).
-        let mut derived: Option<crate::model::Goal> = None;
+        let mut derived: Vec<crate::model::Goal> = Vec::new();
         let store = if case.derives_goal() {
             match crate::benchmark::seed_derived(case, &tmp) {
-                Ok((s, g)) => {
-                    derived = Some(g);
+                Ok((s, goals)) => {
+                    derived = goals;
                     s
                 }
                 Err(e) => {
@@ -141,7 +141,7 @@ impl McpServer {
             Err(error) => return json!({"error":{"rule":"fixture","message":error}}),
         };
         crate::vfs::create_dir_all(&gs.deliverable).ok();
-        let item = match &derived {
+        let item = match derived.first() {
             Some(g) => WorkItem::from_goal(g),
             None => WorkItem {
                 task: case.task_type.clone(),
@@ -183,7 +183,7 @@ impl McpServer {
             mut session,
             prompt,
             ..
-        } = crate::benchmark::case_session(store.clone(), &item, &case.lint, &gs, derived.as_ref());
+        } = crate::benchmark::case_session(store.clone(), &item, &case.lint, &gs, &derived);
         if case.task_type != "verify-requirement" {
             reply["instructions"] = json!(prompt);
             reply["package"] = json!(session.render_status_full());
@@ -245,9 +245,9 @@ impl McpServer {
                 let staged = std::mem::take(&mut goal.session.staged);
                 staged_count = staged.len();
                 if !staged.is_empty() {
-                    let commit = match &goal.derived {
-                        Some(_) => goal.session.commit(o.calls, None),
-                        None => goal.item.commit(o.calls, None),
+                    let commit = match goal.derived.is_empty() {
+                        false => goal.session.commit(o.calls, None),
+                        true => goal.item.commit(o.calls, None),
                     };
                     o.store.apply(staged, &commit);
                 }

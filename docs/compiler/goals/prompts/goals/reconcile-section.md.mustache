@@ -87,7 +87,7 @@ The primarySubject is also this document's subject under its own noun, singular 
 
 The one exception is the extraction skill's area rule: when the entity is an area named by a plural (Orders, Returns) and this document defines the singular thing ("An Order is a customer's request"), the thing is a concept of its own, minted with the area as its parent, never an alias of the area; every other concept the area's page defines takes the area as its parent too, unless a sentence places it elsewhere.
 
-Record the facts as stated, even when sections disagree: judging contradictions and duplicates belongs to the rejudge-pair and review-entity goals that follow, and report_diagnostic is not in this goal's toolset.
+Record the facts as stated, even when sections disagree: judging contradictions and duplicates belongs to the review-entity goals that follow, and report_diagnostic is not in this goal's toolset.
 
 Then call set_coverage for the section exactly once, after its extraction, with its `state`: covered when a requirement sourced from it is staged or already recorded; non-normative is the exception, allowed only when no sentence passed the test (navigation that only links elsewhere, a glossary that only defines terms whose rules the component pages own, a changelog, a roadmap wish list; a section that declares itself non-authoritative and defers to the pages that own its facts is this case, and its definitions are not extracted twice), and it needs a real note; a body that is only a lead-in to the child sections ("The system supports the following operations:" above headings, not bullets) is this case too, with the note naming the children that carry the facts.
 

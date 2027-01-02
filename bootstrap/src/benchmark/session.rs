@@ -23,14 +23,16 @@ pub struct CaseSession {
     pub tools: Vec<crate::harness::GenericTool>,
 }
 
+// `derived` holds the goals the board derived from the fixture, none for an assembled case.
 pub fn case_session(
     snapshot: Store,
     item: &crate::model::WorkItem,
     lint: &crate::project::Linting,
     gs: &crate::gen::GenSettings,
-    derived: Option<&crate::model::Goal>,
+    derived: &[crate::model::Goal],
 ) -> CaseSession {
-    case_session_batch(snapshot, item, lint, gs, derived, &[])
+    let others = derived.get(1..).unwrap_or_default();
+    case_session_batch(snapshot, item, lint, gs, derived.first(), others)
 }
 
 // The sections a reconcile-doc case's batch owns: those that owe a coverage mark, as
@@ -142,7 +144,7 @@ pub(super) fn run_case_turn(
     transcript: Option<&std::path::Path>,
     // A snippet runs a goal the board derived, change and hints intact; a case
     // runs the goal its item describes. Mirrors docs/benchmark/benchmark.md#snippets-from-a-real-project.
-    derived: Option<&crate::model::Goal>,
+    derived: &[crate::model::Goal],
 ) -> (
     Vec<crate::store::Op>,
     u32,

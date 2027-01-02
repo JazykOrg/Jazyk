@@ -330,20 +330,47 @@ impl ToolSession {
         !r.is_empty() && !matches!(r.as_str(), "none" | "n/a" | "na" | "-" | "null" | "tbd")
     }
 
+    // Whether the staged work closes a finding: it resolves it, or it merges the statements
+    // that the finding ties.
     fn staged_resolves(&self, did: &str) -> bool {
-        self.staged
-            .iter()
-            .any(|o| matches!(o, Op::ResolveDiagnostic { id, .. } if id == did))
+        let resolves = |o: &Op| matches!(o, Op::ResolveDiagnostic { id, .. } if id == did);
+        self.staged.iter().any(resolves) || self.ended_by_merges().contains(did)
     }
 
-    // The open diagnostics, recorded and staged, that no staged resolve closes.
+    // The findings that the staged merges end.
+    pub(super) fn ended_by_merges(&self) -> BTreeSet<String> {
+        let canon = |id: &'_ String| self.snapshot.resolve_id(id).to_string();
+        let merges = self.staged.iter().filter_map(|o| match o {
+            Op::MergeRequirements { keep, absorb, .. } => Some((canon(keep), canon(absorb))),
+            _ => None,
+        });
+        let merges: Vec<(String, String)> = merges.collect();
+        if merges.is_empty() {
+            return BTreeSet::new();
+        }
+        let merges: Vec<(&str, &str)> = (merges.iter())
+            .map(|(keep, absorb)| (keep.as_str(), absorb.as_str()))
+            .collect();
+        let recorded = self.snapshot.graph.diagnostics.iter();
+        let findings = recorded.chain(self.staged_diags.iter());
+        let ended = findings.filter(|(_, d)| crate::store::merged_into_one(d, &merges));
+        ended.map(|(id, _)| id.clone()).collect()
+    }
+
+    // The open diagnostics, recorded and staged, that the staged work does not close.
     fn open_diagnostics(&self) -> Vec<(String, Diagnostic)> {
+        let ended = self.ended_by_merges();
+        let resolves = self.staged.iter().filter_map(|o| match o {
+            Op::ResolveDiagnostic { id, .. } => Some(id),
+            _ => None,
+        });
+        let closed: BTreeSet<&String> = resolves.chain(&ended).collect();
         self.snapshot
             .graph
             .diagnostics
             .iter()
             .chain(self.staged_diags.iter())
-            .filter(|(id, d)| d.lifecycle == "open" && !self.staged_resolves(id))
+            .filter(|(id, d)| d.lifecycle == "open" && !closed.contains(id))
             .map(|(id, d)| (id.clone(), d.clone()))
             .collect()
     }
@@ -539,18 +566,7 @@ impl ToolSession {
         }
         // Open diagnostics on the entity and its statements, as committed when the
         // batch was claimed.
-        let alive = |s: &str| {
-            let r = self.snapshot.resolve_id(s);
-            self.snapshot.graph.entities.contains_key(r)
-                || self.snapshot.graph.requirements.contains_key(r)
-                || self.snapshot.graph.criteria.contains_key(r)
-                || split_section_ref(s).is_some_and(|(doc, section)| {
-                    self.snapshot
-                        .docs
-                        .get(&doc)
-                        .is_some_and(|record| record.sections.contains_key(&section))
-                })
-        };
+        let alive = |s: &str| crate::goals::subject_lives(&self.snapshot, s);
         for did in crate::goals::review_diagnostics(&self.snapshot, &target) {
             let Some(e) = find("diagnostics", "id", &did) else {
                 if due("diagnostics", &did) {
@@ -1737,6 +1753,12 @@ impl ToolSession {
                     .is_some_and(|d| d.rule == "contradiction")
             })
             .cloned();
+        // The findings that these two alone say the same.
+        let repetitions: Vec<String> = (self.open_diagnostics().into_iter())
+            .filter(|(id, d)| pair_diags.contains(id) && d.rule == "duplicate-requirement")
+            .filter(|(_, d)| !crate::goals::names_third(&self.snapshot, d, &a, &b))
+            .map(|(id, _)| id)
+            .collect();
         // The arguments a filing verdict needs, checked before anything stages; a
         // contradiction already standing on the pair, or one the entry names as
         // carried_by, needs none.
@@ -1774,12 +1796,12 @@ impl ToolSession {
             let evidence = match verdict.as_str() {
                 "consistent" => json!({"verdict": "consistent"}),
                 "duplicate" => {
-                    self.stage(Op::MergeRequirements {
-                        keep: a.clone(),
-                        absorb: b.clone(),
-                        reason: justification.clone(),
-                    })?;
+                    let merge = json!({"keep": a, "absorb": b, "reason": justification});
+                    let merged = self.merge_requirements_tool(&merge)?;
                     result["survivor"] = json!(a);
+                    if let Some(ended) = merged.get("resolved") {
+                        result["resolved"] = ended.clone();
+                    }
                     json!({"verdict":"duplicate", "carried_by": a})
                 }
                 "contradiction" => {
@@ -1802,6 +1824,14 @@ impl ToolSession {
                         }
                         let filed = self.dispatch_inner("report_diagnostic", &call)?;
                         result["diagnostic"] = filed["id"].clone();
+                        // Two statements that conflict do not say the same.
+                        for id in &repetitions {
+                            let over = json!({"id": id, "reason": justification});
+                            self.dispatch_inner("resolve_diagnostic", &over)?;
+                        }
+                        if !repetitions.is_empty() {
+                            result["resolved"] = json!(repetitions);
+                        }
                         json!({"verdict": "contradiction", "carried_by": filed["id"]})
                     }
                 }

@@ -5,10 +5,9 @@ anchors went stale, or that was never processed. The session reads the section b
 with its diff marked, extracts the statements the section makes and the entities they
 need, updates what drifted, addresses every stale anchor, and marks the section
 `covered` or `non-normative`. It records the facts as stated, even when sections
-disagree: judging is the job of the [`rejudge-pair`](./rejudge-pair.md) and
-[`review-entity`](./review-entity.md) goals that follow, and `report_diagnostic` is not
-in this toolset. A conflict noticed here is not lost; the judgment goals see the
-statements side by side.
+disagree: judging is the job of the [`review-entity`](./review-entity.md) goals that
+follow, and `report_diagnostic` is not in this toolset. A conflict noticed here is not
+lost; the review reads the statements side by side.
 
 - Class: compile. Mandatory. Readiness tier 1.
 - Unit: one section. Goal id `g:reconcile-section:<doc>#/<ref>`, e.g.
@@ -480,9 +479,9 @@ written; curation is [GC](../graph.md#garbage-collection)), `place_anchor` and
 The stale anchor contract has three outcomes, and the gate accepts nothing else: the
 fact still stands and the session re-records it with a fresh verbatim quote; the fact
 changed and the session revises it with the new `statement` and `quote`; the fact is
-gone and the session deletes it. A revised statement opens `rejudge-pair` goals at
-commit, and a deleted one opens `retrace` goals on what pointed at it; the tool reply
-previews both ([bubbling](../reconciler.md#bubbling)).
+gone and the session deletes it. A revised statement opens the `review-entity` goals of its
+entities at commit, and a deleted one opens `retrace` goals on what pointed at it; the tool
+reply previews both ([bubbling](../reconciler.md#bubbling)).
 
 ## Whole-file inputs
 

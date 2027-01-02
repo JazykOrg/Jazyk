@@ -608,18 +608,7 @@ impl LoadedSet {
                     .filter(|(_, c)| c.parent.as_deref() == Some(target))
                     .filter_map(|(id, _)| self.stub_line(store, id))
                     .collect(),
-                "mentions" => e
-                    .mentions
-                    .iter()
-                    .map(|m| {
-                        format!(
-                            "- {}#{} \"{}\"",
-                            m.doc,
-                            m.section,
-                            crate::llm::truncate(&m.quote, 160)
-                        )
-                    })
-                    .collect(),
+                "mentions" => mention_lines(e),
                 "requirements" => {
                     let mut v = store.requirements_referencing(target);
                     v.sort();
@@ -697,7 +686,7 @@ impl LoadedSet {
                 return None;
             }
             return Some(format!(
-                "- {} (top level of scope {}, {} entities) [h:{}:children]",
+                "- {} (top level of scope {}, {} entities) [h:{}]",
                 id, scope, n, id
             ));
         }
@@ -977,75 +966,8 @@ impl LoadedSet {
                 id
             ));
         }
-        let st = e
-            .stereotype
-            .as_ref()
-            .map(|s| format!("  «{}»", s))
-            .unwrap_or_default();
-        b.push(&format!("## {} ({}){}  full", id, e.name, st));
-        let mut head = Vec::new();
-        if e.scope != "public" {
-            head.push(format!("scope: {}", e.scope));
-        }
-        if let Some(p) = &e.parent {
-            let pname = store
-                .graph
-                .entities
-                .get(p)
-                .map(|x| x.name.clone())
-                .unwrap_or_default();
-            head.push(format!("parent: {} ({})", p, pname));
-        }
-        if !head.is_empty() {
-            b.push(&head.join("   "));
-        }
-        if let Some(d) = &e.definition {
-            b.push(&format!("definition: {}", d));
-        }
-        if !e.aliases.is_empty() {
-            b.push(&format!("aliases: {}", e.aliases.join(", ")));
-        }
-        if !e.attributes.is_empty() {
-            b.push(&format!(
-                "attributes: {}",
-                e.attributes
-                    .iter()
-                    .map(|a| {
-                        let mut s = a.name.clone();
-                        if let Some(t) = &a.r#type {
-                            s.push_str(&format!(": {}", t));
-                        }
-                        if let Some(v) = &a.value {
-                            s.push_str(&format!(" = {}", v));
-                        }
-                        s
-                    })
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            ));
-        }
-        if !e.limits.is_empty() {
-            b.push(&format!(
-                "limits: {}",
-                e.limits
-                    .iter()
-                    .map(|(k, v)| format!("{}: {}", k, v.value))
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            ));
-        }
-        let mentions: Vec<String> = e
-            .mentions
-            .iter()
-            .map(|m| {
-                format!(
-                    "- {}#{} \"{}\"",
-                    m.doc,
-                    m.section,
-                    crate::llm::truncate(&m.quote, 160)
-                )
-            })
-            .collect();
+        self.render_head(store, id, e, "full", b);
+        let mentions = mention_lines(e);
         if !mentions.is_empty() {
             b.push("mentions:");
             b.push_items(id, "mentions", &mentions);
@@ -1112,6 +1034,174 @@ impl LoadedSet {
                 .collect();
             b.push_items(id, "children", &lines);
         }
+    }
+
+    // What an entity says about itself: its name, place, definition, and attributes.
+    fn render_head(
+        &self,
+        store: &Store,
+        id: &str,
+        e: &crate::model::Entity,
+        what: &str,
+        b: &mut Builder,
+    ) {
+        let st = e
+            .stereotype
+            .as_ref()
+            .map(|s| format!("  «{}»", s))
+            .unwrap_or_default();
+        b.push(&format!("## {} ({}){}  {}", id, e.name, st, what));
+        let mut head = Vec::new();
+        if e.scope != "public" {
+            head.push(format!("scope: {}", e.scope));
+        }
+        if let Some(p) = &e.parent {
+            let pname = store
+                .graph
+                .entities
+                .get(p)
+                .map(|x| x.name.clone())
+                .unwrap_or_default();
+            head.push(format!("parent: {} ({})", p, pname));
+        }
+        if !head.is_empty() {
+            b.push(&head.join("   "));
+        }
+        if let Some(d) = &e.definition {
+            b.push(&format!("definition: {}", d));
+        }
+        if !e.aliases.is_empty() {
+            b.push(&format!("aliases: {}", e.aliases.join(", ")));
+        }
+        if !e.attributes.is_empty() {
+            b.push(&format!(
+                "attributes: {}",
+                e.attributes
+                    .iter()
+                    .map(|a| {
+                        let mut s = a.name.clone();
+                        if let Some(t) = &a.r#type {
+                            s.push_str(&format!(": {}", t));
+                        }
+                        if let Some(v) = &a.value {
+                            s.push_str(&format!(" = {}", v));
+                        }
+                        s
+                    })
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ));
+        }
+        if !e.limits.is_empty() {
+            b.push(&format!(
+                "limits: {}",
+                e.limits
+                    .iter()
+                    .map(|(k, v)| format!("{}: {}", k, v.value))
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ));
+        }
+    }
+
+    // An entity as a review sees it: what it says about itself, and handles for the rest.
+    // Its statements stand in the list of the batch.
+    fn render_card(&self, store: &Store, id: &str, e: &crate::model::Entity) -> ContextPack {
+        let mut b = Builder::new(self.budget.saturating_sub(self.used()));
+        self.render_head(store, id, e, "card", &mut b);
+        for (axis, most) in [
+            ("children", crate::limits::CARD_CHILDREN),
+            ("mentions", crate::limits::CARD_MENTIONS),
+            ("related", 0),
+        ] {
+            let lines = self.axis_items(store, id, axis).unwrap_or_default();
+            if !lines.is_empty() {
+                b.push(&format!("{} ({}):", axis, lines.len()));
+                b.push_first(id, axis, &lines, axis, most);
+            }
+        }
+        b.finish()
+    }
+
+    // The entities that a batch reviews: a card each, and the one list of their statements.
+    // The list is the work itself and takes nothing of the budget.
+    // Mirrors docs/compiler/goals/review-entity.md#what-the-model-sees.
+    pub(crate) fn load_reviews(&mut self, store: &Store, entities: &[String]) {
+        for id in entities {
+            let Some(e) = store.graph.entities.get(id) else {
+                continue;
+            };
+            let card = self.render_card(store, id, e);
+            let parent = (e.parent.as_ref())
+                .map(|p| format!(", parent {}", p))
+                .unwrap_or_default();
+            let statements = store.requirements_referencing(id).len();
+            self.items.retain(|i| i.target != *id);
+            self.items.push(LoadedItem {
+                target: id.clone(),
+                what: "card".into(),
+                summary: format!("card, {} statements{}", statements, parent),
+                chars: chars(&card.pack),
+                handles: card.handles,
+            });
+            self.note_reference(id);
+            self.initial_pack.push(card.pack);
+        }
+        let list = crate::goals::review_list(store, entities);
+        if list.statements.is_empty() {
+            return;
+        }
+        let several = entities.len() > 1;
+        let on = match entities {
+            [one] => one.clone(),
+            _ => BLOCKS.fill(
+                "statements-entities",
+                &[("count", &entities.len().to_string())],
+            ),
+        };
+        let mut notes = String::new();
+        if several {
+            notes.push_str(BLOCKS.get("statements-several"));
+        }
+        if list.later > 0 {
+            let count = list.later.to_string();
+            notes.push_str(&BLOCKS.fill("statements-later", &[("count", &count)]));
+        }
+        let (shown, all) = (list.statements.len().to_string(), list.all.to_string());
+        let mut text = BLOCKS.fill(
+            "statements",
+            &[
+                ("shown", &shown),
+                ("all", &all),
+                ("entities", &on),
+                ("notes", &notes),
+            ],
+        );
+        for s in &list.statements {
+            let on: &[String] = if several { &s.on } else { &[] };
+            let mark = if s.unread { '*' } else { '-' };
+            text.push_str(&format!(
+                "\n{} {}",
+                mark,
+                crate::goals::listed_line(store, &s.id, on)
+            ));
+        }
+        self.items.push(LoadedItem {
+            target: "statements".into(),
+            what: "list".into(),
+            summary: BLOCKS.fill(
+                "statements-item",
+                &[
+                    ("shown", &shown),
+                    ("all", &all),
+                    ("entities", &on),
+                    ("chars", &fmt_k(chars(&text))),
+                ],
+            ),
+            chars: 0,
+            handles: Vec::new(),
+        });
+        self.initial_pack.push(text);
     }
 
     fn render_requirement(
@@ -1404,6 +1494,15 @@ impl LoadedSet {
     }
 }
 
+// The sections that mention an entity, each with its quote.
+fn mention_lines(e: &crate::model::Entity) -> Vec<String> {
+    let line = |m: &crate::model::SourceRef| {
+        let quote = crate::llm::truncate(&m.quote, 160);
+        format!("- {}#{} \"{}\"", m.doc, m.section, quote)
+    };
+    e.mentions.iter().map(line).collect()
+}
+
 // The relationship lines of an entity: every contribution group, with the entity on
 // the other end. Mirrors docs/compiler/context.md#axes.
 fn related_lines(store: &Store, id: &str) -> Vec<String> {
@@ -1610,8 +1709,19 @@ impl Builder {
         items: &[String],
         what: &str,
     ) -> usize {
+        self.push_first(target, axis, items, what, usize::MAX)
+    }
+    // Same, for at most so many of them.
+    fn push_first(
+        &mut self,
+        target: &str,
+        axis: &str,
+        items: &[String],
+        what: &str,
+        most: usize,
+    ) -> usize {
         for (i, item) in items.iter().enumerate() {
-            if !self.push(item) {
+            if i == most || !self.push(item) {
                 let remaining = items.len() - i;
                 let size: usize = items[i..].iter().map(|s| chars(s) + 1).sum();
                 let handle = if i == 0 {
@@ -2018,10 +2128,12 @@ mod tests {
             "{}",
             status
         );
-        assert!(set
-            .stub_line(&s, "scope:finance")
-            .unwrap()
-            .contains("1 entities"));
+        let stub = set.stub_line(&s, "scope:finance").unwrap();
+        assert!(stub.contains("1 entities) [h:scope:finance]"), "{stub}");
+        let mut stubs = LoadedSet::new(crate::limits::CONTEXT_BUDGET);
+        stubs.load_stub(&s, "scope:finance");
+        let level = stubs.expand(&s, "h:scope:finance").unwrap();
+        assert!(level.contains("ent:ledger"), "{level}");
         assert!(set.stub_line(&s, "scope:nope").is_none());
         let err = set.load(&s, "scope:nope", 1).unwrap_err();
         assert!(err.contains("unknown scope"), "{}", err);

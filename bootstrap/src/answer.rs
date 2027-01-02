@@ -1828,12 +1828,11 @@ mod tests {
         crate::vfs::remove_dir_all(&dir).ok();
     }
 
-    // An edit option's answer is the judgment of the pair its diagnostic concerned:
-    // the rewrite opens no rejudge-pair for that pair, while the revised requirement
-    // still pairs with its other neighbor.
+    // An edit option's answer settles its diagnostic, so nothing ties the pair any more. The
+    // sentence it wrote is unread for the entity, and its review compares it with the others.
     // Mirrors docs/compiler/model/diagnostic.md#answers.
     #[test]
-    fn edit_answer_judges_the_pair_it_concerned() {
+    fn edit_answer_leaves_its_sentence_to_the_review() {
         let dir = std::env::temp_dir().join(format!(
             "jazyk-answer-pair-test-{}",
             crate::sys::process_id()
@@ -1890,10 +1889,8 @@ mod tests {
         }
         let report = s.apply(ops, &session());
         assert!(report.skipped.is_empty(), "{:?}", report.skipped);
-        // Earlier builds judged every pair: no created record is left.
-        s.status
-            .changes
-            .retain(|c| c.kind != crate::store::CHANGE_REQ_CREATED);
+        // Earlier builds read every statement.
+        s.take_as_reviewed();
         s.apply(
             vec![Op::ReportDiagnostic {
                 id: String::new(),
@@ -1942,31 +1939,12 @@ mod tests {
         assert!(s.graph.requirements["req:pay-1"]
             .statement
             .contains("within 21 days"));
-        // Both others are computed neighbors of the revised requirement.
-        let nbrs: Vec<String> = s
-            .requirement_neighbors_scored("req:pay-1")
-            .into_iter()
-            .map(|(_, id)| id)
-            .collect();
-        assert!(nbrs.contains(&"req:pay-2".to_string()), "{:?}", nbrs);
-        assert!(nbrs.contains(&"req:pay-3".to_string()), "{:?}", nbrs);
-        let revised = s
-            .status
-            .changes
-            .iter()
-            .find(|c| c.kind == crate::store::CHANGE_REQ_REVISED && c.subject == "req:pay-1")
-            .expect("the rewrite revised req:pay-1");
-        assert_eq!(revised.judged(), vec!["req:pay-2".to_string()]);
+        assert_ne!(s.graph.diagnostics[&id].lifecycle, "open");
+        assert_eq!(s.unread_statements("ent:order"), ["req:pay-1"]);
         let board = crate::board::Board::derive(&s, &project, &crate::board::tests::control_auto());
-        let pair = |a: &str, b: &str| crate::goals::pair_target(a, b);
         let ids: Vec<&str> = board.goals.iter().map(|g| g.id.as_str()).collect();
-        let judged = format!("g:rejudge-pair:{}", pair("req:pay-1", "req:pay-2"));
-        let other = format!("g:rejudge-pair:{}", pair("req:pay-1", "req:pay-3"));
-        assert!(board.goal(&judged).is_none(), "{:?}", ids);
-        assert!(board
-            .waiting_pair(&pair("req:pay-1", "req:pay-2"))
-            .is_none());
-        assert!(board.goal(&other).is_some(), "{:?}", ids);
+        assert!(ids.iter().all(|id| !id.contains("rejudge-pair")), "{ids:?}");
+        assert!(ids.contains(&"g:review-entity:ent:order"), "{ids:?}");
         crate::vfs::remove_dir_all(&dir).ok();
     }
 

@@ -1,50 +1,6 @@
-// Text normalization, search, pair scoring, and requirement neighbors.
-// Mirrors docs/compiler/reconciler.md#pairs.
+// The words of statements and names, quotes, and the search over names.
 use super::*;
 use std::cell::RefCell;
-
-// Only inputs to raw neighbor ranking belong here. Decisions and diagnostics
-// are applied to the ranked neighbors by the current store on every pass.
-#[derive(PartialEq, Eq)]
-struct PairRankingKey {
-    requirements: Vec<RequirementRankingKey>,
-    entities: Vec<(String, String, Vec<String>)>,
-    redirects: BTreeMap<String, String>,
-    opening_sections: BTreeMap<String, String>,
-}
-
-#[derive(PartialEq, Eq)]
-struct RequirementRankingKey {
-    id: String,
-    statement: String,
-    entities: Vec<String>,
-    transition: Option<(String, String, String)>,
-    first_source: Option<(String, String, Option<usize>)>,
-}
-
-#[derive(Default)]
-struct PairScoringReuse {
-    entry: Option<(PairRankingKey, PairScoring)>,
-}
-
-thread_local! {
-    static PAIR_SCORING_REUSE: RefCell<Option<PairScoringReuse>> = const { RefCell::new(None) };
-}
-
-pub(crate) fn with_pair_scoring_reuse<T>(f: impl FnOnce() -> T) -> T {
-    struct Restore(Option<PairScoringReuse>);
-
-    impl Drop for Restore {
-        fn drop(&mut self) {
-            PAIR_SCORING_REUSE.with(|reuse| *reuse.borrow_mut() = self.0.take());
-        }
-    }
-
-    let _restore = Restore(
-        PAIR_SCORING_REUSE.with(|reuse| reuse.borrow_mut().replace(PairScoringReuse::default())),
-    );
-    f()
-}
 
 pub(crate) fn normalize(name: &str) -> String {
     name.split_whitespace()
@@ -53,9 +9,9 @@ pub(crate) fn normalize(name: &str) -> String {
         .to_lowercase()
 }
 
-// The function words pair selection ignores: articles, prepositions, pronouns,
-// auxiliaries, quantifiers. Shared by the store's scoring and the hints' word lists.
-// Mirrors docs/compiler/reconciler.md#pairs.
+// The function words that say nothing about what a text is about: articles, prepositions,
+// pronouns, auxiliaries, quantifiers.
+// Mirrors docs/compiler/goals/review-entity.md#near-order.
 pub(crate) const CONTENT_STOP: [&str; 113] = [
     "the", "a", "an", "shall", "to", "of", "in", "on", "for", "is", "are", "be", "or", "and", "if",
     "with", "by", "it", "its", "when", "then", "that", "which", "this", "system", "not", "no",
@@ -69,15 +25,10 @@ pub(crate) const CONTENT_STOP: [&str; 113] = [
     "makes", "made", "use", "uses", "used", "via",
 ];
 
-// A content token: not a stop word, and three letters or more unless it is a number.
-// A token is an entity's boilerplate from this many statements naming the entity
-// (and at least half of them). Mirrors docs/compiler/reconciler.md#pairs.
-pub(super) const BOILERPLATE_MIN: usize = 4;
-
 // The one stemmer, in two stages. The suffix stage drops one of "ing", "ed", "s"
 // from a word long enough to keep three letters: the vocabulary of the goal hints and
 // the lookalike name tokens, whose stems ride in change records and remembered
-// lookalike scores. Mirrors docs/compiler/reconciler.md#pairs.
+// lookalike scores. Mirrors docs/compiler/goals/dedupe-candidates.md#the-lookalike-score.
 pub(crate) fn suffix_stem(t: &str) -> String {
     for suffix in ["ing", "ed", "s"] {
         if t.len() > suffix.len() + 2 && t.ends_with(suffix) {
@@ -87,9 +38,9 @@ pub(crate) fn suffix_stem(t: &str) -> String {
     t.to_string()
 }
 
-// The pair scorer's stem: the suffix stage, then a trailing "e", so "files" and
-// "filed" both land on "fil" and "reverses" meets "reversed": the one stem per word
-// the pairing rules count on.
+// The stem that statements are compared by: the suffix stage, then a trailing "e", so
+// "files" and "filed" both land on "fil" and "reverses" meets "reversed".
+// Mirrors docs/compiler/goals/review-entity.md#near-order.
 pub(crate) fn content_stem(t: &str) -> String {
     let mut s = suffix_stem(t);
     if s.len() > 3 && s.ends_with('e') {
@@ -98,6 +49,7 @@ pub(crate) fn content_stem(t: &str) -> String {
     s
 }
 
+// A content token: not a stop word, and three letters or more unless it is a number.
 pub(crate) fn is_content_token(t: &str) -> bool {
     static STOP: std::sync::LazyLock<std::collections::HashSet<&str>> =
         std::sync::LazyLock::new(|| CONTENT_STOP.into_iter().collect());
@@ -381,8 +333,7 @@ impl Store {
 
     // The one content tokenizer: the statement's normalized words that are content
     // tokens, each stemmed by `stem` and paired with the word as written, minus the
-    // given entities' own name tokens under the same stem. The scorer stems with
-    // `content_stem`, the hints with `suffix_stem`.
+    // given entities' own name tokens under the same stem.
     pub(crate) fn content_token_words(
         &self,
         statement: &str,
@@ -395,281 +346,6 @@ impl Store {
         content_words(statement, stem)
             .filter(|(stemmed, _)| !names.contains(stemmed))
             .collect()
-    }
-
-    // The scorer's inputs over the whole graph, one walk of the requirements: the
-    // hub; per entity (resolved id) how many requirements name it and how many of
-    // those carry each content token (the boilerplate source) and which they are;
-    // and each requirement's content tokens. Computed once per pass and shared by
-    // every requirement the pass scores. Mirrors docs/compiler/reconciler.md#pairs.
-    pub fn pair_scoring(&self) -> PairScoring {
-        PAIR_SCORING_REUSE.with(|reuse| {
-            let mut reuse = reuse.borrow_mut();
-            let Some(reuse) = reuse.as_mut() else {
-                return self.build_pair_scoring(&self.pair_opening_sections());
-            };
-            let key = self.pair_ranking_key();
-            match &reuse.entry {
-                Some((previous, scoring)) if previous == &key => scoring.clone(),
-                _ => {
-                    let scoring = self.build_pair_scoring(&key.opening_sections);
-                    reuse.entry = Some((key, scoring.clone()));
-                    scoring
-                }
-            }
-        })
-    }
-
-    fn pair_ranking_key(&self) -> PairRankingKey {
-        PairRankingKey {
-            requirements: self
-                .graph
-                .requirements
-                .iter()
-                .map(|(id, r)| RequirementRankingKey {
-                    id: id.clone(),
-                    statement: r.statement.clone(),
-                    entities: r.entities.clone(),
-                    transition: r
-                        .transition
-                        .as_ref()
-                        .map(|t| (t.subject.clone(), t.from.clone(), t.to.clone())),
-                    first_source: r.sources.first().map(|source| {
-                        let order = self
-                            .docs
-                            .get(&source.doc)
-                            .and_then(|doc| doc.sections.get(&source.section))
-                            .map(|section| section.order);
-                        (source.doc.clone(), source.section.clone(), order)
-                    }),
-                })
-                .collect(),
-            entities: self
-                .graph
-                .entities
-                .iter()
-                .map(|(id, e)| (id.clone(), e.name.clone(), e.aliases.clone()))
-                .collect(),
-            redirects: self.graph.redirects.clone(),
-            opening_sections: self.pair_opening_sections(),
-        }
-    }
-
-    fn pair_opening_sections(&self) -> BTreeMap<String, String> {
-        self.docs
-            .keys()
-            .filter_map(|doc| {
-                self.opening_section(doc)
-                    .map(|section| (doc.clone(), section.into()))
-            })
-            .collect()
-    }
-
-    // The boilerplate of the entities two requirements share, as content stems
-    // (`content_stem`), for a hint that drops the same words the scorer drops.
-    pub fn pair_boilerplate(&self, a: &Requirement, b: &Requirement) -> BTreeSet<String> {
-        self.pair_boilerplate_with(a, b, &self.pair_scoring())
-    }
-
-    // `pair_boilerplate` over scorer inputs computed once for a pass.
-    pub fn pair_boilerplate_with(
-        &self,
-        a: &Requirement,
-        b: &Requirement,
-        scoring: &PairScoring,
-    ) -> BTreeSet<String> {
-        let bs: BTreeSet<&str> = b.entities.iter().map(|e| self.resolve_id(e)).collect();
-        a.entities
-            .iter()
-            .map(|e| self.resolve_id(e))
-            .filter(|e| bs.contains(e))
-            .flat_map(|e| scoring.boilerplate(e))
-            .cloned()
-            .collect()
-    }
-
-    // The graph's hub: the entity co-referenced with the most other entities across
-    // requirements. A tie names none, and so does a graph whose entities never meet.
-    // Mirrors docs/compiler/reconciler.md#pairs.
-    pub(super) fn hub_entity(&self) -> Option<String> {
-        let mut peers: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
-        for r in self.graph.requirements.values() {
-            let ids: BTreeSet<&str> = r.entities.iter().map(|e| self.resolve_id(e)).collect();
-            for a in &ids {
-                for b in &ids {
-                    if a != b {
-                        peers.entry(a).or_default().insert(b);
-                    }
-                }
-            }
-        }
-        let best = peers.values().map(|p| p.len()).max().unwrap_or(0);
-        if best == 0 {
-            return None;
-        }
-        let mut hubs = peers.iter().filter(|(_, p)| p.len() == best);
-        let hub = hubs.next().map(|(id, _)| id.to_string());
-        if hubs.next().is_some() {
-            return None;
-        }
-        hub
-    }
-
-    // The section reference a document opens with: its first section in order.
-    pub(super) fn opening_section(&self, doc: &str) -> Option<&str> {
-        self.docs
-            .get(doc)?
-            .sections
-            .iter()
-            .min_by_key(|(_, s)| s.order)
-            .map(|(r, _)| r.as_str())
-    }
-
-    // Deterministic neighbor set for one requirement: other requirements sharing an
-    // entity that say much of the same, the closest few. The rejudge-pair locality.
-    // Mirrors docs/compiler/reconciler.md#pairs.
-    pub fn requirement_neighbors(&self, rid: &str) -> Vec<String> {
-        self.requirement_neighbors_scored(rid)
-            .into_iter()
-            .map(|(_, id)| id)
-            .collect()
-    }
-
-    // The neighbor set with each neighbor's score, best first. The score is
-    // symmetric (the shared part, the shared entities, the transition and the opening
-    // read the same from either side), so a pair scores the same whichever side
-    // derived it. Mirrors docs/compiler/reconciler.md#pairs.
-    pub fn requirement_neighbors_scored(&self, rid: &str) -> Vec<(usize, String)> {
-        self.requirement_neighbors_scored_with(rid, &self.pair_scoring())
-    }
-
-    // `requirement_neighbors_scored` over scorer inputs computed once for a pass:
-    // the sweep and the goal derivation score every changed requirement against
-    // the same graph, so the hub and the token counts are computed once, not per
-    // record. Mirrors docs/compiler/reconciler.md#pairs.
-    pub fn requirement_neighbors_scored_with(
-        &self,
-        rid: &str,
-        scoring: &PairScoring,
-    ) -> Vec<(usize, String)> {
-        scoring.ranked(rid)
-    }
-
-    // A created or revised record's candidates: the requirement's neighbors and
-    // sticky partners minus the partners `detail.judged` lists, each with its score
-    // (a sticky partner outside the neighbor set scores zero; it is pinned anyway).
-    // Mirrors docs/compiler/reconciler.md#pairs.
-    pub fn pair_review_candidates(&self, rec: &ChangeRecord) -> Vec<(String, usize)> {
-        self.pair_review_candidates_with(rec, &self.pair_scoring())
-    }
-
-    // `pair_review_candidates` over scorer inputs computed once for a pass.
-    pub fn pair_review_candidates_with(
-        &self,
-        rec: &ChangeRecord,
-        scoring: &PairScoring,
-    ) -> Vec<(String, usize)> {
-        let judged = rec.judged();
-        let mut out: Vec<(String, usize)> = self
-            .requirement_neighbors_scored_with(&rec.subject, scoring)
-            .into_iter()
-            .map(|(score, id)| (id, score))
-            .collect();
-        for partner in self.sticky_partners(&rec.subject) {
-            if !out.iter().any(|(id, _)| *id == partner) {
-                out.push((partner, 0));
-            }
-        }
-        let stored_hash = matches!(rec.via.as_str(), "decision" | "merge")
-            .then(|| self.graph.requirements.get(&rec.subject))
-            .flatten()
-            .map(|requirement| super::v5::statement_hash(&requirement.statement));
-        out.retain(|(id, _)| {
-            !judged.contains(id)
-                && !stored_hash.as_ref().is_some_and(|hash| {
-                    self.decisions
-                        .pairs
-                        .get(&super::v5::pair_key(&rec.subject, id))
-                        .is_some_and(|decision| {
-                            decision.statements.len() == 2
-                                && decision.statements.get(&rec.subject) == Some(hash)
-                                && self.graph.requirements.get(id).is_some_and(|requirement| {
-                                    decision.statements.get(id)
-                                        == Some(&super::v5::statement_hash(&requirement.statement))
-                                })
-                        })
-                })
-        });
-        out
-    }
-
-    // The pair set: computed neighbors plus sticky partners. Open contradiction and
-    // duplicate-requirement diagnostics tie pairs; editing one side of a known pair
-    // always re-judges the other.
-    pub fn pair_review_neighbors(&self, rid: &str) -> Vec<String> {
-        self.pair_review_neighbors_with(rid, &self.pair_scoring())
-    }
-
-    pub(super) fn pair_review_neighbors_with(
-        &self,
-        rid: &str,
-        scoring: &PairScoring,
-    ) -> Vec<String> {
-        Self::pair_set(rid, scoring, self.sticky_partners(rid))
-    }
-
-    // The pair set of each of many requirements. The diagnostics are read once.
-    pub(super) fn pair_sets(&self, rids: &[&String], scoring: &PairScoring) -> Vec<Vec<String>> {
-        let sticky = self.sticky_pairs();
-        super::files::side_by_side(rids, |rid| {
-            let partners = sticky.get(rid.as_str()).cloned().unwrap_or_default();
-            Self::pair_set(rid, scoring, partners)
-        })
-    }
-
-    fn pair_set(rid: &str, scoring: &PairScoring, sticky: Vec<String>) -> Vec<String> {
-        let mut set: Vec<String> = (scoring.ranked(rid).into_iter())
-            .map(|(_, id)| id)
-            .collect();
-        for partner in sticky {
-            if !set.contains(&partner) {
-                set.push(partner);
-            }
-        }
-        set
-    }
-
-    // The sticky partners of a requirement: the other living subjects of every open
-    // contradiction or duplicate-requirement diagnostic naming it, in diagnostic order.
-    fn sticky_partners(&self, rid: &str) -> Vec<String> {
-        if let Some(ix) = ScopeIndex::of(self) {
-            return ix.sticky(self).get(rid).cloned().unwrap_or_default();
-        }
-        self.sticky_pairs().remove(rid).unwrap_or_default()
-    }
-
-    // Every requirement that has sticky partners, with them.
-    pub(crate) fn sticky_pairs(&self) -> std::collections::HashMap<String, Vec<String>> {
-        let mut out = std::collections::HashMap::<String, Vec<String>>::new();
-        for d in self.graph.diagnostics.values() {
-            if d.lifecycle != "open"
-                || !(d.rule == "contradiction" || d.rule == "duplicate-requirement")
-            {
-                continue;
-            }
-            for subject in &d.subjects {
-                let partners = out.entry(subject.clone()).or_default();
-                for other in &d.subjects {
-                    if other != subject
-                        && self.graph.requirements.contains_key(other)
-                        && !partners.contains(other)
-                    {
-                        partners.push(other.clone());
-                    }
-                }
-            }
-        }
-        out
     }
 
     // Open diagnostic counts by severity, suppressed excluded: the health line that
@@ -703,23 +379,6 @@ impl Store {
             .filter(|d| d.lifecycle == "open" && d.rule == "ratification-pending")
             .count() as u64
     }
-
-    // An open judged diagnostic naming this node: reason enough for a pair judgment
-    // even when the neighbor computation finds nothing.
-    pub fn has_open_judged_diag(&self, id: &str) -> bool {
-        self.graph.diagnostics.values().any(|d| {
-            d.lifecycle == "open"
-                && JUDGED_RULES.contains(&d.rule.as_str())
-                && d.subjects.iter().any(|s| s == id)
-        })
-    }
-
-    // Whether a pair judgment on a requirement still has work: the requirement exists
-    // and either computed neighbors or an open judged diagnostic tie it to a judgment.
-    pub fn pair_review_due(&self, rid: &str) -> bool {
-        self.graph.requirements.contains_key(rid)
-            && (!self.pair_review_neighbors(rid).is_empty() || self.has_open_judged_diag(rid))
-    }
 }
 
 // Each name with how often it came.
@@ -729,10 +388,4 @@ fn tally<'a>(names: impl Iterator<Item = &'a String>) -> BTreeMap<String, u64> {
         *counts.entry(name.clone()).or_default() += 1;
     }
     counts
-}
-
-// How many pair scorings this thread computed: a test's measure of passes.
-#[cfg(test)]
-thread_local! {
-    pub(super) static PAIR_SCORINGS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }

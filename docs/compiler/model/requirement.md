@@ -129,19 +129,20 @@ interaction evidence without classifying the statement.
 - Derived requirements key on the normalized statement within their sorted `from` set.
   Decreed requirements key on the normalized statement. Ratification preserves the id
   and replaces provenance with non-empty sources.
-- Pair decisions hash the normalized requirement statement. The ledger
+- Pair and review decisions hash the normalized requirement statement. The ledger
   `hashes.requirement` hashes the exact statement text, and a legacy requirement
   test name uses the requirement ID and a prefix of that exact hash. Source
   attachment, removal, relocation, and quote formatting leave these values
   unchanged when the statement stays the same. A change to the statement text
-  marks its derived criteria stale. Review fact hashes include all source locations.
+  marks its derived criteria stale.
 - `remove_requirement_source` removes exactly the named location. Reconciliation of
   section A removes only A's obsolete anchors. Removing the last source deletes the
   requirement and its criteria. Derived and decreed facts have no quote sources.
 - `merge_requirements` unions sources, entities and edges, reparents criteria,
   and redirects the loser to the survivor. Conflicting transitions require an explicit
   reconciliation before merging. Ledger rows, views, diagnostics and derived references
-  follow redirects. Changed obligation hashes retain no false pass. [Pair decisions](../graph.md#change-records)
+  follow redirects. The merge also ends the finding that tied the two
+  ([lifecycle](./diagnostic.md#lifecycle-and-triage)). Changed obligation hashes retain no false pass. [Pair decisions](../graph.md#change-records)
   remain tied to their exact live endpoints. A merge preserves valid decisions already
   recorded for the survivor. Decisions on the absorbed requirement expire.
   A word-only `not_about` exclusion for either live id carries to the survivor

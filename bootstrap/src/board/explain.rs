@@ -50,9 +50,6 @@ impl Board {
             }
             return Some(s);
         }
-        if let Some(w) = self.waiting_pair(target) {
-            return Some(self.explain_waiting(store, w));
-        }
         if !target_exists(store, target) {
             return None;
         }
@@ -100,9 +97,6 @@ pub fn opened_by_change(store: &Store, target: &str) -> Vec<(String, String, Str
         push("reconcile-section", target, "section-dirty");
         for (rid, r) in &store.graph.requirements {
             if r.anchored_at(&doc, &sec) {
-                for n in store.pair_review_neighbors(rid) {
-                    push("rejudge-pair", &goals::pair_target(rid, &n), "entities");
-                }
                 for e in &r.entities {
                     push("review-entity", store.resolve_id(e), "entities");
                 }
@@ -126,9 +120,6 @@ pub fn opened_by_change(store: &Store, target: &str) -> Vec<(String, String, Str
         return out;
     }
     if let Some(r) = store.graph.requirements.get(target) {
-        for n in store.pair_review_neighbors(target) {
-            push("rejudge-pair", &goals::pair_target(target, &n), "entities");
-        }
         for e in &r.entities {
             push("review-entity", store.resolve_id(e), "entities");
         }
@@ -147,11 +138,6 @@ pub fn opened_by_change(store: &Store, target: &str) -> Vec<(String, String, Str
         }
         for v in views_listing(target) {
             push("retrace", &v, "members");
-        }
-        for (cid, c) in &store.graph.entities {
-            if c.parent.as_deref() == Some(target) {
-                push("review-entity", cid, "parent");
-            }
         }
         for (rid, r) in &store.graph.requirements {
             if r.entities.iter().any(|e| store.resolve_id(e) == target) {
@@ -244,9 +230,6 @@ pub fn staged_opens(store: &Store, staged: &[crate::store::Op]) -> Vec<String> {
                 }
             }
             Op::UpdateRequirement { id, statement, .. } if statement.is_some() => {
-                for n in store.pair_review_neighbors(id) {
-                    push("rejudge-pair", &goals::pair_target(id, &n), "revised");
-                }
                 if let Some(r) = store.graph.requirements.get(id) {
                     for e in &r.entities {
                         push("review-entity", store.resolve_id(e), "requirements changed");
@@ -256,12 +239,7 @@ pub fn staged_opens(store: &Store, staged: &[crate::store::Op]) -> Vec<String> {
             Op::MergeEntities { keep, .. } => {
                 push("review-entity", store.resolve_id(keep), "merged");
             }
-            Op::CreateRequirement { id, requirement } => {
-                if store.graph.requirements.contains_key(id) {
-                    for n in store.pair_review_neighbors(id) {
-                        push("rejudge-pair", &goals::pair_target(id, &n), "revised");
-                    }
-                }
+            Op::CreateRequirement { requirement, .. } => {
                 for e in &requirement.entities {
                     push("review-entity", store.resolve_id(e), "requirements changed");
                 }

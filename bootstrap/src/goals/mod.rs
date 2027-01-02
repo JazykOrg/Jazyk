@@ -34,6 +34,7 @@ mod reconcile_section;
 mod rejudge_pair;
 mod retrace;
 mod review_entity;
+mod review_list;
 mod split_view;
 mod verify;
 
@@ -56,6 +57,7 @@ pub use reconcile_section::*;
 pub use rejudge_pair::*;
 pub use retrace::*;
 pub use review_entity::*;
+pub use review_list::*;
 pub use split_view::*;
 pub use verify::*;
 
@@ -228,11 +230,7 @@ pub fn record_kinds(kind: &str) -> &'static [&'static str] {
     match kind {
         "place-anchors" => &[store::CHANGE_ALIGNMENT_PENDING],
         "reconcile-section" => &[store::CHANGE_SECTION_DIRTY, store::CHANGE_ANCHOR_STALE],
-        "rejudge-pair" => &[
-            store::CHANGE_REQ_CREATED,
-            store::CHANGE_REQ_REVISED,
-            store::CHANGE_NODE_DELETED,
-        ],
+        "rejudge-pair" => &[store::CHANGE_NODE_DELETED],
         "review-entity" => &[store::CHANGE_ENTITY, store::CHANGE_NODE_DELETED],
         "retrace" => &[store::CHANGE_VIEW_MEMBER_GONE, store::CHANGE_NODE_DELETED],
         "conform-instance" => &[store::CHANGE_INSTANCE],

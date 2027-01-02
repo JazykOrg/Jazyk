@@ -617,13 +617,9 @@ fn levels_loop_groups_a_wide_level_and_dissolves_a_thin_grouping() {
     assert!(level_shape(&s).is_empty(), "{:?}", level_shape(&s));
 
     // Step 7: the board is stable: a repeated derivation opens nothing new, and no
-    // fan-out goal stands on the backend. What stands is the ripple the loop
-    // itself opened: a move is the parents' business, so the backend (children
-    // left it for the groupings, the cache came back) and each minted grouping
-    // (a fresh entity, then a parent that gained and lost children) is an entity
-    // change the review goal reads; the moved children themselves are not, one
-    // review per grouping instead of one per member. A model session resolves
-    // those, none is a level goal.
+    // fan-out goal stands on the backend. The moves open no review either: no statement
+    // changed, and the session that minted a grouping wrote what it is.
+    // Mirrors docs/compiler/goals/review-entity.md#created-when.
     let ids = |b: &Board| -> Vec<String> {
         b.open_goals()
             .iter()
@@ -640,14 +636,7 @@ fn levels_loop_groups_a_wide_level_and_dissolves_a_thin_grouping() {
         first
     );
     let _ = &children;
-    assert_eq!(
-        first,
-        vec![
-            "g:review-entity:ent:backend".to_string(),
-            "g:review-entity:ent:fulfillment".to_string(),
-            "g:review-entity:ent:ordering".to_string(),
-        ]
-    );
+    assert!(first.is_empty(), "{first:?}");
 }
 
 // A record the commit recomputes while its condition holds re-opens the goal a

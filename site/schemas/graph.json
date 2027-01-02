@@ -1514,7 +1514,7 @@
           }
         },
         "mutations": {
-          "description": "The applied mutations in order, each an operation name with its arguments. Change records point at them by index, counting from 1. A decree written over a quoted fact records the prior value and source on the mutation, which retract_decree restores",
+          "description": "The applied mutations in order, each an operation name with its arguments. Change records point at them by index, counting from 1. A decree written over a quoted fact records the prior value and source on the mutation, which retract_decree restores. An update that left its node as it was carries unchanged true",
           "type": "array",
           "items": {
             "type": "object"
@@ -1553,6 +1553,10 @@
             "agent"
           ],
           "description": "agent when an external agent reported its own bill. Absent when the harness measured it"
+        },
+        "model": {
+          "type": "string",
+          "description": "The model that did the work, when the agent names it"
         }
       }
     },
@@ -1572,12 +1576,17 @@
       "additionalProperties": false
     },
     "costs": {
-      "description": "Cost accounting for the last build, aggregated by goal kind and class",
+      "description": "Cost accounting for the last build, aggregated by goal kind, class, and model",
       "type": "object",
       "properties": {
         "sessions": {
           "type": "integer",
           "minimum": 0
+        },
+        "unmeasured": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The sessions whose agent reported no tokens"
         },
         "tokens": {
           "type": "integer",
@@ -1601,6 +1610,13 @@
             }
           },
           "additionalProperties": false
+        },
+        "by_model": {
+          "type": "object",
+          "description": "Map of model to its line, for the sessions whose agent names one",
+          "additionalProperties": {
+            "$ref": "#/definitions/costLine"
+          }
         }
       },
       "additionalProperties": false

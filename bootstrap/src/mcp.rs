@@ -59,6 +59,9 @@ pub struct McpServer {
     // for more work afterwards is told the session is complete instead of bouncing
     // between wrong-target and stale-batch refusals.
     finished: std::sync::Mutex<Option<String>>,
+    // The goal kinds of the batch that a build gave this session.
+    // Mirrors docs/frontends/mcp.md#the-open-batch-of-a-build.
+    build_kinds: std::sync::OnceLock<BTreeSet<String>>,
     // The part of the documents a conversation works on, until it names another one.
     // Mirrors docs/frontends/mcp.md#a-part-of-the-documents.
     selection: std::sync::Mutex<Option<Vec<crate::selection::Item>>>,
@@ -300,9 +303,11 @@ const LIFECYCLE: [&str; 5] = ["goals", "begin_goals", "stage", "done", "abandon_
 
 mod benchmark;
 mod beside;
+mod build_session;
 mod catalog;
 mod chat;
 mod dispatch;
+mod hints;
 mod ledger;
 mod lifecycle;
 mod loop_tools;
@@ -317,12 +322,14 @@ mod watch;
 
 pub use chat::{toml_set, try_toml_set};
 #[cfg(not(target_arch = "wasm32"))]
-pub(crate) use loop_tools::LOOP_TOOLS;
+pub(crate) use hints::is_bookkeeping;
 #[cfg(test)]
 pub(crate) use loop_tools::TEXT as LOOP_TEXT;
 pub use loop_tools::{generation, record_requirements};
 pub use server::reader_instructions;
 pub(crate) use server::SERVING;
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) use transport::lists_tools;
 
 // Why a delegated edit did not land: the sink cannot take edits at all (nothing
 // listens, or the IDE lacks the capability), or it was asked and failed.

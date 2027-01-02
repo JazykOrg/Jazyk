@@ -5,9 +5,10 @@ use crate::runner::{journal_diff, BatchRun, SessionReport, SessionRunner};
 // assembled session prompt, and success is read from the store, never from the
 // agent's word. Mirrors docs/frontends/acp.md#worker-sessions.
 use super::config::{self, McpTransport, ResolvedAgent, EMBEDDED};
-use super::host::{AcpHost, McpEntry, McpSpec, SessionHandle};
+use super::host::{AcpHost, McpEntry, McpSpec, Purpose, SessionHandle};
 use super::http::HttpServing;
 use super::translate::UpdateTranslator;
+use super::turn::Used;
 use crate::llm::Llm;
 use crate::mcp::BridgeFlags;
 use crate::project::Project;
@@ -23,6 +24,7 @@ use std::sync::{Arc, Mutex};
 struct ServingPlan {
     modes: Vec<String>,
     flags: BridgeFlags,
+    purpose: Purpose,
 }
 
 impl ServingPlan {
@@ -356,10 +358,11 @@ impl AcpRunner {
                 (entry, Some(serving))
             }
         };
-        let session = host.new_session_with(
+        let session = host.new_session(
             &self.project.root,
             vec![entry],
             super::policy::PermissionPolicy::Auto,
+            plan.purpose,
         )?;
         Ok(Opened { session, serving })
     }
@@ -382,13 +385,7 @@ impl AcpRunner {
             )?;
             hosts.insert(agent.name.clone(), host);
         }
-        let open = |host: &AcpHost| {
-            host.new_session(
-                &self.project.root,
-                Vec::new(),
-                super::policy::PermissionPolicy::Auto,
-            )
-        };
+        let open = |host: &AcpHost| host.new_bare_session(&self.project.root);
         match open(&hosts[&agent.name]) {
             Err(e) if e.contains("acp host") => {
                 hosts.remove(&agent.name);
@@ -421,6 +418,7 @@ impl AcpRunner {
                 ephemeral: true,
                 ..Default::default()
             },
+            purpose: Purpose::Worker,
         };
         let opened = self.session(&plan)?;
         let outcome = opened.session.prompt(prompt, Arc::new(|_| {}));
@@ -446,6 +444,11 @@ impl AcpRunner {
                 edit_sink: None,
                 all_tools: false,
                 reader: false,
+            },
+            // A ledger batch reads and writes files with the agent's own tools.
+            purpose: match batch.is_ledger() {
+                true => Purpose::Worker,
+                false => Purpose::Lean,
             },
         }
     }
@@ -476,11 +479,12 @@ impl AcpRunner {
         let label = batch.id.clone();
         let goal_ids = batch.goal_ids();
         let scope = WorkScope::for_batch(&batch.id, &batch.goals);
-        let failed_report = |failed: String, rounds: u32, tokens: u64, cached: u64| SessionReport {
+        let failed_report = |failed: String, rounds: u32, used: Used| SessionReport {
             applied: 0,
             rounds,
-            tokens,
-            cached,
+            tokens: used.tokens.unwrap_or(0),
+            cached: used.cached,
+            model: used.model,
             failed: Some(failed),
             resolved: Vec::new(),
             stopped: None,
@@ -549,7 +553,7 @@ impl AcpRunner {
         batch: &BatchRun,
         trace: &Trace,
         attempt: Attempt,
-        failed_report: &dyn Fn(String, u32, u64, u64) -> SessionReport,
+        failed_report: &dyn Fn(String, u32, Used) -> SessionReport,
     ) -> SessionReport {
         let label = batch.id.clone();
         let goal_ids = batch.goal_ids();
@@ -559,14 +563,14 @@ impl AcpRunner {
             Err(e) => {
                 let e = format!("executor: {}", e);
                 attempt.failed(&e);
-                return failed_report(e, 0, 0, 0);
+                return failed_report(e, 0, Used::default());
             }
         };
         let gen_before = crate::store::read_generation(&self.out);
         let mut plan = self.serving_plan(batch, &agent);
         let mut nonce = [0u8; 16];
         if let Err(e) = getrandom::fill(&mut nonce) {
-            return failed_report(e.to_string(), 0, 0, 0);
+            return failed_report(e.to_string(), 0, Used::default());
         }
         let name: String = nonce.iter().map(|b| format!("{b:02x}")).collect();
         // A cancel signal is machine state, kept in the set's local/ folder.
@@ -577,7 +581,7 @@ impl AcpRunner {
             Err(e) => {
                 let e = format!("session: {}", e);
                 attempt.failed(&e);
-                return failed_report(e, 0, 0, 0);
+                return failed_report(e, 0, Used::default());
             }
         };
         // The transport is news only when it is not the default.
@@ -637,8 +641,29 @@ impl AcpRunner {
             crate::vfs::write(&cancel_file, b"stopped").expect("cancellation fence");
             true
         };
-        let mut outcome =
-            session.prompt_cancellable(&self.prompt_for(batch), on_update.clone(), &cancelled);
+        // What the answer of a turn says replaces what its updates added up to.
+        // Mirrors docs/frontends/acp.md#what-a-session-used.
+        let mut used = Used::default();
+        let mut told = false;
+        let mut ask = |text: &str| {
+            let counted = || {
+                let t = translator.lock().unwrap();
+                (t.tokens, t.cached)
+            };
+            let before = counted();
+            let outcome = session.prompt_cancellable(text, on_update.clone(), &cancelled);
+            let after = counted();
+            let said = outcome.as_ref().ok().map(|o| o.used.clone());
+            let said = said.filter(|used| used.tokens.is_some());
+            told |= said.is_some();
+            used.add(said.unwrap_or(Used {
+                tokens: Some(after.0 - before.0).filter(|n| *n > 0),
+                cached: after.1 - before.1,
+                model: None,
+            }));
+            outcome
+        };
+        let mut outcome = ask(&self.prompt_for(batch));
         // One reminder when the session ended in prose with the batch uncommitted:
         // the generic agent ends its turn on a plain answer by design, so the client
         // owns the "you are mid-batch" reminder. A second prose ending fails the
@@ -660,7 +685,7 @@ impl AcpRunner {
                             )),
                             left.join(", ")
                         );
-                        outcome = session.prompt_cancellable(&reminder, on_update, &cancelled);
+                        outcome = ask(&reminder);
                     }
                 }
             }
@@ -668,10 +693,16 @@ impl AcpRunner {
         opened.close();
         let mut t = translator.lock().unwrap();
         t.finish(trace);
-        let tokens = t.tokens;
-        let cached = t.cached;
         drop(t);
+        let tokens = used.tokens.unwrap_or(0);
         crate::llm::add_tokens(tokens);
+        if told {
+            trace.event(TraceEvent::Note {
+                label: label.clone(),
+                text: used.line(),
+                verbose: false,
+            });
+        }
         let rounds = calls.load(std::sync::atomic::Ordering::Relaxed);
 
         let stop = match outcome {
@@ -683,7 +714,7 @@ impl AcpRunner {
                     self.hosts.lock().unwrap().remove(&agent.name);
                 }
                 attempt.failed(&e);
-                return failed_report(e, rounds, tokens, cached);
+                return failed_report(e, rounds, used);
             }
         };
 
@@ -725,7 +756,8 @@ impl AcpRunner {
                 applied,
                 rounds,
                 tokens,
-                cached,
+                cached: used.cached,
+                model: used.model,
                 failed: (!trace.is_cancelled() && stop.stop == "refusal")
                     .then(|| stop_reason.clone())
                     .flatten(),
@@ -748,7 +780,8 @@ impl AcpRunner {
             applied,
             rounds,
             tokens,
-            cached,
+            cached: used.cached,
+            model: used.model,
             failed,
             resolved,
             stopped: stop_reason,

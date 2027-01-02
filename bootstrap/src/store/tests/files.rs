@@ -1211,7 +1211,7 @@ fn a_build_never_archives_or_writes_a_newer_store() {
             temperature: None,
             trace: None,
         };
-        let report = crate::reconcile::compile_with(&proj, &llm, &out, &trace, None);
+        let report = crate::reconcile::compile(&proj, &llm, &out, &trace);
         assert_eq!(report.verdict, "incomplete");
 
         assert_eq!(tree(&base), before, "every byte stays");

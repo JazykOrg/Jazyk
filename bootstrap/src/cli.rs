@@ -96,6 +96,8 @@ pub struct Options {
     pub goal: Option<String>,
     // `jazyk compile --sessions N`: at most N sessions this run.
     pub sessions: Option<usize>,
+    // `jazyk compile --no-backlog`: only the goals that read the documents.
+    pub no_backlog: bool,
     // `jazyk compile --select PATH[:A-B]`: a selected build
     // (docs/compiler/compilation.md#selected-builds).
     pub select: Vec<String>,

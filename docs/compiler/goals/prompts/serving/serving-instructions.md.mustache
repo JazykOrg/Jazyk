@@ -10,6 +10,11 @@ This is a fragment bundle: marker names are selected by code, not a sequence of 
 
 {{{capabilities}}}
 
+<!-- initialize-build -->
+<!-- For a session of a build (docs/frontends/mcp.md#the-open-batch-of-a-build), whose prompt carries the contract. The policy and the work loop are for an agent without one. -->
+These tools work on one batch of goals of a Jazyk build. The batch is open, and the session prompt
+says what to do.
+
 <!-- project-unloadable -->
 The project file `{{{config}}}` does not load: {{{error}}}. Tools that need the project refuse until it is repaired; edit the file with your own tools.
 
@@ -266,9 +271,14 @@ begin_goals claims the next batch ({{{batch}}})
 <!-- For a session that serves one batch of a build. An agent that had saved one goal of three was told to end its turn, and then reminded of the other two. -->
 these goals of batch {{{batch}}} are left for this session; begin_goals opens them again
 
+<!-- rest-of-open-batch -->
+<!-- The same for a session of a build, whose batch opens by itself. -->
+these goals of batch {{{batch}}} are left for this session, and the batch is open for them. Work on
+them, then call done again
+
 <!-- session-over -->
 <!-- The other batches belong to other sessions. One agent in twenty tried to open the one that this reply used to name. -->
-this session is complete; end your turn now
+this session is complete; end your turn now with one short sentence, because the graph holds the result
 
 <!-- open-batch -->
 batch {{{batch}}} is open in this session: finish it with done, or drop it with abandon_goals

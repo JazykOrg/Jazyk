@@ -62,6 +62,9 @@ impl McpServer {
         &self,
         initialized: bool,
     ) -> Result<String, (i64, String)> {
+        if self.works_for_a_build() {
+            return Ok(SERVING.get("initialize-build").to_string());
+        }
         let integration = crate::project_context::instructions(&self.project.root);
         if self.modes.len() == 1 && self.modes[0] == "runtime" {
             return Ok(format!("{}{}", crate::task_runtime::PROMPT, integration));
@@ -300,6 +303,7 @@ impl McpServer {
                 ..Default::default()
             }),
             finished: std::sync::Mutex::new(None),
+            build_kinds: std::sync::OnceLock::new(),
             selection: Default::default(),
             arguments: Default::default(),
             ledger_target: std::sync::Mutex::new(None),

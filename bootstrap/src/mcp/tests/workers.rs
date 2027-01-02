@@ -752,7 +752,7 @@ fn owned_generation_carries_each_contract_once_through_the_inprocess_harness() {
     let opening = crate::runner::batch_prompt(&project, &out, &batch);
     assert_eq!(opening.matches(crate::task_runtime::PROMPT).count(), 1);
     assert_eq!(opening.matches(&contract).count(), 1);
-    assert!(opening.contains("For a ledger batch (bind, generate or verify)"));
+    assert!(opening.contains("First call `begin_goals`"));
     assert!(opening.contains("`summary` only"));
     assert!(opening.contains("When a staged graph goal cannot honestly be done"));
     assert!(opening.contains("Unrecorded ledger work remains owed"));

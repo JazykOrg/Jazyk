@@ -149,6 +149,7 @@ impl ActiveBatch {
                 .iter()
                 .flat_map(|entry| entry.resolved_goals.iter().map(|goal| goal.goal.clone()))
                 .collect(),
+            model: None,
             failed: None,
             stopped: None,
         })
@@ -179,6 +180,7 @@ mod tests {
                 rounds: 2,
                 tokens: 17,
                 cached: 5,
+                model: None,
                 failed: self.stop.clone(),
                 stopped: self.stop.clone(),
                 resolved: batch.goal_ids(),

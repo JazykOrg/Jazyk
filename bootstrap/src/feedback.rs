@@ -156,6 +156,25 @@ pub fn read(out: &Path, limit: usize) -> Vec<Value> {
     entries
 }
 
+// What the sessions of some batches said since a moment, oldest first. Another build can have
+// used the same batch numbers before.
+pub fn of_batches(
+    out: &Path,
+    batches: &std::collections::BTreeSet<String>,
+    since: &str,
+) -> Vec<Value> {
+    if batches.is_empty() {
+        return Vec::new();
+    }
+    let mut said = read(out, usize::MAX);
+    said.retain(|entry| {
+        let text = |key: &str| entry[key].as_str().unwrap_or_default();
+        text("at") >= since && batches.contains(text("target"))
+    });
+    said.reverse();
+    said
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

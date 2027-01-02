@@ -24,6 +24,13 @@ pub struct BuildReport {
     // that answers only errors. Mirrors docs/compiler/reconciler.md#a-build-that-stops-early.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stopped_early: Option<String>,
+    // It only ran out of the sessions its command allows.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub out_of_sessions: bool,
+    // What its sessions said about jazyk, as the feedback log holds it.
+    // Mirrors docs/compiler/tools.md#feedback-tool.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub feedback: Vec<serde_json::Value>,
     // Session-owned tasks the build's sweep removed.
     // Mirrors docs/consumers/gen.md#session-tasks-are-swept-when-unused.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -50,13 +57,60 @@ impl BuildReport {
     pub fn verdict_line(&self) -> String {
         let mut line = self.verdict.clone();
         if let Some(why) = &self.stopped_early {
-            line.push_str(&format!(" (stopped early: {why})"));
+            let what = match self.converged() {
+                true => "backlog left",
+                false => "stopped early",
+            };
+            line.push_str(&format!(" ({what}: {why})"));
         }
         if let Some(why) = &self.unsaved {
             line.push_str(&format!(" (not saved: {why})"));
         }
         line
     }
+
+    // A build that only ran out of sessions tells so, because its command goes on from there.
+    // Mirrors docs/frontends/cli.md#jazyk-compile.
+    pub fn exit_code(&self) -> i32 {
+        let fine = self.failed + self.parked == 0 && self.unsaved.is_none();
+        match (self.converged(), self.out_of_sessions && fine) {
+            (true, _) => 0,
+            (false, true) => 3,
+            (false, false) => 1,
+        }
+    }
+
+    // One line per thing its sessions said about jazyk.
+    pub fn feedback_lines(&self) -> Vec<String> {
+        const START: usize = 160;
+        let line = |entry: &serde_json::Value| {
+            let text = |key: &str| entry[key].as_str().unwrap_or_default();
+            let about = match text("subject") {
+                "" => String::new(),
+                subject => format!(", {subject}"),
+            };
+            let message = text("message").split_whitespace().collect::<Vec<_>>();
+            let message = crate::llm::truncate(&message.join(" "), START);
+            format!("{} {}{about}: {message}", text("target"), text("kind"))
+        };
+        self.feedback.iter().map(line).collect()
+    }
+}
+
+// What a build goes on from. The generation counts the commits of this checkout, so a fresh one
+// of a compiled project says 0 beside the whole graph.
+// Mirrors docs/frontends/cli.md#jazyk-compile.
+pub(super) fn graph_line(store: &Store, generation: u64) -> String {
+    let (requirements, entities) = (&store.graph.requirements, &store.graph.entities);
+    if requirements.is_empty() && entities.is_empty() {
+        return "graph: empty".into();
+    }
+    let (read, total) = goals::extracted(store);
+    format!(
+        "graph: {} requirements, {} entities, {read} of {total} sections read, local generation {generation}",
+        requirements.len(),
+        entities.len()
+    )
 }
 
 // The count per kind of the selected open goals, largest first.

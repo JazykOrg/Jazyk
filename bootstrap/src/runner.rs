@@ -17,6 +17,10 @@ pub struct SessionReport {
     // cache (docs/compiler/sessions.md#budgets).
     pub tokens: u64,
     pub cached: u64,
+    // The model that did the work, when its agent names one
+    // (docs/frontends/acp.md#what-a-session-used).
+    #[serde(default)]
+    pub model: Option<String>,
     // Ledger callers check committed gates first. If work remains, an ordinary
     // runtime error here stops later targets; other session stops stay distinct.
     pub failed: Option<String>,
@@ -26,6 +30,13 @@ pub struct SessionReport {
     // a refusal, the round budget, a cancel), for a caller that judges its own ledger.
     // Mirrors docs/frontends/acp.md#the-embedded-agent.
     pub stopped: Option<String>,
+}
+
+impl SessionReport {
+    // The session worked and nobody said what it spent.
+    pub(crate) fn unmeasured(&self) -> bool {
+        self.tokens == 0 && self.rounds > 0
+    }
 }
 
 // One session's worth of work: the batch id, its goals, and the scheduler's executor

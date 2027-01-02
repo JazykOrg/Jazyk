@@ -1,5 +1,5 @@
 ---
-purpose: "Batch completion protocol for a worker that already owns its assigned goals."
+purpose: "Batch completion protocol for a worker that opens its ledger batch itself."
 used_by:
   - "bootstrap/src/payload.rs"
   - "bootstrap/src/session/prompt.rs"
@@ -14,14 +14,10 @@ to the batch).
 
 Follow the serving's tool schemas.
 
-For a staged graph batch, stage findings with the write tools and finish with `done`, a one-line
-summary and final `goals` claims ({goal, justification, evidence?}) in the same call.
+The recording tools commit the work and resolve its goals; `done` accepts a one-line `summary` only,
+with no `goals` argument or separate goal-mark call.
 
-For a ledger batch (bind, generate or verify), the recording tools commit the work and resolve its
-goals; `done` accepts a one-line `summary` only, with no `goals` argument or separate goal-mark
-call.
-
-If ledger work cannot be completed or recorded, explain the observed blocker in `done.summary`;
+If the work cannot be completed or recorded, explain the observed blocker in `done.summary`;
 unrecorded work remains owed.
 
 If `done` is rejected, repair exactly what the error names and call it again.

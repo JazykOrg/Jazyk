@@ -18,7 +18,9 @@ judgment do not delay it. See [GC gating](../reconciler.md#gc-gating).
 
 Every finding is covered by live compatible diagrams or a current suppression.
 The gate recomputes membership and source support. An empty diagram never passes.
-Model completion claims and staged mutations commit atomically.
+Model completion claims and staged mutations commit atomically. What another session added to
+the area since the batch opened refuses nothing and
+[opens the review again](../graph.md#commit-conflicts).
 
 ## Tools
 

@@ -202,7 +202,17 @@ async fn post_mcp(State(st): State<Arc<Shared>>, headers: HeaderMap, body: Strin
                 .into_response();
         }
     };
-    let out = tokio::task::spawn_blocking(move || dispatch(&st.server, &req)).await;
+    let lists = crate::mcp::lists_tools(&req);
+    let st2 = st.clone();
+    let out = tokio::task::spawn_blocking(move || dispatch(&st2.server, &req)).await;
+    if lists {
+        // While the agent reads its prompt (docs/frontends/mcp.md#the-open-batch-of-a-build).
+        tokio::task::spawn_blocking(move || {
+            if let Ok(server) = st.server.lock() {
+                server.open_for_a_build();
+            }
+        });
+    }
     match out {
         Ok(Some(v)) => (
             StatusCode::OK,

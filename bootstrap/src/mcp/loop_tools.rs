@@ -10,7 +10,7 @@ use crate::store::{EditPolicy, Op, ProseEdit};
 use crate::trace::At;
 
 pub(crate) const LOOP_TOOLS: [&str; 5] = ["trace", "sync", "follow_ups", "dismiss", "revert"];
-const LOOP_READS: [&str; 2] = ["trace", "follow_ups"];
+pub(super) const LOOP_READS: [&str; 2] = ["trace", "follow_ups"];
 
 // What the tool list says about them. Mirrors
 // docs/compiler/goals/prompts/serving/loop-tools.md.mustache.

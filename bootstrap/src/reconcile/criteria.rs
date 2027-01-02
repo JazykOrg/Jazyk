@@ -144,7 +144,7 @@ async fn write_criteria(
         out,
         trace,
         control: &control,
-        max_sessions: None,
+        bounds: Bounds::default(),
         work: &work,
     };
     if saved.is_none() {

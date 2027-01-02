@@ -114,6 +114,7 @@ args = ["--yes", "@agentclientprotocol/claude-agent-acp@0.99.0"]
 [acp.agents.claude.env]
 CLAUDECODE = ""
 CLAUDE_CODE_THINKING_DISPLAY = "summarized"
+MCP_TOOL_TIMEOUT = "1800000"
 ```
 
 What the adapter does that a session must account for:
@@ -130,7 +131,10 @@ What the adapter does that a session must account for:
   Code session`), which the session failure quotes. The profile clears the
   variable, which is what Claude Code itself says to do. A profile written by hand
   takes `env` as a subtable, as above; an inline table on the `env` key is not read.
-
+- Claude Code ends a tool call over HTTP after 60 seconds. `MCP_TOOL_TIMEOUT` raises
+  that to 30 minutes, in milliseconds, which is the longest that one recorded
+  [command](../compiler/graph.md#budgets-and-thresholds) runs. The wait for a slow commit of
+  a large project ends with its answer then.
 - Its `initialize` reply advertises `mcpCapabilities: {http: true, sse: true}`, so
   worker sessions on this profile get the serving over
   [MCP over HTTP](./mcp.md#mcp-over-http). With the variable cleared the adapter
@@ -154,6 +158,32 @@ What the adapter does that a session must account for:
   editor of their own.
 
 ACP agent profiles: Named ACP profiles define launch commands, environment, file-tool availability and launch precedence.
+
+### Lean Claude sessions
+
+A Claude Code session starts with the tools, the MCP servers, and the instructions of a
+coding agent. A batch of graph goals needs none of them, and every request of the session
+carries them. So jazyk asks the adapter for less when a session works such a batch, and
+when it answers one question without tools. The options travel in
+`_meta.claudeCode.options` of `session/new`:
+
+- `tools: []`: no tool of Claude Code. The batch's tools are jazyk's own.
+- `strictMcpConfig: true`: no MCP server beside the one that the session lists.
+- `promptSuggestions: false`: no request for a suggestion after the turn.
+- `env`:
+  - `CLAUDE_CODE_DISABLE_CLAUDE_MDS = "1"`: no `CLAUDE.md`. Those files instruct a coding
+    agent, and the session prompt says what the batch needs.
+  - `CLAUDE_CODE_DISABLE_AUTO_MEMORY = "1"`: no memory of other sessions.
+  - `CLAUDE_CODE_PROMPT_CACHE_TTL = "5m"`: a worker session never rests for five minutes, and
+    the cache that lasts an hour costs more to write.
+
+A variable that the profile's `env` sets keeps the profile's value. The user's login, model,
+and settings stay as they are. Jazyk knows the adapter by the name in its `initialize`
+reply, so a profile of any name that starts it gets lean sessions.
+
+A session that binds, generates, or verifies gets the whole coding agent, because it reads
+and writes files. So does a [chat session](#chat-sessions) and an
+[answer session](#answer-sessions).
 
 ## Executors
 
@@ -412,9 +442,11 @@ The automated path. For each goal batch the runner:
 2. Prompts with the batch's contract itself: the
    [assembled session prompt](../compiler/sessions.md#the-prompt) (the agent
    contract, the active skills, the project block, the goals block, the
-   [loaded set](../compiler/context.md#the-loaded-set), and the worker protocol line
+   [loaded set](../compiler/context.md#the-loaded-set), and the protocol line
    naming the batch) travels as the session prompt (a prompt is what a model reads
-   best), and the serving's `begin_goals` answers with a short ack (`--packaged`).
+   best). A batch of graph goals is
+   [open from the start](./mcp.md#the-open-batch-of-a-build). A session with a
+   ledger batch opens it, and `begin_goals` answers with a short ack (`--packaged`).
    Binding and generation packages ride the `begin_*` reply instead. The prompt
    source is the same assembly either way; only the channel differs.
    [`jazyk preview`](../compiler/sessions.md#preview) prints exactly the text this
@@ -430,10 +462,14 @@ The automated path. For each goal batch the runner:
 4. Consumes the update stream and translates it into
    [trace events](../compiler/sessions.md#trace-events): message and thought chunks
    become model text, `tool_call` and `tool_call_update` become tool rows, usage
-   updates accumulate into the token count, and `mark_goal_done` and
+   updates accumulate into [the token count](#what-a-session-used), and `mark_goal_done` and
    `mark_goal_failed` calls become `goal` events carrying the justification or the
    reason. The trace, the transcript, and the GUI panels do not care which agent ran
-   the session.
+   the session. So a tool row shows the tool, the arguments, and the reply as Jazyk has them,
+   e.g. `upsert_entity` for `mcp__jazyk__upsert_entity` of Claude Code and for
+   `mcp.jazyk.upsert_entity` of Codex. The row of a call that begins with an empty input waits
+   for the whole input, because Claude Code streams it: every call of a Claude session once
+   stood as `{}` in the trace.
 5. Closes the session and waits for teardown. A successful `done` commits the
    changeset. Session close or cancellation retains accepted staged mutations for
    [explicit recovery](./mcp.md#recoverable-changesets).
@@ -476,6 +512,27 @@ limit"). The host keeps those lines for exactly this: an agent's
 refusal is usually explained only there.
 
 ACP worker sessions: ACP worker sessions configure and run goal workers through the ACP bridge with scoped prompts, transport and outcome recovery.
+
+### What a session used
+
+An agent can say what a turn used in its answer to `session/prompt`. Jazyk reads:
+
+- `usage`: the tokens of the whole turn. `totalTokens` is what the session spent, and
+  `cachedReadTokens` is the part of it that came from the prompt cache. Without a total,
+  the spend is the sum of `inputTokens`, `outputTokens`, `cachedReadTokens`, and
+  `cachedWriteTokens`.
+- `_meta.quota.model_usage`: one row per model, with `model` and `token_count`. The row
+  with the most tokens names the model that did the work. An agent can show a name for its
+  model that says less, e.g. `default`.
+
+The answer counts the same requests as the usage updates of its turn, so it replaces them.
+A turn whose answer carries no `usage` keeps the sum of its updates, which is how the
+embedded agent reports.
+
+The trace closes the session with one `note`, e.g. `claude-opus-5-5, 438k tokens, 360k of
+them cached`. The [journal entry](../compiler/graph.md#journal) keeps the tokens and the model.
+When an agent reports neither way, the tokens of its session are unknown. Jazyk counts the
+session then and writes no number for it, because 0 would say that it was free.
 
 ## Chat sessions
 
@@ -785,6 +842,10 @@ write asks the user first leaves the graph alone.
   [injects](#the-ide-proxy) that server itself.
 - The answer picks the option that allows the call once. A request without such an option is
   forwarded.
+
+An agent that decides by itself when to ask, e.g. Codex, gets the same rule as
+[hints on the tools](./mcp.md#tool-hints). A hint does not see the arguments, so such an agent
+records a decision without asking, and the ratification proposal is the confirmation.
 
 ## The IDE proxy
 

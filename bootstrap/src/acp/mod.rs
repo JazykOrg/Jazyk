@@ -14,6 +14,10 @@ pub mod sessions;
 pub mod translate;
 
 pub mod steering;
+pub mod turn;
+
+#[cfg(test)]
+mod lean_tests;
 
 // A typed tool call update decorated from the effects its output carries: standard
 // diff content, locations, and `_meta.jazyk.effects`. Any other update passes as it

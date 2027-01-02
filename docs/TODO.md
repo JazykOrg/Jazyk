@@ -626,13 +626,29 @@ failed. What slowed the builds down, and is repaired:
   possible mark each. The harness [sets it](./compiler/goals/reconcile-section.md#inputs-that-leave-nothing-to-decide).
 - A session for every few sentences. [Small batches](./compiler/reconciler.md#small-batches) of
   different documents share one.
+- Sessions that start like a coding agent. Claude Code loaded tools and instructions that no
+  batch needs, searched for the tools it does need, and opened a batch that was its own. A
+  [lean session](./frontends/acp.md#lean-claude-sessions) finds
+  [its batch open](./frontends/mcp.md#the-open-batch-of-a-build). On the same three sections, a
+  session went from 8 requests to 4, and its tokens to about a third of their price.
+- A build that nobody could follow. Every call of a Claude session stood as `{}` in the trace,
+  `jazyk status` said 0 tokens, and a fresh checkout of a compiled project looked like a start
+  from nothing. The output names the agent, what the graph holds already, what each call
+  writes, [what each session used](./frontends/acp.md#what-a-session-used), and what the
+  sessions said about jazyk.
+- A build that reached its session limit said `incomplete`, like one that could not go on. It has
+  [an exit code of its own](./frontends/cli.md#jazyk-compile). `--no-backlog` ends a build when
+  every section is read, and the verdict says when only the backlog is left.
+- Updates that change nothing looked like changes in the [journal](./compiler/graph.md#journal).
+- A second model that judged every graph write. Codex with its automatic reviewer takes a tool
+  without hints for a destructive one. The tools [say what they do](./frontends/mcp.md#tool-hints),
+  and a session on the same three sections went from 106 seconds to 60.
 
 Left open:
 
-- [ ] A session of Claude Code starts with the tools and the instructions of a coding agent, and
-  a batch needs none of them.
-- [ ] `jazyk status` counts no tokens for the sessions of Claude Code, and says 0.
-- [ ] A build that stops at its session limit says `incomplete`, like one that could not go on.
+- [ ] Each session sends its contract and skills in the prompt, about 31,000 characters that are
+  the same for every batch of a kind. Claude Code shares only the system prompt between
+  sessions, so each session pays for this part again.
 
 ## Evidence audit (2026-09-25)
 

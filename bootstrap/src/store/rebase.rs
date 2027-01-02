@@ -71,6 +71,25 @@ pub(crate) fn facts(store: &Store) -> BTreeMap<(String, String), Value> {
     }
     out
 }
+
+// Tell the updates apart that left their node as it was.
+// Mirrors docs/compiler/graph.md#journal.
+pub(super) fn mark_unchanged(mutations: &mut [Value], field_changes: &[Value]) {
+    let changed: BTreeSet<&str> = field_changes
+        .iter()
+        .filter_map(|change| change["node"].as_str())
+        .collect();
+    for mutation in mutations {
+        let updates = mutation["op"]
+            .as_str()
+            .is_some_and(|op| op.starts_with("update_"));
+        let same = |id: &str| !changed.contains(id);
+        if updates && mutation["id"].as_str().is_some_and(same) {
+            mutation["unchanged"] = true.into();
+        }
+    }
+}
+
 impl Store {
     pub(super) fn audit_fields(
         &self,

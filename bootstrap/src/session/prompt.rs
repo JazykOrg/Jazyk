@@ -58,17 +58,19 @@ const SERVING_PROTOCOL: &str = include_str!(concat!(
     "/payloads/goals/prompts/session/serving-protocol.md.mustache"
 ));
 
-// Which side of the claim the prompt is read from: ahead of it (an ACP session prompt,
-// a preview) or after it (the instructions a standalone MCP serving returns).
+// How the batch of a prompt opens. Mirrors docs/compiler/sessions.md#the-prompt.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Protocol {
+    // The agent claims its ledger batch after it read the prompt.
     Worker,
+    // The claim over a standalone MCP serving returned the prompt.
     Serving,
     // The same serving in a conversation, whose agent has its own way of working.
     // Mirrors docs/frontends/mcp.md#a-batch-in-a-conversation.
     Conversation,
     // A small batch of one. Mirrors docs/frontends/mcp.md#a-small-batch.
     SmallBatch,
+    // The batch is open when the model starts.
     OpenBatch,
 }
 
@@ -386,6 +388,11 @@ pub fn session_prompt(
     skills: &SkillState,
     project_block: &ProjectBlock,
 ) -> String {
+    let ledger = |goal: &Goal| crate::board::LEDGER_KINDS.contains(&goal.kind.as_str());
+    let protocol = match batch.iter().any(ledger) {
+        true => Protocol::Worker,
+        false => Protocol::OpenBatch,
+    };
     session_prompt_elided(
         store,
         batch,
@@ -393,7 +400,7 @@ pub fn session_prompt(
         skills,
         project_block,
         &Delivered::default(),
-        Protocol::Worker,
+        protocol,
     )
 }
 

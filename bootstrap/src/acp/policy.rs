@@ -1,7 +1,8 @@
 // Permission policy for ACP sessions. Worker sessions answer by rule and never block
 // on a human. Chat sessions answer for Jazyk's own bookkeeping and forward the rest to the
 // user. Mirrors docs/frontends/acp.md#permissions.
-use crate::tools::{BIND_TOOLS, GEN_TOOLS, GOAL_TOOLS, GRAPH_WRITE_TOOLS};
+use crate::mcp::is_bookkeeping;
+use crate::tools::GRAPH_WRITE_TOOLS;
 use agent_client_protocol::schema::v1::{
     PermissionOption, PermissionOptionKind, RequestPermissionOutcome, RequestPermissionRequest,
     SelectedPermissionOutcome,
@@ -72,31 +73,6 @@ fn holds_decision(value: &Value) -> bool {
         Value::Array(items) => items.iter().any(holds_decision),
         _ => false,
     }
-}
-
-// Whether a tool only reads the project or writes Jazyk's own records under `.jazyk/`.
-fn is_bookkeeping(tool: &str) -> bool {
-    crate::tools::read_only(tool)
-        || crate::mcp::LOOP_TOOLS.contains(&tool)
-        || GRAPH_WRITE_TOOLS.contains(&tool)
-        || GOAL_TOOLS.contains(&tool)
-        || GEN_TOOLS.contains(&tool)
-        || BIND_TOOLS.contains(&tool)
-        || matches!(
-            tool,
-            "edit_graph"
-                | "begin_goals"
-                | "stage"
-                | "unstage"
-                | "abandon_goals"
-                | "settle_pairs"
-                | "open_work"
-                | "read_open_work"
-                | "await_changes"
-                | "begin_verification"
-                | "record_verdict"
-                | "report_feedback"
-        )
 }
 
 #[cfg(test)]

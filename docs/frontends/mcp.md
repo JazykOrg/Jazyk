@@ -174,7 +174,8 @@ flags use the surrounding run or batch context. Standalone servings can also use
   In a build it also does when no entry names the batch, because the number alone can mean
   other goals by now.
   A `done` with `checkpoint: true` that leaves goals of the batch open does not end the
-  session. `next` names what is left, and `begin_goals` opens it again under the same id.
+  session. `next` names what is left, and `begin_goals` opens it again under the same id
+  ([a build's batch](#the-open-batch-of-a-build) opens by itself).
   A build's agent that had saved one goal of three was once told to end its turn, and then
   reminded of the other two.
 - `--build-token <id>`: the serving is part of the running internal build. The
@@ -237,6 +238,65 @@ the same serving over [MCP over HTTP](#mcp-over-http) by default
 ([worker sessions](./acp.md#worker-sessions)).
 
 MCP transport: MCP transport carries tool calls over stdio or HTTP and defines how Jazyk supplies a serving to ACP sessions.
+
+### The open batch of a build
+
+A serving with `--only`, `--build-token`, and `--packaged` whose batch holds no ledger goal
+works for a build. Its session prompt already carries the whole contract. So the agent has
+nothing to open, and its tools stay the same:
+
+- The serving opens the batch after its first `tools/list` answer, while the agent reads the
+  prompt. A tool call that comes sooner opens it. So does the first call after a checkpoint that
+  left goals of the batch to the session.
+- `tools/list` holds the same tools from the first answer to the last: the
+  [toolset](../compiler/sessions.md#toolsets) of the batch, `done`, `abandon_goals`, and
+  `unstage`. An agent that reads the list once has every tool of its batch. A list that never
+  changes also keeps the start of each request in the prompt cache of the model's provider.
+- The list leaves out what the session does not need: `goals`, `begin_goals`, `report_spend`,
+  `project_context`, the tools for [retained work](#recoverable-changesets), and the
+  [skill tools](#workflow-skills). A call of one of them still answers.
+- The `initialize` reply carries one line of instructions. The work loop and the project
+  policy are for an agent that has no session prompt.
+- When no goal of the batch is open any more, because other work resolved them, every call
+  answers `session-complete`. Only `report_feedback` still works, because it needs no batch.
+
+Sessions of a large project once spent a third of their requests on the search for a tool and
+on opening a batch that was theirs anyway.
+
+### Long replies
+
+Claude Code saves a reply of more than 50,000 characters to a file and shows the model its
+beginning. An entry of `tools/list` with
+`_meta: {"anthropic/maxResultSizeChars": 200000}` (`LONG_REPLY_CHARS`) keeps the reply of its
+tool whole. These entries carry it:
+
+- The `begin_*` tools, `done`, `load`, and `expand`, because the work needs all of their text.
+- Every tool in a [session of a build](#the-open-batch-of-a-build), because a
+  [lean session](./acp.md#lean-claude-sessions) has no tool that reads a file.
+
+### Tool hints
+
+Some agents ask a person before a call, or have a second model review it. By the
+[MCP specification](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations)
+a tool without `annotations` can destroy something and can reach the outside world. So
+`tools/list` says what a tool of Jazyk does:
+
+- `readOnlyHint: true`: it only reads.
+- `readOnlyHint: false` and `destructiveHint: false`: it writes only Jazyk's own records under
+  `.jazyk/`. They are files in Git, and [`revert`](../compiler/follow-ups.md#undo) takes a
+  graph edit back. These are the tools that a
+  [chat session allows without asking](./acp.md#permissions).
+- `openWorldHint: false`: on both kinds.
+
+Every other tool has no hints, so the agent treats it as it treats any unknown tool. It writes
+documents or files, runs something, or decides in place of a person.
+
+A hint cannot depend on the arguments of a call. So a tool that can record
+[the decision of a person](../compiler/tools.md#a-decision-no-document-states) has the hints of
+every graph write. Such a fact keeps its ratification proposal, and there the person confirms it.
+
+Codex with its automatic reviewer once had a second model judge each of 25 graph writes of one
+small session. That took a third of the session.
 
 ## Workflow skills
 
@@ -376,7 +436,8 @@ only where the agent asks for it.
 
 `tools/list` reflects the active batch. Before a claim, it retains the serving
 catalog so clients can discover its lifecycle. After `begin_goals`, it advertises
-the batch's toolset. Embedded native, ACP and browser runners refresh this list
+the batch's toolset. A [session of a build](#the-open-batch-of-a-build) has that toolset
+from the start. Embedded native, ACP and browser runners refresh this list
 before each model step. External clients can list again after a batch change.
 
 A stdio serving tells its client when the list moves:

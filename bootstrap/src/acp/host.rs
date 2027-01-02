@@ -75,6 +75,47 @@ pub struct AgentInfo {
     pub mcp_http: bool,
     pub steering: bool,
     pub input_delivery_events: bool,
+    // The agent is Claude Code, through the adapter that takes its options.
+    pub claude: bool,
+}
+
+// What a session is for, which decides what jazyk asks of its agent.
+// Mirrors docs/frontends/acp.md#lean-claude-sessions.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Purpose {
+    // A conversation with a person.
+    Chat,
+    // Work that can need the agent's own tools.
+    Worker,
+    // Work that needs jazyk's tools alone, or none.
+    Lean,
+}
+
+// What `session/new` tells the agent about the session. `env` is the one of the agent's
+// profile, whose variables keep their values.
+// Mirrors docs/frontends/acp.md#lean-claude-sessions.
+pub(super) fn session_meta(
+    purpose: Purpose,
+    claude: bool,
+    env: &[(String, String)],
+) -> serde_json::Value {
+    let told = match purpose {
+        Purpose::Chat => "chat",
+        Purpose::Worker | Purpose::Lean => "worker",
+    };
+    let mut meta = serde_json::json!({"jazyk": {"purpose": told}});
+    if claude && purpose == Purpose::Lean {
+        let own = super::config::LEAN_CLAUDE_ENV.iter();
+        let own = own.filter(|(name, _)| !env.iter().any(|(set, _)| set == name));
+        let own: std::collections::BTreeMap<&str, &str> = own.copied().collect();
+        meta["claudeCode"] = serde_json::json!({"options": {
+            "tools": [],
+            "strictMcpConfig": true,
+            "promptSuggestions": false,
+            "env": own,
+        }});
+    }
+    meta
 }
 
 // What a prompt reports while it runs: session updates, and (for Forward-policy
@@ -95,6 +136,7 @@ pub struct PromptOutcome {
     pub stop: String,
     // The idle watchdog fired and cancelled the turn.
     pub idled: bool,
+    pub used: super::turn::Used,
 }
 
 // How long a cancelled turn may take to stop before its session is closed.
@@ -106,7 +148,7 @@ enum Cmd {
         reply: std::sync::mpsc::Sender<Result<serde_json::Value, String>>,
     },
     Open {
-        conversation: bool,
+        meta: serde_json::Value,
         cwd: PathBuf,
         mcp: Vec<McpEntry>,
         policy: PermissionPolicy,
@@ -287,24 +329,9 @@ impl AcpHost {
         self.info
     }
 
-    // A session whose servings are all stdio commands.
-    pub fn new_session(
-        &self,
-        cwd: &std::path::Path,
-        mcp: Vec<McpSpec>,
-        policy: PermissionPolicy,
-    ) -> Result<SessionHandle, String> {
-        self.new_session_with(cwd, mcp.into_iter().map(McpEntry::Stdio).collect(), policy)
-    }
-
-    // A session with servings of either transport.
-    pub fn new_session_with(
-        &self,
-        cwd: &std::path::Path,
-        mcp: Vec<McpEntry>,
-        policy: PermissionPolicy,
-    ) -> Result<SessionHandle, String> {
-        self.new_session_purpose(cwd, mcp, policy, false)
+    // A session without a serving, which answers one question.
+    pub fn new_bare_session(&self, cwd: &std::path::Path) -> Result<SessionHandle, String> {
+        self.new_session(cwd, Vec::new(), PermissionPolicy::Auto, Purpose::Lean)
     }
 
     pub fn new_chat_session(
@@ -313,25 +340,22 @@ impl AcpHost {
         mcp: Vec<McpSpec>,
         policy: PermissionPolicy,
     ) -> Result<SessionHandle, String> {
-        self.new_session_purpose(
-            cwd,
-            mcp.into_iter().map(McpEntry::Stdio).collect(),
-            policy,
-            true,
-        )
+        let mcp = mcp.into_iter().map(McpEntry::Stdio).collect();
+        self.new_session(cwd, mcp, policy, Purpose::Chat)
     }
 
-    fn new_session_purpose(
+    // A session with servings of either transport.
+    pub fn new_session(
         &self,
         cwd: &std::path::Path,
         mcp: Vec<McpEntry>,
         policy: PermissionPolicy,
-        conversation: bool,
+        purpose: Purpose,
     ) -> Result<SessionHandle, String> {
         let (reply, rx) = std::sync::mpsc::channel();
         self.cmd_tx
             .unbounded_send(Cmd::Open {
-                conversation,
+                meta: session_meta(purpose, self.info.claude, &self.agent.env),
                 cwd: cwd.to_path_buf(),
                 mcp,
                 policy,
@@ -530,11 +554,11 @@ async fn main_loop(
         .await;
     match init {
         Ok(resp) => {
+            let handshake = serde_json::to_value(&resp).unwrap_or_default();
             let _ = ready_tx.send(Ok(AgentInfo {
                 mcp_http: resp.agent_capabilities.mcp_capabilities.http,
-                steering: super::steering::supported(
-                    &serde_json::to_value(&resp).unwrap_or_default(),
-                ),
+                steering: super::steering::supported(&handshake),
+                claude: handshake["agentInfo"]["name"] == super::config::CLAUDE_ADAPTER,
                 input_delivery_events: resp
                     .meta
                     .as_ref()
@@ -560,7 +584,7 @@ async fn main_loop(
                     })?;
             }
             Cmd::Open {
-                conversation,
+                meta,
                 cwd,
                 mcp,
                 policy,
@@ -568,7 +592,9 @@ async fn main_loop(
             } => {
                 let servers: Vec<McpServer> =
                     mcp.into_iter().map(McpEntry::into_protocol).collect();
-                let request = NewSessionRequest::new(&cwd).mcp_servers(servers).meta(serde_json::from_value::<agent_client_protocol::schema::v1::Meta>(serde_json::json!({"jazyk":{"purpose":if conversation {"chat"} else {"worker"}}})).ok());
+                let meta: Option<agent_client_protocol::schema::v1::Meta> =
+                    serde_json::from_value(meta).ok();
+                let request = NewSessionRequest::new(&cwd).mcp_servers(servers).meta(meta);
                 open_seq += 1;
                 let ticket = open_seq;
                 opening.lock().unwrap().push((ticket, reply.clone()));
@@ -689,6 +715,22 @@ async fn session_task(
     let mut queued: std::collections::VecDeque<SessCmd> = Default::default();
     // Where updates go between prompts; without it they wait for the next prompt.
     let mut listener: Option<OnUpdate> = None;
+    let session_id = session.session_id().to_string();
+    macro_rules! pass_on {
+        ($dispatch:expr, $on_update:expr) => {
+            handle_dispatch(HandleArgs {
+                dispatch: $dispatch,
+                on_update: $on_update,
+                cancelled: &cancelled,
+                root: &root,
+                policy,
+                pending: &pending,
+                ask_seq: &ask_seq,
+                session_id: &session_id,
+            })
+            .await?
+        };
+    }
     loop {
         let cmd = match (queued.pop_front(), &listener) {
             (Some(c), _) => Some(c),
@@ -700,19 +742,7 @@ async fn session_task(
                 };
                 match ev {
                     Ok(c) => break c,
-                    Err(Ok(SessionMessage::SessionMessage(dispatch))) => {
-                        handle_dispatch(HandleArgs {
-                            dispatch,
-                            on_update: listen,
-                            cancelled: &cancelled,
-                            root: &root,
-                            policy,
-                            pending: &pending,
-                            ask_seq: &ask_seq,
-                            session_id: &session.session_id().to_string(),
-                        })
-                        .await?;
-                    }
+                    Err(Ok(SessionMessage::SessionMessage(dispatch))) => pass_on!(dispatch, listen),
                     Err(Ok(_)) => {}
                     Err(Err(_)) => break None,
                 }
@@ -765,7 +795,17 @@ async fn session_task(
                 on_update,
                 reply,
             } => {
-                if let Err(e) = session.send_prompt(text) {
+                // An error ends the driver with the agent's own words, as it does for the
+                // library's own prompt (docs/frontends/acp.md#worker-sessions).
+                let (answer_tx, mut answer) = futures::channel::oneshot::channel();
+                let sent = session
+                    .connection()
+                    .send_request_to(Agent, super::turn::TurnRequest::new(&session_id, text))
+                    .on_receiving_result(async move |result| {
+                        let _ = answer_tx.send(result?);
+                        Ok(())
+                    });
+                if let Err(e) = sent {
                     let _ = reply.send(Err(err_s(e)));
                     continue;
                 }
@@ -775,16 +815,44 @@ async fn session_task(
                 #[allow(clippy::large_enum_variant)]
                 enum Ev {
                     Msg(Result<SessionMessage, agent_client_protocol::Error>),
+                    // None while the driver ends, and this task with it.
+                    Answer(Option<serde_json::Value>),
                     Cmd(Option<SessCmd>),
                     Tick,
                 }
                 let outcome = loop {
                     let ev = futures::select! {
                         m = session.read_update().fuse() => Ev::Msg(m),
+                        a = answer => Ev::Answer(a.ok()),
                         c = rx.next() => Ev::Cmd(c),
                         _ = FutureExt::fuse(async_io::Timer::after(idle)) => Ev::Tick,
                     };
                     match ev {
+                        Ev::Answer(None) => {}
+                        Ev::Answer(Some(answer)) => {
+                            // The updates that came before the answer.
+                            while let Some(Ok(message)) = session.read_update().now_or_never() {
+                                if let SessionMessage::SessionMessage(dispatch) = message {
+                                    pass_on!(dispatch, &on_update);
+                                }
+                            }
+                            // The turn is over: unanswered forwarded requests cancel,
+                            // per the protocol.
+                            for (_, r) in pending.lock().unwrap().drain() {
+                                let _ = r.respond(RequestPermissionResponse::new(
+                                    RequestPermissionOutcome::Cancelled,
+                                ));
+                            }
+                            let used = super::turn::Used::of(&answer);
+                            break match answer["stopReason"].as_str() {
+                                Some(stop) => Ok(PromptOutcome {
+                                    stop: stop.to_string(),
+                                    idled,
+                                    used,
+                                }),
+                                None => Err("the agent's answer names no stopReason".to_string()),
+                            };
+                        }
                         Ev::Tick => {
                             if idled {
                                 // Cancelled already and still silent: the agent is gone.
@@ -812,32 +880,8 @@ async fn session_task(
                         // Prompts and closes queue behind the running turn.
                         Ev::Cmd(Some(other)) => queued.push_back(other),
                         Ev::Msg(Err(e)) => break Err(err_s(e)),
-                        Ev::Msg(Ok(SessionMessage::StopReason(stop))) => {
-                            // The turn is over: unanswered forwarded requests cancel,
-                            // per the protocol.
-                            for (_, r) in pending.lock().unwrap().drain() {
-                                let _ = r.respond(RequestPermissionResponse::new(
-                                    RequestPermissionOutcome::Cancelled,
-                                ));
-                            }
-                            let stop = serde_json::to_value(stop)
-                                .ok()
-                                .and_then(|v| v.as_str().map(|x| x.to_string()))
-                                .unwrap_or_else(|| format!("{:?}", stop));
-                            break Ok(PromptOutcome { stop, idled });
-                        }
                         Ev::Msg(Ok(SessionMessage::SessionMessage(dispatch))) => {
-                            handle_dispatch(HandleArgs {
-                                dispatch,
-                                on_update: &on_update,
-                                cancelled: &cancelled,
-                                root: &root,
-                                policy,
-                                pending: &pending,
-                                ask_seq: &ask_seq,
-                                session_id: &session.session_id().to_string(),
-                            })
-                            .await?;
+                            pass_on!(dispatch, &on_update)
                         }
                         Ev::Msg(Ok(_)) => {}
                     }
@@ -1303,9 +1347,7 @@ for line in sys.stdin:
             // no tools in the session the reply ends the turn either way.
         ];
         let host = AcpHost::start(agent, dir.clone(), extra_env).expect("host start");
-        let session = host
-            .new_session(&dir, Vec::new(), PermissionPolicy::Auto)
-            .expect("session");
+        let session = host.new_bare_session(&dir).expect("session");
         let got: Arc<std::sync::Mutex<Vec<String>>> = Default::default();
         let sink = got.clone();
         let outcome = session

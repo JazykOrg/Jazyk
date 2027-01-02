@@ -83,6 +83,9 @@ pub enum TraceEvent {
         // The items of a selected build (docs/compiler/compilation.md#selected-builds).
         #[serde(skip_serializing_if = "Option::is_none")]
         selection: Option<serde_json::Value>,
+        // The counts are of the goals that read the documents, and the build works no others.
+        #[serde(rename = "noBacklog", skip_serializing_if = "std::ops::Not::not")]
+        no_backlog: bool,
     },
     // A selected build widened: the items added and the selection now in force
     // (`null` for the whole set).
@@ -261,18 +264,17 @@ fn render_stderr(ev: &TraceEvent) {
             kinds,
             blocked,
             selection,
+            no_backlog,
             ..
         } => {
             let per_kind: Vec<String> = kinds.iter().map(|(k, n)| format!("{} {}", n, k)).collect();
-            let mut s = format!(
-                "compile{}: {} goals",
-                if selection.is_some() {
-                    " (selection)"
-                } else {
-                    ""
-                },
-                goals
-            );
+            let part = match (selection.is_some(), no_backlog) {
+                (true, true) => " (selection, no backlog)",
+                (true, false) => " (selection)",
+                (false, true) => " (no backlog)",
+                (false, false) => "",
+            };
+            let mut s = format!("compile{part}: {goals} goals");
             if !per_kind.is_empty() {
                 s.push_str(&format!(" ({})", per_kind.join(", ")));
             }

@@ -255,13 +255,18 @@ impl Drop for SidecarGuard {
 }
 
 pub fn result_value(value: &Value) -> Value {
-    if let Some(text) = value.as_str() {
-        return serde_json::from_str(text).unwrap_or_else(|_| value.clone());
-    }
-    if let Some(text) = value["content"][0]["text"].as_str() {
-        return serde_json::from_str(text).unwrap_or_else(|_| value.clone());
-    }
-    value.clone()
+    // Codex wraps the result of an MCP call, and Claude Code passes its content alone.
+    let wrapped = value["result"]["content"].is_array();
+    let result = if wrapped { &value["result"] } else { value };
+    let blocks = result["content"].as_array().or_else(|| result.as_array());
+    let text = match blocks.map(Vec::as_slice) {
+        Some([block]) => block["text"].as_str(),
+        _ => value.as_str(),
+    };
+    text.map_or_else(
+        || value.clone(),
+        |text| serde_json::from_str(text).unwrap_or_else(|_| text.into()),
+    )
 }
 
 /// Plain activity from the structured invocation. Never invent a successful result.

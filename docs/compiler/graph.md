@@ -80,14 +80,15 @@ got there: the [graph](./model.md) under `graph/`, its decisions under
 - `generation`: bumped on every commit. See [the generation](#the-generation).
 - `verdict`: `{state, open, backlog, failed, blocked, optional}`, the last build's
   [convergence](./compilation.md#convergence) with its counts.
-- `run_costs`: map of run id → one build's own `{sessions, tokens, by_kind, by_class}`,
-  one `{sessions, tokens}` line per goal kind and per class (`compile`, `gc`), for the
-  latest builds. A build that opens while no other build runs on the set clears the
+- `run_costs`: map of run id → one build's own
+  `{sessions, unmeasured, tokens, by_kind, by_class, by_model}`, one `{sessions, tokens}` line per
+  goal kind, per class (`compile`, `gc`), and per model that an agent named, for the
+  latest builds. `unmeasured` counts the sessions whose agent reported no tokens. A build that opens while no other build runs on the set clears the
   map and adds its own entry. A build that opens beside a running build keeps the
   other entries, so builds running at once never reset each other's
   ([concurrent work](./control-plane.md#concurrent-work)). A build writes only its
   own entry, under the store lock.
-- `costs`: `{sessions, tokens, by_kind, by_class}`, the sum of `run_costs`. The cost
+- `costs`: the same fields, the sum of `run_costs`. The cost
   of every build, by goal kind and by document, is read from the [journal](#journal)
   instead ([`jazyk status --costs`](../frontends/cli.md#jazyk-status)).
 - `spent`: `{sessions, rounds, tokens}`, the budgets the builds used. A build adds its
@@ -493,6 +494,15 @@ diagnostic makes the overwrite visible to humans. Other open work touching a
 changed node receives a notice on its next reply and at `done`. Notices never
 drop staged work. Goal claims are revalidated on the current candidate graph;
 a previous resolution alone does not refuse a commit.
+
+A goal about an area answers for the area as its batch found it. Another commit can add to
+that area while the batch is open, and the session sees none of it. So the work lands, the
+goal is resolved, and it opens again with the change that the other commit made. This holds
+for the gate of a [diagram review](./goals/diagram-coverage.md#gate), for the counts of an
+[abstraction](./goals/abstract-entity.md#gate) and of a [split view](./goals/split-view.md#gate),
+and for the references that a [retrace](./goals/retrace.md#gate) looks for. A build of two
+sessions once refused a finished diagram because the other session had added two entities to
+its area.
 
 ### A document that changes while a batch is open
 
@@ -922,10 +932,13 @@ opened_goals:
 rounds: 6
 tokens: 9800
 cachedTokens: 6100
+model: claude-opus-5-5
 ```
 
 `mutations` is how a node finds the commits that created and changed it, and how a goal
-finds its cause: both lookups read entries newest first and stop at the first hit.
+finds its cause: both lookups read entries newest first and stop at the first hit. An
+update that left its node as it was carries `unchanged: true`, e.g. one that quotes the
+sentence the requirement already has.
 
 A changeset that [rebased](#commit-conflicts) onto commits it did not stage against
 carries `rebased_from`: the generation it loaded.
@@ -940,7 +953,9 @@ The entry kinds:
   `checks` or `settle-diagnostics` entry between them takes no share, so the parts sum
   to the spend). `cachedTokens` is the part of the input the endpoint served from its
   prompt cache, when it reported one ([budgets](./sessions.md#budgets)): stamped and
-  split the same way, absent when the endpoint reported none. A session an
+  split the same way, absent when the endpoint reported none. `model` names the model that did
+  the work, when the agent says so
+  ([what a session used](../frontends/acp.md#what-a-session-used)). A session an
   external agent drove ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp))
   spends tokens the harness never sees, so its entry carries no `tokens` at all rather
   than claiming zero: reading `tokens: 0` on every session, a person would price a build
@@ -1227,7 +1242,8 @@ previous nodes stay under `local/undo/` for [`revert`](./follow-ups.md#undo). So
 [follow-up](./follow-ups.md) list sizes: `FOLLOW_UPS_IN_REPLY` is 8 and
 `FOLLOW_UPS_PER_PAGE` is 20. `UNREAD_IN_REPLY` is 10, the sections left to
 [compile](./trace.md#compiling-the-change) that a reply names. `BOARD_CHARS` is 100000, the
-characters of the goals a whole board lists. `OPENED_IN_REPLY` is 5, the opened goals a `done`
+characters of the goals a whole board lists. `LONG_REPLY_CHARS` is 200000, the characters up to
+which Claude Code shows [a long reply](../frontends/mcp.md#long-replies) whole. `OPENED_IN_REPLY` is 5, the opened goals a `done`
 reply names one by one ([compilation over MCP](../frontends/mcp.md#compilation-over-mcp)).
 A [small batch](../frontends/mcp.md#a-small-batch) holds at most
 `SMALL_BATCH_SENTENCES` (40) new sentences, `SMALL_BATCH_SECTIONS` (12) sections, and

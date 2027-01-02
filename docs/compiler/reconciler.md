@@ -1027,11 +1027,16 @@ again from the same findings.
 
 The build says once why it stopped: in the trace with the number of goals that stay open,
 in its report (`stoppedEarly`), and in the [printed verdict](../frontends/cli.md#jazyk-compile).
-E.g.: `stopped early: the session limit of 1 (--sessions) ran out; 812 goals stay open`. It
-writes no record per goal. In a large project the boards of stopped builds
-once left 48,000 parked entries, 55 MB that every command read and wrote again. An entry
-that an earlier version left for such a stop says nothing about its goal, so a load drops
-it.
+E.g.: `stopped early: the session limit of 1 (--sessions) ran out; 812 goals stay open`.
+When every section is read and only the [backlog](./compilation.md#convergence) is left, both say
+so, because such a build is converged: `812 goals stay open, all of them backlog`. A
+build that only ran out of its `--sessions` count says `outOfSessions: true` in its report,
+and its command has [an exit code of its own](../frontends/cli.md#jazyk-compile).
+
+A build that stops early writes no record per goal. In a large project the boards of stopped
+builds once left 48,000 parked entries, 55 MB that every command read and wrote again. An
+entry that an earlier version left for such a stop says nothing about its goal, so a load
+drops it.
 
 ## Flip detection
 

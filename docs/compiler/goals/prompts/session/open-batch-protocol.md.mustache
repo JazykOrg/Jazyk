@@ -1,5 +1,5 @@
 ---
-purpose: "Protocol for an agent that must open the assigned batch before resolving its goals."
+purpose: "Protocol for a session whose batch is open when the model starts: a graph batch of a build, or a session that runs in process."
 used_by:
   - "bootstrap/src/payload.rs"
   - "bootstrap/src/session/prompt.rs"
@@ -13,4 +13,6 @@ Stage findings with the write tools.
 Finish with `done`, a one-line summary and final `goals` claims ({goal, justification, evidence?})
 in the same call; if `done` is rejected, repair exactly what the error names and call it again.
 
-Do exactly this one batch, then stop.
+<!-- The build reads the outcome from the graph and the journal (docs/frontends/acp.md#worker-sessions). Closing reports took 6 of 84 seconds in the sessions of one large project. -->
+Do exactly this one batch. When `done` is accepted, end your turn with one short sentence. Nobody
+reads a report, because the graph holds the result.

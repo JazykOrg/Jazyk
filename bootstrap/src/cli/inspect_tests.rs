@@ -24,12 +24,12 @@ fn status_without_a_set_is_one_line_per_set() {
     ]});
     assert_eq!(
         render_sets_overview(&summary),
-        "Documents: clean, generation 32, verdict converged; 31 on request (`jazyk release generate`), 2 for a person\n\
-         Orders: dirty, generation 4, verdict in-progress; 1 ready, 2 waiting, 1 parked, 4 failed\n  \
+        "Documents: clean, local generation 32, verdict converged; 31 on request (`jazyk release generate`), 2 for a person\n\
+         Orders: dirty, local generation 4, verdict in-progress; 1 ready, 2 waiting, 1 parked, 4 failed\n  \
          warning: No files match x/**\n\
          Notes: not compiled (optional: `jazyk compile` starts model sessions); 12 to compile, 2 on request (`jazyk release generate`)\n\
          Cloned: holds a graph, no build here yet; 3 ready\n\
-         Empty: clean, generation 1, verdict converged\n"
+         Empty: clean, local generation 1, verdict converged\n"
     );
     assert!(render_sets_overview(&serde_json::json!({"sets": []})).contains("jazyk sets add"));
 }
@@ -123,6 +123,9 @@ fn preview_names_the_boards_own_batch() {
         .find(|l| l.starts_with("PROTOCOL"))
         .expect("a protocol line");
     assert!(proto.contains(&batch.id), "{}", proto);
+    // The batch of a build is open when its session starts.
+    assert!(proto.contains("already open"), "{}", proto);
+    assert!(!text.contains("begin_goals"), "{}", text);
     assert!(
         !proto.contains(&format!("b{}-0", store.status.generation)),
         "{}",
@@ -171,6 +174,39 @@ fn status_says_what_to_do_next() {
     assert!(text.starts_with("store: version"), "{}", text);
     assert!(text.contains("\nnext: "), "{}", text);
     assert!(text.contains("shape: "), "{}", text);
+    crate::vfs::remove_dir_all(proj.root).ok();
+}
+
+// A session whose agent reports no tokens is counted apart and never priced at nothing.
+// Mirrors docs/frontends/cli.md#jazyk-status.
+#[test]
+fn the_cost_line_counts_unmeasured_sessions_apart() {
+    use serde_json::json;
+    let (proj, out) = temp_project("cost-line");
+    let mut report = status_report(&proj, &out);
+    let mut line = |cost: serde_json::Value| {
+        report["cost"] = cost;
+        let text = render_status(&report);
+        let mut lines = text.lines();
+        let line = lines.find(|line| line.starts_with("cost: "));
+        line.unwrap().to_string()
+    };
+    let top = json!({"kind": "reconcile-section", "share": 78});
+    assert_eq!(
+        line(
+            json!({"sessions": 41, "unmeasured": 2, "tokens": 310_000, "top": top,
+            "model": "claude-opus-5-5"})
+        ),
+        "cost: 41 sessions (2 unmeasured), 310k tokens (78% reconcile-section), claude-opus-5-5"
+    );
+    assert_eq!(
+        line(json!({"sessions": 3, "unmeasured": 3, "tokens": 0})),
+        "cost: 3 sessions (3 unmeasured), tokens unknown"
+    );
+    assert_eq!(
+        line(json!({"sessions": 1, "tokens": 900})),
+        "cost: 1 session, 900 tokens"
+    );
     crate::vfs::remove_dir_all(proj.root).ok();
 }
 

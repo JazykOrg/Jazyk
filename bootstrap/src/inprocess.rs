@@ -124,6 +124,7 @@ impl SessionRunner for InProcessRunner {
             rounds,
             tokens,
             cached: 0,
+            model: None,
             failed: Some(msg.clone()),
             resolved: Vec::new(),
             stopped: crate::session_recovery::is_interruption(&msg).then_some(msg.clone()),
@@ -270,6 +271,7 @@ impl SessionRunner for InProcessRunner {
                 rounds,
                 tokens,
                 cached,
+                model: None,
                 failed: None,
                 resolved,
                 stopped: Some(reason),
@@ -321,6 +323,7 @@ impl SessionRunner for InProcessRunner {
             rounds,
             tokens,
             cached,
+            model: None,
             failed: if trace.is_cancelled() {
                 None
             } else if batch.is_ledger() {

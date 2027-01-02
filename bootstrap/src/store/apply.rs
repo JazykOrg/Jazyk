@@ -3227,6 +3227,7 @@ impl Store {
             }
         }
         let (field_changes, overwrites) = self.audit_fields(&before_fields, commit);
+        super::rebase::mark_unchanged(&mut mutations, &field_changes);
         self.overwrite_diagnostics(&overwrites, generation);
         let mut entry = self.journal_entry(&build, commit, mutations);
         entry.work_id = commit.work_id.clone();

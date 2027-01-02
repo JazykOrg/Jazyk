@@ -44,19 +44,26 @@ fn reload(store: &mut Store, out: &Path, proj: &Project) {
 
 #[cfg_attr(not(target_arch = "wasm32"), maybe_async::must_be_sync)]
 pub async fn compile(proj: &Project, llm: &Llm, out: &Path, trace: &Trace) -> BuildReport {
-    compile_with(proj, llm, out, trace, None).await
+    compile_with(proj, llm, out, trace, Bounds::default()).await
 }
 
-// `max_sessions` is the `--sessions` count: at most that many sessions, then an
-// honest incomplete, so a project advances one batch at a time.
-// Mirrors docs/frontends/cli.md#jazyk-compile.
+// What its command allows a build. Mirrors docs/frontends/cli.md#jazyk-compile.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Bounds {
+    // `--sessions`: at most that many, then an honest incomplete, so a project advances one
+    // batch at a time.
+    pub sessions: Option<usize>,
+    // `--no-backlog`: only the goals that read the documents.
+    pub no_backlog: bool,
+}
+
 #[cfg_attr(not(target_arch = "wasm32"), maybe_async::must_be_sync)]
 pub async fn compile_with(
     proj: &Project,
     llm: &Llm,
     out: &Path,
     trace: &Trace,
-    max_sessions: Option<usize>,
+    bounds: Bounds,
 ) -> BuildReport {
     let refused = |e: String| {
         trace.line("build", &format!("build refused: {}", e));
@@ -99,7 +106,7 @@ pub async fn compile_with(
             Ok(r) => Box::new(r),
             Err(e) => return refused(e),
         };
-    compile_under(proj, out, trace, max_sessions, runner.as_ref(), _build).await
+    compile_under(proj, out, trace, bounds, runner.as_ref(), _build).await
 }
 
 // A build with its lease held and its runner chosen: the rest of `compile_with`, and
@@ -109,15 +116,16 @@ pub(crate) async fn compile_under(
     proj: &Project,
     out: &Path,
     trace: &Trace,
-    max_sessions: Option<usize>,
+    bounds: Bounds,
     runner: &dyn crate::runner::SessionRunner,
     _build: crate::control::BuildGuard,
 ) -> BuildReport {
     runner.set_build_token(Some(_build.token().to_owned()));
     trace.line("build", &format!("agent: {}", runner.agent_name()));
+    let began = crate::verify::now_iso();
 
     let command_key = continuation::key(out);
-    let saved = match Continuation::load(&command_key, max_sessions) {
+    let saved = match Continuation::load(&command_key, bounds.sessions) {
         Ok(saved) => saved,
         Err(reason) => return suspended_build(reason, 0, 0, 0, 0),
     };
@@ -143,6 +151,7 @@ pub(crate) async fn compile_under(
     // (docs/compiler/jazyk-folder.md#gitattributes).
     crate::document_sets::register_merge_driver(&proj.root);
     let mut store = Store::open_for_build(out);
+    let found = store.status.generation;
     if !resuming {
         // The build's own cost entry opens empty; it clears the latest builds' entries
         // only when no other build runs on the set (docs/compiler/graph.md#storage-layout).
@@ -175,6 +184,7 @@ pub(crate) async fn compile_under(
         write_status_traced(&mut store, "build roots", trace);
         sweep(&mut store, trace);
     }
+    trace.line("build", &graph_line(&store, found));
     // A typed command is an approval (docs/compiler/control-plane.md#modes-and-releases):
     // record the compile release so manual mode gates nothing this run asked for.
     crate::control::release(proj, out, Some("compile"));
@@ -187,7 +197,7 @@ pub(crate) async fn compile_under(
         proj,
         out,
         trace,
-        max_sessions,
+        bounds,
         runner,
         &mut store,
         &parsed,
@@ -220,11 +230,13 @@ pub(crate) async fn compile_under(
     report.sessions = run.sessions;
     report.applied = run.applied;
     report.stopped_early = run.stopped_early;
+    report.out_of_sessions = run.out_of_sessions;
+    report.feedback = crate::feedback::of_batches(out, &run.batches, &began);
     if !trace.is_cancelled() {
         let asked = asked_so_far(&control, &store, proj, out);
         report.later = left_to_the_next(&store, proj, &asked, trace);
     }
-    if let Some(mut state) = match Continuation::load(&command_key, max_sessions) {
+    if let Some(mut state) = match Continuation::load(&command_key, bounds.sessions) {
         Ok(state) => state,
         Err(reason) => {
             return suspended_build(
@@ -326,6 +338,10 @@ pub(crate) struct SessionsRun {
     pub costs: Costs,
     pub parked: Vec<ParkedGoal>,
     pub stopped_early: Option<String>,
+    // The `--sessions` count is why, and no failing endpoint.
+    pub out_of_sessions: bool,
+    // The ids of the batches it opened.
+    pub batches: BTreeSet<String>,
     pub suspend_reason: Option<String>,
 }
 
@@ -449,13 +465,13 @@ pub(super) struct Work {
 }
 
 // What every step of the session loop reads: the project, the set, the trace, the
-// control plane, the `--sessions` count, and the part of the board it works.
+// control plane, what its command allows, and the part of the board it works.
 pub(super) struct Loop<'a> {
     pub proj: &'a Project,
     pub out: &'a Path,
     pub trace: &'a Trace,
     pub control: &'a Control,
-    pub max_sessions: Option<usize>,
+    pub bounds: Bounds,
     pub work: &'a Work,
 }
 
@@ -466,22 +482,29 @@ impl Loop<'_> {
         let mut board = Board::derive(store, self.proj, &control);
         // Text saved since the start is the next build's.
         // Mirrors docs/compiler/compilation.md#a-build.
-        let only = self.work.only.as_ref();
-        if only.is_some() || !board.unasked.is_empty() {
-            let works = |id: &&String| {
-                !board.unasked.contains(*id) && only.is_none_or(|only| only.contains(*id))
+        if self.is_partial() || !board.unasked.is_empty() {
+            let only = self.work.only.as_ref();
+            let works = |g: &&Goal| {
+                !board.unasked.contains(&g.id)
+                    && only.is_none_or(|only| only.contains(&g.id))
+                    && (!self.bounds.no_backlog || goals::is_extraction(&g.kind))
             };
-            let ids = board.goals.iter().map(|g| &g.id);
-            let works: BTreeSet<String> = ids.filter(works).cloned().collect();
+            let works = board.goals.iter().filter(works);
+            let works: BTreeSet<String> = works.map(|g| g.id.clone()).collect();
             board.focus(&works, store, self.proj);
         }
         board
     }
 
+    // Whether its command or its caller leaves goals of the board aside.
+    fn is_partial(&self) -> bool {
+        self.work.only.is_some() || self.bounds.no_backlog
+    }
+
     // The session cap: the `--sessions` count, or the build cap over the goals derived
     // so far. Mirrors docs/compiler/sessions.md#budgets.
     fn cap(&self, t: &Tally) -> usize {
-        self.max_sessions.unwrap_or(
+        self.bounds.sessions.unwrap_or(
             crate::limits::BUILD_SESSION_FACTOR * t.derived_ids.len()
                 + crate::limits::BUILD_SESSION_FLOOR,
         )
@@ -575,18 +598,21 @@ impl Loop<'_> {
         let cap = self.cap(t);
         let reason = if t.dead_endpoint >= crate::limits::ENDPOINT_BREAKER {
             format!("the endpoint answers only errors ({})", t.endpoint_error)
-        } else if self.max_sessions.is_some() {
+        } else if self.bounds.sessions.is_some() {
             format!("the session limit of {} (--sessions) ran out", cap)
         } else {
             format!("the build cap of {} sessions ran out", cap)
         };
-        let left = board.selected_open_goals();
-        let left = (left.iter())
-            .filter(|g| !t.parked_ids.contains(&g.id))
-            .count();
+        let mut left = board.selected_open_goals();
+        left.retain(|g| !t.parked_ids.contains(&g.id));
+        let backlog = match left.iter().any(|g| goals::is_extraction(&g.kind)) {
+            true => "",
+            false => ", all of them backlog",
+        };
+        let left = left.len();
         self.trace.line(
             "build",
-            &format!("stopped early: {reason}; {left} goals stay open"),
+            &format!("stopped early: {reason}; {left} goals stay open{backlog}"),
         );
         t.stopped_early = Some(reason);
     }
@@ -677,6 +703,10 @@ impl Loop<'_> {
         t.applied += report.applied;
         t.costs
             .charge(&active.run.kind(), &active.run.class(), report.tokens);
+        t.costs.unmeasured += u64::from(report.unmeasured());
+        if let Some(model) = &report.model {
+            t.costs.charge_model(model, report.tokens);
+        }
         // Count consecutive failures that spent nothing: an endpoint answering
         // only errors, not sessions worth retrying. Any success or any spend
         // resets the streak. Mirrors docs/compiler/reconciler.md#escalation.
@@ -709,6 +739,7 @@ impl Loop<'_> {
             crate::store::read_generation(out),
             report.tokens,
             report.cached,
+            report.model.as_deref(),
             own_entries.then_some(batch_goals.as_slice()),
         );
         reload(store, out, proj);
@@ -980,7 +1011,10 @@ pub(crate) async fn run_sessions(
         proj,
         out,
         trace,
-        max_sessions,
+        Bounds {
+            sessions: max_sessions,
+            ..Default::default()
+        },
         runner,
         store,
         parsed,
@@ -998,7 +1032,7 @@ pub(crate) async fn run_sessions_recorded(
     proj: &Project,
     out: &Path,
     trace: &Trace,
-    max_sessions: Option<usize>,
+    bounds: Bounds,
     runner: &dyn crate::runner::SessionRunner,
     store: &mut Store,
     _parsed: &ParsedDocs,
@@ -1018,7 +1052,7 @@ pub(crate) async fn run_sessions_recorded(
         out,
         trace,
         control,
-        max_sessions,
+        bounds,
         work: &work,
     };
     run_loop(&lp, runner, store, record).await
@@ -1045,7 +1079,7 @@ pub(super) async fn run_loop(
     store: &mut Store,
     mut record: Option<&mut crate::control::RunRecord>,
 ) -> SessionsRun {
-    let (proj, out, trace, max_sessions) = (lp.proj, lp.out, lp.trace, lp.max_sessions);
+    let (proj, out, trace, max_sessions) = (lp.proj, lp.out, lp.trace, lp.bounds.sessions);
     let command_key = lp.work.key.clone();
     let mut saved = match Continuation::load(&command_key, max_sessions) {
         Ok(saved) => saved.unwrap_or_else(|| Continuation::fresh(max_sessions)),
@@ -1096,13 +1130,14 @@ pub(super) async fn run_loop(
     trace.event(TraceEvent::Board {
         label: "build".into(),
         goals: board.selected_open_goals().len(),
-        kinds: if selection.is_some() || lp.work.only.is_some() {
+        kinds: if selection.is_some() || lp.is_partial() {
             selected_kinds_line(&board)
         } else {
             kinds_line(&board)
         },
         blocked: board.counts().blocked,
         selection: selection.as_ref().map(|items| json!(items)),
+        no_backlog: lp.bounds.no_backlog,
     });
     let mut t = Tally::take(&mut saved);
     t.derived_ids.extend(
@@ -1240,7 +1275,11 @@ pub(super) async fn run_loop(
         applied: t.applied,
         costs: t.costs,
         parked: t.parked,
+        out_of_sessions: t.stopped_early.is_some()
+            && max_sessions.is_some()
+            && t.dead_endpoint < crate::limits::ENDPOINT_BREAKER,
         stopped_early: t.stopped_early,
+        batches: t.opened.into_keys().collect(),
         suspend_reason,
     }
 }

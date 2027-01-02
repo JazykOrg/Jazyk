@@ -1019,3 +1019,48 @@ fn gated_texts_name_only_visible_tools() {
     }
     assert!(problems.is_empty(), "{}", problems.join("\n"));
 }
+
+// An agent can compile its own change without a question about each graph write.
+// Mirrors docs/frontends/mcp.md#tool-hints.
+#[test]
+fn tools_say_whether_they_only_read_or_keep_to_jazyks_records() {
+    let dir = bare_dir("tool-hints");
+    let all = BridgeFlags {
+        all_tools: true,
+        ..Default::default()
+    };
+    let server = chat_serving(&dir, all);
+    let list = server.handle("tools/list", &json!({})).unwrap();
+    let hints = |name: &str| {
+        let tools = list["tools"].as_array().unwrap();
+        let tool = tools.iter().find(|tool| tool["name"] == name);
+        tool.unwrap_or_else(|| panic!("{name} is not listed"))["annotations"].clone()
+    };
+    for tool in ["search", "trace", "read_section", "open_work"] {
+        let read = json!({"readOnlyHint": true, "openWorldHint": false});
+        assert_eq!(hints(tool), read, "{tool}");
+    }
+    let writes = json!({"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false});
+    for tool in [
+        "sync",
+        "begin_goals",
+        "upsert_requirement",
+        "upsert_view",
+        "delete_entity",
+        "edit_graph",
+        "done",
+    ] {
+        assert_eq!(hints(tool), writes, "{tool}");
+    }
+    // These write documents, answer for a person, run something, or start model sessions.
+    for tool in [
+        "write_document",
+        "edit_fact",
+        "answer_diagnostic",
+        "run_tests",
+        "compile_document_sets",
+    ] {
+        assert!(hints(tool).is_null(), "{tool}");
+    }
+    crate::vfs::remove_dir_all(&dir).ok();
+}

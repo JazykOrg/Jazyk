@@ -148,60 +148,28 @@ refuses unknown options with exit `2`, the `via` lists agree, the chat serving
 carries `retract_decree` and `bump_limit`, and `docsgen.md` states the entity header
 and the report files as rendered.
 
-## Pair judgment volume (2026-09-05)
+## Comparison of statements (2027-01-02)
 
-On `example-saas` at 30% coverage the board held 479 goals, 358 of them
-`rejudge-pair`, against 144 requirements and 36 entities; the pairwise judgments
-dominate a corpus by an order of magnitude over ingest. Measured under Claude Code:
-a pair session settles four pairs (org) to eight (f2) in six to twenty calls with
-nothing loaded, so the batch is far under the budget. First lever, landed: a pair batch
-packs its locality to the context budget (four to eight pairs on the org snapshot;
-the org relaunch settles eight to twenty goals per batch). Measured after it on
-example-saas at 98 percent coverage: 418 requirements, 1336 pairs over 384
-requirements; each created requirement picks its best six, but a broad statement is
-picked by many (one sits in 40 pairs, another in 37; 150 requirements sit in more
-than six). Second lever, landed: the degree cap
-([pairs](./compiler/reconciler.md#pairs)), `pairs-per-requirement` at 8, pinned
-pairs first and the rest by score, the waiting pairs standing on their records
-(`detail.judged` on the created and revised records, the record cleared at the
-sweep when no candidate remains). Measured on the same snapshot with no LLM call
-(`jazyk status`, generation 29): the board holds 880 open pairs where it held 1336,
-456 wait under the cap and none is lost, the top requirement's open degree is 8
-where it was 40 (`req:collaboration-2`: 8 open, 32 waiting), 74 requirements sit at
-the cap and none above it, 381 requirements hold an open pair where 384 did. Third,
-landed: `settle_pairs`, a batch-level verdict list so one claim settles a batch's
-pairs, one entry per goal under the single calls' gates
-([goal tools](./compiler/tools.md#goal-tools)); measured under Claude Code on the
-saas snapshot, a six-pair batch went from one claim per pair to one `settle_pairs`
-call plus `done`. Fourth, landed (2027-01-01): a pair scores by how much of the lighter
-statement the two share, rare words first, where a count of shared words decided before,
-and a requirement picks its best three. Measured on two finished extractions with no LLM
-call. This project's own graph (3618 requirements) goes from 13272 pairs to 1488, 613 of
-them mandatory, and 98 of its 124 merges still pair where 108 did. A large doc-first
-project (13167 requirements) goes from 56463 to 19791, 12703 of them mandatory. One
-session of this project settled a median of 46 pairs. Next: measure the optional pairs
-below 50 under a model, and drop them when they keep finding nothing.
+A [review](./compiler/goals/review-entity.md#what-a-review-reads) reads the statements of its
+entity as one list and finds the contradictions and repetitions in it. Every candidate pair was
+a goal of its own before, scored and ranked, and a large project had 20,000 of them. A goal for
+a [pair](./compiler/reconciler.md#pairs) is left only where a finding ties two statements that
+nobody has judged. The measurements are in `bootstrap/VALIDATION.md`.
 
-### Pair progress and exact settlement (2026-11-30)
+Left open:
 
-The Compile slice saved 156 consistent verdicts in eight decision-only
-checkpoints through g46 (`d54b324db`), writing exactly 156 decision shards.
-Seven prose and statement corrections at g47 through g54 expired 98 verdicts,
-all incident to the revised statement IDs. The next board showed 136 ready pair
-reviews and 17 entity reviews. At g55 through g62, 134 outcomes landed. Three
-statement revisions at g63 through g65 expired 53 incident verdicts. The 96
-pairs ready at g65 shared no IDs with the immediately preceding 134 outcomes.
-After all 17 entity reviews landed at g66 through g68, eight requirements gained
-membership references. Those changes opened 28 pairs, all incident to the eight
-requirements, with their statement text unchanged.
+- [ ] One reading of a long list finds about two thirds of the contradictions that several
+  readings find together. A second one with the list in another order found most of the rest.
+  Decide after some live builds whether it pays, and for which entities.
+- [ ] Two statements that share no entity are never compared. A missing reference hides a
+  conflict, so the hint about unreferenced statements carries more weight than it says.
+- [ ] How well a small local model reads such a list is not measured. The list may have to be
+  shorter for it.
+- [ ] `jazyk benchmark` under the native runtime with the case
+  [review-statements](./benchmark/cases/review-statements.md).
 
-- Add a compact, generation-consistent progress view with ready, cap-deferred,
-  unresolved, and retained verdict counts. In checkpoint deltas, identify
-  first-seen pairs, cap promotions, membership-driven openings, and pairs
-  reopened because a prior verdict's endpoint statement changed. Include the
-  pair ID and affected endpoint for an opening or invalidation. Count expired verdicts separately because an expired pair may
-  fall outside the current frontier. Reuse the existing ranked plan and
-  decision validation so reporting preserves eligibility and queue order.
+### Exact settlement (2026-11-30)
+
 - Make the existing one-or-two-sentence justification limit visible when a
   reviewer drafts proposals. The `settle_pairs` input schema already states it.
   In one 20-pair submission, 14 accepted verdicts stayed staged and six
@@ -210,7 +178,7 @@ requirements, with their statement text unchanged.
   atomically on one overlong justification and kept earlier staged definitions.
   Provide cheap read-only claim validation or exact entry errors under the
   existing gate, without changing checkpoint atomicity.
-- Measure exact preview reuse separately. At g55 through g57, preview took about
+- Measure exact preview reuse separately. In one run, preview took about
   8.6 seconds, admission 8.8 seconds, settlement 0.34 seconds, and commit 18
   seconds per batch. Reuse preview evidence when the snapshot still matches.
   Preserve fresh per-ID admission checks and commit replay.
@@ -320,7 +288,7 @@ section batch packed by section size instead of a flat estimate (a short section
 little; a batch should hold ten of them); scopes gated like names (a scope the
 documents never name as a bounded context is refused, and a case variant of an
 existing scope folds into it; the run minted `Benchmark` beside `benchmark` and
-`Jazyk` beside `public`); the `pairs-per-entity` limit from the pair volume entry.
+`Jazyk` beside `public`).
 
 ## Field report: a doc-first project (2026-11-22)
 
@@ -331,12 +299,8 @@ reproduced here:
 - Judgment volume blocks generation. After extraction the board held 634 mandatory
   goals: 535 `rejudge-pair`, 182 `declare-edges`, 49 `review-entity`, 49
   `derive-criteria`, 31 `diagram-coverage`. Generate goals wait behind every one
-  ("compile goal(s) open in the cone"). Rows of one table on a shared entity pair
-  with each other (about 40 pairs from one networks table). Candidate levers: the
-  `pairs-per-entity` limit from [pair judgment volume](#pair-judgment-volume-2026-09-05),
-  a similarity floor on pair candidates instead of a shared entity alone, and sibling
-  rows of one table or list left to `review-entity` by default. `settle_pairs` already
-  settles a batch in one call; the report does not say whether the session used it.
+  ("compile goal(s) open in the cone"). The pairs are gone since
+  ([comparison of statements](#comparison-of-statements-2027-01-02)).
 - Oversized tool replies. `begin_goals` on a pair batch returned 151k characters and
   `goals` 155k, past the client's tool output limit, so the agent could not read its
   own batch contract. Each `reconcile-section` batch also repeated about 8k characters
@@ -397,8 +361,6 @@ one compile from generation 72 to 96 on 0.2.2+203.g3f718b9, store version 7, abo
   "awaiting release" reasons stayed until the next derivation after `release_work`.
 - `jazyk status` listed 31k unclaimed files, Android build output among them; the
   default source glob should honour `.gitignore`.
-- `report_diagnostic` edit options refuse an empty `edit.new_text`, so a proposed
-  deletion cannot be expressed.
 - Doc churn outruns compilation. With many agents editing and compilation released
   rarely, hundreds of sections waited. Asked for: cheap incremental per-document
   reconciliation, independent document batches in parallel, and a short "N sections
@@ -573,9 +535,8 @@ What got in the way, and is repaired:
 - Waiting. Jazyk's own tools took 21 of 24 agent hours. On a copy, opening a batch went from
   86 seconds to 8, a staged write from 3 seconds to under 0.1, and `done` from 314 seconds
   to 14.
-- [Pairs](./compiler/reconciler.md#pairs). Two shared words were enough for a comparison. The
-  project went from 56,463 candidates to 19,791. This one went from 13,272 to 1,488, and
-  still finds 98 of its 124 merges.
+- Pairs. Two shared words were enough for a comparison, which made 56,463 of them. A review
+  reads [one list](./compiler/goals/review-entity.md#what-a-review-reads) instead.
 - Gates that refused good work, for about 200 rounds: a changed line that a statement covers,
   a long justification, a statement deleted in the same batch, and an entity named in the
   heading.
@@ -607,8 +568,6 @@ Left open:
 - [ ] The opening of a compile serving stands just under its inline limit. A longer contract
   or skill turns the skills into pointers, which costs a round. A new hint there has to take
   the place of another one.
-- [ ] One of three candidate pairs of that project is loose, and so optional. Measure with a
-  model what these pairs find before they go.
 - [ ] Nothing says how much room abandoned work takes. Four batches of earlier versions held
   1.4 GB, because their records repeat the whole store.
 
@@ -664,8 +623,8 @@ concrete is now a verdict the evidence names, checked against the staged work
   against the verdicts.
 - Advisory, judgment only: `derive-criteria`'s observer rule (a criterion uses the
   product, never inspects a contract or a specification: a lexical refusal would hit a
-  sales contract or a slide deck's page), `review-entity`'s same-document duplicate
-  delete (the pair's own `rejudge-pair` goal carries it), `reconcile-section`'s
+  sales contract or a slide deck's page), `review-entity`'s comparison of the statements
+  (no gate knows of a conflict that was overlooked), `reconcile-section`'s
   extraction duties (attributes, transitions, the page subject), and the placement and
   split judgments of `curate-view`, `split-view`, and `abstract-entity`.
 
@@ -690,9 +649,8 @@ finding verified in code before a change. What landed, all docs-first with tests
   numeric suffixes; headings follow CommonMark spacing
   ([parsing](./compiler/parsing.md)).
 - Cost. Derived indices are built once per derivation
-  ([derived data](./compiler/graph.md#derived-data)); journal reads are bounded and the
-  pair scorer's inputs are computed once per pass ([journal](./compiler/graph.md#journal),
-  [pairs](./compiler/reconciler.md#pairs)); the local API keeps disk work off the async
+  ([derived data](./compiler/graph.md#derived-data)); journal reads are bounded
+  ([journal](./compiler/graph.md#journal)); the local API keeps disk work off the async
   runtime, coalesces board derivations, and bounds the jobs it holds
   ([jobs](./frontends/gui.md#jobs)).
 - Panic boundaries around GUI jobs, embedded agent turns, and proxy commands.
@@ -703,8 +661,5 @@ Left open, each an owner decision or a measurement:
   row of `bootstrap/VALIDATION.md` still reads "no result". Every change above is
   verified by unit tests and synthetic stores, not by a converging build of the
   dogfood.
-- Pair judgment volume ([pair judgment volume](#pair-judgment-volume-2026-09-05)): the
-  derivation is cheap now, the sessions are not; the degree cap and locality batching
-  want measuring on `example-saas`.
 - The fixed cost of a round ([NEXT](#next)): measure cached input through LocalRouter
   before cutting any payload.

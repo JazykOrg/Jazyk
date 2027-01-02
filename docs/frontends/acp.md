@@ -214,7 +214,7 @@ rules it obeys:
   created against exactly one agent.
 - A GC goal whose cone settles joins the running session only when its executor is
   the session's agent. Otherwise it waits for its own session, which the scheduler
-  creates as the next burst.
+  creates later.
 - Chat sessions, answer sessions, and follow sessions use the `[acp]` agent. The
   overrides apply to goal work only.
 - Per-kind and per-class token costs land in `build.yaml` (`costs.by_kind`,
@@ -456,7 +456,8 @@ The automated path. For each goal batch the runner:
    committed, and the watchdog did not fire, the runner sends one follow-up prompt in
    the same session ("the goals are not resolved; continue with tool calls, finish
    with `done`"). It names the goals that are still open. A goal that the session resolved
-   and that opened again is the next session's. The journal says what the session resolved, so
+   and that opened again is the next session's. So is an optional goal that the commit of the
+   session left open. The journal says what the session resolved, so
    the runner derives the board only for a goal that is missing there. The agent stays generic;
    the client owns the reminder. One reminder per batch; a second prose ending is a failed session.
 4. Consumes the update stream and translates it into
@@ -556,7 +557,7 @@ chat form of the [edit paths](../compiler/compilation.md#edit-paths):
   ([chat tools](../compiler/tools.md#chat-tools)). A requirement with multiple sources needs
   a `section` (`doc#section`). Give the exact `quote` when that section has several sources.
   Other locations stay attached. The commit updates the stored document hash. Downstream goals
-  (`rejudge-pair`, `bind`) derive from the graph change.
+  (`review-entity`, `bind`) derive from the graph change.
 - `add_requirement({doc, section, after_quote?, text, statement, entities})`:
   inserts `text` into the section (after the located `after_quote`, or at the
   section's end) and creates the requirement with `text` as its quote, one changeset.

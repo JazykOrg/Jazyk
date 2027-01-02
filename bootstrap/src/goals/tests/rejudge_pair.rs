@@ -1,11 +1,8 @@
 use super::*;
 
-// ---- the pair degree cap ----
-
-// One broad statement picked by twelve created requirements. Every partner shares the
-// Gateway entity and two content tokens with the hub, and none with the other partners, so
-// the hub is each partner's sole neighbor: twelve pairs on one requirement. Eleven partners
-// add one word of their own, so they score the same. The hub says all of `req:p12`.
+// One broad statement of a gateway and twelve others. An older version left a finding
+// between the broad one and each of the others, and nobody has judged them. The reviews of
+// the gateway are done.
 pub(crate) const HUB_WORDS: [&str; 12] = [
     "drops expired tokens",
     "logs refusals daily",
@@ -40,21 +37,120 @@ pub(crate) fn fanned_store() -> Store {
         req("The gateway rejects expired tokens, logs each refusal, alerts operators, counts failures, throttles clients, audits sessions, blocks replays, signs receipts, rotates keys, caches verdicts, purges stale entries, and reports metrics."),
     );
     for (i, w) in HUB_WORDS.iter().enumerate() {
-        let id = format!("req:p{:02}", i + 1);
+        let partner = format!("req:p{:02}", i + 1);
         let statement = format!("The gateway {}.", w);
-        s.graph.requirements.insert(id.clone(), req(&statement));
-        let mut batch = store::RecordBatch::new(5);
-        batch.push(0, store::CHANGE_REQ_CREATED, &id, "section", Value::Null);
-        for r in batch.records() {
-            s.status.record_change(r.clone());
-        }
+        s.graph
+            .requirements
+            .insert(partner.clone(), req(&statement));
+        let id = format!("diag:contradiction-{:02}", i + 1);
+        s.graph
+            .diagnostics
+            .insert(id, found(&["req:hub", &partner]));
     }
+    s.take_as_reviewed();
     s.status.generation = 5;
     s
 }
 
+fn found(subjects: &[&str]) -> Diagnostic {
+    serde_json::from_value(json!({
+        "rule": "contradiction", "severity": "error", "lifecycle": "open",
+        "subjects": subjects, "message": "They cannot all hold."}))
+    .unwrap()
+}
+
 fn pair_id(p: &str) -> String {
     goal_id("rejudge-pair", &pair_target("req:hub", p))
+}
+
+fn derived(s: &Store) -> Vec<Goal> {
+    RejudgePair.derive_goals(s, &gen_settings())
+}
+
+fn goal_on(s: &Store, partner: &str) -> Goal {
+    let mut goals = derived(s).into_iter();
+    goals.find(|g| g.id == pair_id(partner)).unwrap()
+}
+
+fn record(s: &mut Store, generation: u64, kind: &str, subject: &str) {
+    let mut batch = store::RecordBatch::new(generation);
+    batch.push(0, kind, subject, "quote", Value::Null);
+    for r in batch.records() {
+        s.status.record_change(r.clone());
+    }
+}
+
+// Every pair that an open finding ties is a goal until somebody judged it.
+// Mirrors docs/compiler/goals/rejudge-pair.md#created-when.
+#[test]
+fn a_finding_that_nobody_judged_asks_for_its_pair() {
+    let mut s = fanned_store();
+    let goals = derived(&s);
+    assert_eq!(goals.len(), HUB_WORDS.len());
+    let goal = goal_on(&s, "req:p01");
+    assert!(goal.mandatory);
+    assert_eq!(
+        goal.change,
+        json!({"findings": ["diag:contradiction-01"], "changed": [],
+            "shared": {"entity": "ent:gw"}})
+    );
+    // Nobody knows which commit left the finding.
+    assert_eq!(goal.cause, None);
+    s.out = std::env::temp_dir().join(format!("jazyk-tied-{}", crate::sys::process_id()));
+    crate::vfs::remove_dir_all(&s.out).ok();
+    let mut commit = store::Commit::session(vec![pair_id("req:p01")], 1, None);
+    commit.resolved.push(Resolved {
+        goal: pair_id("req:p01"),
+        justification: "Rejecting a token is not dropping it.".into(),
+        evidence: json!({"verdict": "contradiction"}),
+    });
+    s.apply(vec![], &commit);
+    let goals = derived(&s);
+    assert_eq!(goals.len(), HUB_WORDS.len() - 1);
+    assert!(goals.iter().all(|g| g.id != pair_id("req:p01")));
+    crate::vfs::remove_dir_all(&s.out).ok();
+}
+
+// The review of an entity judges the findings on it, so a pair beside it would ask twice.
+// Mirrors docs/compiler/goals/rejudge-pair.md#created-when.
+#[test]
+fn a_pair_waits_for_no_review_of_its_entity() {
+    let mut s = fanned_store();
+    record(&mut s, 6, store::CHANGE_REQ_REVISED, "req:p01");
+    record(&mut s, 6, store::CHANGE_ENTITY, "ent:gw");
+    assert!(derived(&s).is_empty());
+    s.status.changes.retain(|c| c.kind != store::CHANGE_ENTITY);
+    // The goal names the side that changed, and its commit as the cause.
+    let goal = goal_on(&s, "req:p01");
+    assert_eq!(goal.change["changed"], json!(["req:p01"]));
+    assert_eq!(goal.cause.as_ref().map(|c| c.generation), Some(6));
+    let why = "tied by diag:contradiction-01; req:p01 changed in g6; shares ent:gw";
+    assert_eq!(goal.hints[0], why);
+    assert_eq!(goal_on(&s, "req:p02").change["changed"], json!([]));
+}
+
+// A statement whose counterpart was deleted keeps the finding until somebody settles it.
+// Mirrors docs/compiler/goals/rejudge-pair.md#created-when.
+#[test]
+fn the_survivor_of_a_finding_is_judged_alone() {
+    let mut s = fanned_store();
+    s.graph.requirements.remove("req:p01");
+    s.graph.redirects.insert("req:p01".into(), String::new());
+    let mut batch = store::RecordBatch::new(6);
+    let detail = json!({"deleted": ["req:p01"], "diagnostic": "diag:contradiction-01"});
+    batch.push(0, store::CHANGE_NODE_DELETED, "req:hub", "subjects", detail);
+    for r in batch.records() {
+        s.status.record_change(r.clone());
+    }
+    let goal = goal_on(&s, "req:p01");
+    assert!(goal.mandatory);
+    assert_eq!(goal.change["survivor"], "req:hub");
+    assert_eq!(goal.change["deleted"], json!(["req:p01"]));
+    assert!(goal.hints.contains(&"load req:hub".to_string()));
+    // A settled finding asks nothing.
+    let finding = s.graph.diagnostics.get_mut("diag:contradiction-01");
+    finding.unwrap().lifecycle = "resolved".into();
+    assert!(derived(&s).iter().all(|g| g.id != pair_id("req:p01")));
 }
 
 // A pair names the open question about the text one of its sides is quoted from, and only
@@ -81,8 +177,7 @@ fn a_pair_names_the_open_question_about_its_text() {
         s.graph.diagnostics.insert(id.into(), question(subject));
     }
     let asked = |partner: &str| -> Vec<String> {
-        let plan = pair_plan(&s);
-        let goal = plan.open.iter().find(|g| g.id == pair_id(partner)).unwrap();
+        let goal = goal_on(&s, partner);
         let named = goal.hints.iter().filter(|h| h.contains("question"));
         named.cloned().collect()
     };
@@ -98,17 +193,8 @@ fn a_pair_names_the_open_question_about_its_text() {
 #[test]
 fn a_pair_says_what_a_finding_on_it_means_for_the_verdict() {
     let mut s = fanned_store();
-    let found = |subjects: &[&str]| -> Diagnostic {
-        serde_json::from_value(json!({
-            "rule": "contradiction", "severity": "error", "lifecycle": "open",
-            "subjects": subjects, "message": "They cannot all hold."}))
-        .unwrap()
-    };
     let said = |s: &Store| -> String {
-        let plan = pair_plan(s);
-        let goal = (plan.open.iter())
-            .find(|g| g.id == pair_id("req:p12"))
-            .unwrap();
+        let goal = goal_on(s, "req:p12");
         let mut said = goal
             .hints
             .iter()
@@ -116,6 +202,7 @@ fn a_pair_says_what_a_finding_on_it_means_for_the_verdict() {
         said.next().unwrap().clone()
     };
     let findings = &mut s.graph.diagnostics;
+    findings.clear();
     findings.insert(
         "diag:contradiction-1".into(),
         found(&["req:hub", "req:p12", "req:p01"]),
@@ -136,140 +223,7 @@ fn a_pair_says_what_a_finding_on_it_means_for_the_verdict() {
     );
 }
 
-// (a) Twelve partners open eight and wait four: the best score first, then by
-// target; the hub's open degree is the cap; the hints carry the score and the
-// waiting count per side. Mirrors docs/compiler/reconciler.md#pairs.
-#[test]
-fn a_requirement_picked_by_twelve_opens_eight_and_waits_four() {
-    let s = fanned_store();
-    let plan = pair_plan(&s);
-    let open: Vec<&str> = plan.open.iter().map(|g| g.id.as_str()).collect();
-    assert_eq!(open.len(), limits::PAIRS_PER_REQUIREMENT_CAP, "{:?}", open);
-    assert_eq!(
-        plan.waiting.len(),
-        4,
-        "{:?}",
-        plan.waiting.keys().collect::<Vec<_>>()
-    );
-    // The closest pair opens ahead of the others whatever its id says.
-    assert!(open.contains(&pair_id("req:p12").as_str()), "{:?}", open);
-    for p in ["req:p01", "req:p07"] {
-        assert!(open.contains(&pair_id(p).as_str()), "{:?}", open);
-    }
-    for p in ["req:p08", "req:p09", "req:p10", "req:p11"] {
-        let w = plan
-            .waiting
-            .get(&pair_id(p))
-            .unwrap_or_else(|| panic!("{} waits", p));
-        assert_eq!(w.score, 64);
-        assert_eq!(w.full, vec!["req:hub".to_string()]);
-        assert_eq!(w.cause.generation, 5);
-    }
-    let degree = plan
-        .open
-        .iter()
-        .filter(|g| pair_members(&g.target).is_some_and(|(a, b)| a == "req:hub" || b == "req:hub"))
-        .count();
-    assert_eq!(degree, limits::PAIRS_PER_REQUIREMENT_CAP);
-    let g = plan
-        .open
-        .iter()
-        .find(|g| g.id == pair_id("req:p01"))
-        .unwrap();
-    assert!(
-        g.hints
-            .iter()
-            .any(|h| h == "score 64; req:hub: 4 pair(s) waiting, req:p01: none waiting"),
-        "{:?}",
-        g.hints
-    );
-    let g12 = plan
-        .open
-        .iter()
-        .find(|g| g.id == pair_id("req:p12"))
-        .unwrap();
-    assert!(
-        g12.hints.iter().any(|h| h.starts_with("score 100;")),
-        "{:?}",
-        g12.hints
-    );
-    // The board lists the waiting pairs and explains one; none of them is a goal.
-    let b = crate::board::Board::derive(
-        &s,
-        &crate::board::tests::project_for(&s),
-        &crate::board::tests::control_auto(),
-    );
-    assert_eq!(b.waiting.len(), 4);
-    assert!(b.goal(&pair_id("req:p08")).is_none());
-    assert!(b.waiting_pair("req:hub~req:p08").is_some());
-    let text = b
-        .explain(&s, &pair_id("req:p08"))
-        .expect("explains a waiting pair");
-    assert!(text.contains("waiting under the cap"), "{}", text);
-    assert!(text.contains("req:hub hold(s) 8 open pairs"), "{}", text);
-    assert!(b.summary_line().contains("4 pair(s) waiting under the cap"));
-}
-
-// A close pair is mandatory and a looser one optional, unless a finding ties it. The looser
-// one neither counts for the verdict nor holds a restructuring, and its batch comes last.
-// Mirrors docs/compiler/reconciler.md#pairs.
-#[test]
-fn a_looser_pair_is_optional_and_holds_nothing() {
-    let mut s = Store::default();
-    for (id, name) in [("ent:till", "Till"), ("ent:drawer", "Drawer")] {
-        let named = Entity {
-            name: name.into(),
-            ..Default::default()
-        };
-        s.graph.entities.insert(id.into(), named);
-    }
-    let both = ["ent:till", "ent:drawer"];
-    for (id, statement) in [
-        ("req:a", "Refunds close within seven days."),
-        ("req:b", "Refunds close within nine days."),
-        ("req:c", "Cashiers count coins nightly."),
-        ("req:d", "Coins roll nightly into paper sleeves."),
-    ] {
-        let named = match id {
-            "req:a" | "req:b" => &both[..1],
-            _ => &both[1..],
-        };
-        s.graph.requirements.insert(
-            id.into(),
-            Requirement {
-                statement: statement.into(),
-                entities: named.iter().map(|e| e.to_string()).collect(),
-                ..Default::default()
-            },
-        );
-        let mut batch = store::RecordBatch::new(5);
-        batch.push(0, store::CHANGE_REQ_CREATED, id, "section", Value::Null);
-        for r in batch.records() {
-            s.status.record_change(r.clone());
-        }
-    }
-    s.status.generation = 5;
-    let (close, loose) = ("g:rejudge-pair:req:a~req:b", "g:rejudge-pair:req:c~req:d");
-    let board = |s: &Store| {
-        let project = crate::board::tests::project_for(s);
-        crate::board::Board::derive(s, &project, &crate::board::tests::control_auto())
-    };
-    let b = board(&s);
-    let mandatory = |b: &crate::board::Board, id: &str| b.goal(id).map(|g| g.mandatory);
-    assert_eq!(mandatory(&b, close), Some(true));
-    assert_eq!(mandatory(&b, loose), Some(false));
-    let pairs = b.batches.iter().filter(|b| b.goals[0].contains("pair"));
-    let pairs: Vec<_> = pairs.map(|b| b.goals.join(" ")).collect();
-    assert_eq!(pairs, [close, loose]);
-    // A finding on the looser pair makes its judgment due.
-    let found = json!({"rule": "contradiction", "severity": "error", "lifecycle": "open",
-        "subjects": ["req:c", "req:d"], "message": "Both cannot hold."});
-    let found: Diagnostic = serde_json::from_value(found).unwrap();
-    s.graph.diagnostics.insert("diag:c-1".into(), found);
-    assert_eq!(mandatory(&board(&s), loose), Some(true));
-}
-
-// A pair that an older build parked leaves the board once it is no candidate any more.
+// A pair that an older build parked leaves the board once no finding ties it any more.
 // Mirrors docs/compiler/reconciler.md#parked-and-failed.
 #[test]
 fn a_parked_pair_leaves_with_its_finding() {
@@ -297,146 +251,4 @@ fn a_parked_pair_leaves_with_its_finding() {
     let held = b.goal(&pair_id("req:p11")).map(|g| g.state.clone());
     assert!(matches!(held, Some(GoalState::Parked)), "{held:?}");
     assert!(b.goal(&pair_id("req:gone")).is_none());
-}
-
-// (c) A pinned pair opens even when its side is saturated: an open contradiction
-// ties the hub to req:p11, which would otherwise wait, and the slot it takes
-// sends req:p07 to waiting instead. Mirrors docs/compiler/reconciler.md#pairs.
-#[test]
-fn a_pinned_pair_opens_on_a_saturated_side() {
-    let mut s = fanned_store();
-    s.graph.diagnostics.insert(
-        "diag:contradiction-1".into(),
-        Diagnostic {
-            goal: None,
-            rule: "contradiction".into(),
-            severity: "error".into(),
-            subjects: vec!["req:hub".into(), "req:p11".into()],
-            message: "cannot both hold".into(),
-            reasoning: None,
-            lifecycle: "open".into(),
-            triage: None,
-            prompt: None,
-            answer: None,
-            created: None,
-            updated: None,
-        },
-    );
-    let plan = pair_plan(&s);
-    let open: Vec<&str> = plan.open.iter().map(|g| g.id.as_str()).collect();
-    assert!(open.contains(&pair_id("req:p11").as_str()), "{:?}", open);
-    assert!(open.contains(&pair_id("req:p12").as_str()), "{:?}", open);
-    assert_eq!(open.len(), limits::PAIRS_PER_REQUIREMENT_CAP, "{:?}", open);
-    assert!(plan.waiting.contains_key(&pair_id("req:p07")));
-    assert!(!plan.waiting.contains_key(&pair_id("req:p11")));
-    // A failed pair is pinned too and holds no slot: failing req:p08's pair
-    // keeps it on the board without costing req:p07 its slot back.
-    s.status.failed.push(FailedGoal {
-        goal: plan
-            .open
-            .iter()
-            .find(|g| g.id == pair_id("req:p01"))
-            .cloned()
-            .map(|mut g| {
-                g.id = pair_id("req:p08");
-                g.target = pair_target("req:hub", "req:p08");
-                g
-            })
-            .unwrap(),
-        reason: "undecidable".into(),
-    });
-    let plan = pair_plan(&s);
-    let open: Vec<&str> = plan.open.iter().map(|g| g.id.as_str()).collect();
-    assert!(open.contains(&pair_id("req:p08").as_str()), "{:?}", open);
-    assert_eq!(
-        open.len(),
-        limits::PAIRS_PER_REQUIREMENT_CAP + 1,
-        "{:?}",
-        open
-    );
-    assert!(
-        plan.waiting.contains_key(&pair_id("req:p07")),
-        "{:?}",
-        plan.waiting.keys()
-    );
-}
-
-// (e) A judged partner derives no pair from the record that lists it; a new
-// record on the same requirement starts with an empty `judged`, so the pair
-// derives again with the new cause. Mirrors docs/compiler/graph.md#change-records.
-#[test]
-fn a_re_revised_requirement_starts_with_an_empty_judged_list() {
-    let mut s = fanned_store();
-    for c in s
-        .status
-        .changes
-        .iter_mut()
-        .filter(|c| c.subject == "req:p01")
-    {
-        c.add_judged("req:hub");
-        c.add_judged("req:hub");
-        assert_eq!(c.judged(), vec!["req:hub".to_string()]);
-    }
-    let plan = pair_plan(&s);
-    assert!(plan.open.iter().all(|g| g.id != pair_id("req:p01")));
-    assert!(!plan.waiting.contains_key(&pair_id("req:p01")));
-    // The slot freed opens the next pair by score and target.
-    assert!(plan.open.iter().any(|g| g.id == pair_id("req:p08")));
-    // Revised again: the new record supersedes nothing of the created kind but
-    // carries an empty list, and the pair derives from it with the new cause.
-    let mut batch = store::RecordBatch::new(6);
-    batch.push(
-        0,
-        store::CHANGE_REQ_REVISED,
-        "req:p01",
-        "fields",
-        Value::Null,
-    );
-    for r in batch.records() {
-        s.status.record_change(r.clone());
-    }
-    let revised = s
-        .status
-        .changes
-        .iter()
-        .find(|c| c.kind == store::CHANGE_REQ_REVISED && c.subject == "req:p01")
-        .unwrap();
-    assert!(revised.judged().is_empty());
-    let plan = pair_plan(&s);
-    let g = plan
-        .open
-        .iter()
-        .find(|g| g.id == pair_id("req:p01"))
-        .expect("the pair derives again");
-    assert_eq!(g.cause.as_ref().map(|c| c.generation), Some(6));
-    assert_eq!(g.change["revised"], "req:p01");
-    // A second revision supersedes the first record; its list is empty again.
-    for c in s
-        .status
-        .changes
-        .iter_mut()
-        .filter(|c| c.subject == "req:p01")
-    {
-        c.add_judged("req:hub");
-    }
-    let mut batch = store::RecordBatch::new(7);
-    batch.push(
-        0,
-        store::CHANGE_REQ_REVISED,
-        "req:p01",
-        "fields",
-        Value::Null,
-    );
-    for r in batch.records() {
-        s.status.record_change(r.clone());
-    }
-    let revised: Vec<&ChangeRecord> = s
-        .status
-        .changes
-        .iter()
-        .filter(|c| c.kind == store::CHANGE_REQ_REVISED && c.subject == "req:p01")
-        .collect();
-    assert_eq!(revised.len(), 1);
-    assert_eq!(revised[0].generation, 7);
-    assert!(revised[0].judged().is_empty());
 }

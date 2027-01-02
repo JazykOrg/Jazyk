@@ -40,7 +40,9 @@ Consider unloading: ent:customer (not referenced in 6 rounds, no open goal touch
 In the session prompt the status block is followed by the rendered items themselves,
 the text `load` would return for each, so the initially loaded set is read, not only
 listed. The set holds items of three depths: a node loaded in full, a stub (one line), and a
-section body. Each item carries the handles at its frontier, the things that could be
+section body. A batch of [entity reviews](./goals/review-entity.md#what-the-model-sees)
+holds a card per entity instead, and the list of their statements. The list is the work
+itself, so it counts beside the budget. Each item carries the handles at its frontier, the things that could be
 loaded next with a size estimate. The [skills](./sessions.md#skills) rendered this
 session show in the same total, but never trigger the load refusal: the high-water
 mark is measured over the loaded items alone, since a batch with two skills active

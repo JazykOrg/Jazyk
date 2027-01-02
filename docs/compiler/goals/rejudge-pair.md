@@ -1,18 +1,17 @@
 # The rejudge-pair goal
 
-`rejudge-pair` judges one pair of requirements: one that was created or revised,
-against one neighbor the reconciler picked because it overlaps it. The session owes
-exactly one verdict: duplicate (merge obligations and union their sources), contradiction (file
-`contradiction`, with a [prompt](../model/diagnostic.md#prompts) when the repair is
-enumerable), or consistent (no action, stated in the justification). It also settles an
-open pair diagnostic whose condition lapsed or whose other subject died. Focused
-pairwise judgment is deliberate: a model answers "can these two both hold?" far more
-reliably than "is this entity coherent?". The reach is lexical by design, and the
-[`review-entity`](./review-entity.md) goal is the net for conflicts a pair cannot
-reach.
+`rejudge-pair` judges two requirements that an open finding ties, when nobody has judged
+them as they are now. The session owes exactly one verdict: duplicate (merge the two and
+union their sources), contradiction (the finding stands, or a new one says what conflicts
+now), or consistent (the finding lapsed and is resolved). A finding whose other subject
+died is settled the same way.
 
-- Class: compile. Mandatory for a close pair, optional for a looser one
-  ([pairs](../reconciler.md#pairs)). Readiness tier 2.
+Most findings never need this goal. [`review-entity`](./review-entity.md) reads every new
+or changed statement beside the others on its entities. It finds the conflicts and the
+repetitions, and it settles the findings on the statements it reads. This goal is for the
+findings that no review will read ([pairs](../reconciler.md#pairs)).
+
+- Class: compile. Mandatory. Readiness tier 2.
 - Unit: one pair. Goal id `g:rejudge-pair:req:a~req:b`, the smaller id first, e.g.
   `g:rejudge-pair:req:orders-6~req:payment-9`.
 - Skill: [`judgment`](../skills/judgment.md).
@@ -20,49 +19,34 @@ reach.
 ## Created when
 
 Work is computed, never stored ([what needs building](../graph.md#what-needs-building)).
-Three findings derive the goal ([pairs](../reconciler.md#pairs)):
+Two findings derive the goal:
 
-- A candidate pair with no current judgment. For every requirement the reconciler
-  computes the neighbor set deterministically: requirements sharing an entity with it,
-  compared by their content tokens (statement tokens minus stop words and the shared
-  entities' own name tokens, reduced to crude stems). A neighbor says about two fifths
-  of the same, by the weight of the tokens, and the requirement picks its closest
-  three. A neighbor pair derives a goal when no
-  [`pairs/` decision](../jazyk-folder.md#graphdecisionskindidyaml) holds statement hashes
-  that match both statements now: never judged, or either side changed in substance
-  (normalized text, not punctuation) since. The finding is a `requirement-revised`
-  [change record](../graph.md#change-records), computed per derivation.
-- Sticky pairs: an open `contradiction` or `duplicate-requirement` diagnostic ties two
-  requirements. When either side is created or revised, the other is a neighbor
-  whatever the token overlap says, so editing one side of a known pair always re-judges
-  the other.
-- A surviving subject of an open pair diagnostic whose other subject is gone
-  (`node-deleted`). The goal shows the dead subject marked `(deleted)`; the
-  session resolves the diagnostic when the finding died with the requirement, or
-  refiles it against the surviving statements. A diagnostic left with no existing
-  subject at all is settled by the store at commit (`settle-diagnostics`,
-  [journal](../graph.md#journal)); no goal derives for it.
+- An open `contradiction` or `duplicate-requirement` diagnostic ties two requirements, and
+  no [`pairs/` decision](../jazyk-folder.md#graphdecisionskindidyaml) holds both statements
+  as they are now. A diagnostic ties the first requirement it names, by id, to each other
+  one.
+- A requirement survived the deletion of the other subject of such a diagnostic
+  (`node-deleted`). The goal shows the dead subject marked `(deleted)`. The session resolves
+  the diagnostic when the finding died with the requirement, or refiles it against the
+  surviving statements. A diagnostic left with no existing subject at all is settled by the
+  store at commit (`settle-diagnostics`, [journal](../graph.md#journal)).
 
-A requirement with no neighbor, no sticky partner, and no open diagnostic naming it
-derives no pair goal. Two requirements that are each other's neighbors are one goal:
-judging A against B is judging B against A. Resolving the goal writes the pair's
-decision, `graph/decisions/pairs/<a~b>.yaml`, with both statement hashes, and the next
-derivation finds nothing to judge until a side changes again. A requirement takes part in
-at most `pairs-per-requirement` (8) open pairs at once: pinned pairs (sticky, a dead
-diagnostic subject, parked in this build) open first, the rest by score, and a pair
-whose side is full waits, no goal until a slot frees; a waiting pair writes no decision
-([pairs](../reconciler.md#pairs)).
+No goal derives while a review is due on an entity of a living side. That review lists the
+finding and settles it. So an edit of one side of a known conflict opens one review, and no
+pair beside it.
+
+These judge a pair and write its decision, with the statement hashes of both sides:
+
+- A verdict on this goal.
+- Filing the finding, in a session or in a conversation. Whoever files it has read both
+  statements.
+- A [review](./review-entity.md#gate) that lets the finding stand.
+- A [consolidation](./consolidate-requirements.md) that found the two distinct.
+
+A statement that another commit changed since the session opened does not count as judged. A
+diagnostic that a person or an older version left without a decision gives the goal once.
 
 E.g.:
-
-```yaml
-- kind: requirement-revised
-  subject: req:orders-6
-  via: quote
-  detail: {fields: [statement, quote]}
-```
-
-derives, for each neighbor:
 
 ```yaml
 g:rejudge-pair:req:orders-6~req:payment-9:
@@ -71,42 +55,39 @@ g:rejudge-pair:req:orders-6~req:payment-9:
   mandatory: true
   target: req:orders-6~req:payment-9
   unit: pair
-  change: {revised: req:orders-6, fields: [statement, quote],
-           shared: {entity: ent:order, tokens: [hold, expire]}}
-  cause: {generation: 413, mutation: 2, via: entities}
+  change: {findings: [diag:contradiction-3], changed: [req:orders-6],
+           shared: {entity: ent:order}}
+  cause: {generation: 413, mutation: 2, via: quote}
   state: open
 ```
 
-`change` is the goal's identity across re-derivations: a pair judged consistent in one
-build derives again only when a side changes in substance again, because only then do
-the decision's hashes stop matching.
+`changed` names the sides that a local commit has written since they were last read. The
+cause is the earliest of those commits, and a finding without one has no cause.
 
 ```yaml
 # Jazyk decision: two requirements judged against each other. Written by jazyk.
 # yaml-language-server: $schema=https://jazyk.org/schemas/pair.json
 id: req:orders-6~req:payment-9
-verdict: consistent
+verdict: diagnosed
 statements:
   req:orders-6: 9f2c41aa07b3d118
   req:payment-9: 41d0e7c2b9aa6f30
 ```
 
-A verdict that files or keeps a diagnostic writes the decision with `verdict:
-diagnosed`: the diagnostic carries the finding, and the pair is not asked again while
-both statements hold.
+The verdict is `diagnosed` when the finding stands, `consistent` when the two agree, and
+`distinct` after a consolidation. The hash ignores case and punctuation. A decision goes
+when a side changes in substance. It also goes when no open finding ties the pair any more,
+except for `distinct`, which [consolidation](./consolidate-requirements.md) asks again. Older
+versions of Jazyk kept a decision for every pair they compared. Those go with the first
+commit.
 
 ## Readiness
 
 - Tier 2: ready when the sections both sides come from are extracted
   ([sources of a goal](../reconciler.md#sources-of-a-goal)). A statement still being
   extracted is not worth judging. Unfinished work elsewhere in the set holds no pair.
-- Pairs batch by closeness, the closest first ([batching](../reconciler.md#batching)). They
-  go before the `review-entity` goals of the same age, so
-  the entity review sees the pairs' verdicts. A requirement loaded once serves all
-  its pairs of the batch.
-- A statement the session repairs before judging (`update_requirement` on a drifted
-  `statement`) changes its statement hash, so the pair derives again with the new cause ([bubbling](../reconciler.md#bubbling)). The second judgment
-  stages nothing, and the cascade ends there: that is the fixed point.
+- Pairs that share a requirement or an entity batch together
+  ([batching](../reconciler.md#batching)).
 
 ## Gate
 
@@ -133,11 +114,11 @@ refuses a false one naming the rule:
   - A [`question`](../trace.md#questions-in-sync) about one side, or about the section it
     is quoted from. A person is already asked. A compile once filed a conflict that the
     coding agent had asked about, and the person got both.
-- `consistent`: an open `contradiction` or `duplicate-requirement` diagnostic on the
-  pair, if one exists, is resolved in this session (`pair-diagnostic-open`). A
-  consistent verdict on a sticky pair is a claim that the old finding lapsed, and the
-  diagnostic must say so. A diagnostic that names a third statement does not say which of them
-  conflict, so `consistent` is accepted beside it.
+- `consistent`: the open `contradiction` or `duplicate-requirement` diagnostic on the
+  pair is resolved in this session (`pair-diagnostic-open`). A consistent verdict is a
+  claim that the finding lapsed, and the diagnostic must say so. A diagnostic that names a
+  third statement does not say which of them conflict, so `consistent` is accepted beside
+  it.
 - A pair with a subject marked `(deleted)`: the diagnostic naming it is resolved in this
   session, refiled or not (`dead-subject`).
 - The justification is present. Brevity is the contract's demand and the journal
@@ -146,8 +127,8 @@ refuses a false one naming the rule:
 `done` runs the same gate over every goal in the batch and the per-mutation gates on
 what was staged ([validation gates](../graph.md#validation-gates)): `report_diagnostic`
 subjects exist, a prompt's `old_text` locates in the section it names, a
-`delete_requirement` carries a reason. Staging nothing is the common correct outcome:
-every pair consistent, one `mark_goal_done` each, `done` with a one-line summary.
+`delete_requirement` carries a reason. Staging nothing is a correct outcome when the
+finding stands.
 
 A batch of pairs settles in one call: `settle_pairs({verdicts: [{goal, verdict,
 justification, ...}]})` takes one entry per goal (`consistent`, `duplicate`,
@@ -174,40 +155,36 @@ Qualifying changes in evidence can reopen the pair under
 
 Computed by the harness and rendered under the goal block:
 
-- Why the pair exists: `revised req:orders-6 (statement, quote); shares ent:order and
-  tokens hold, expire`, or `sticky: diag:contradiction-3`, or
-  `req:payment-9 (deleted in g413: duplicate); diag:contradiction-3 names it`.
-- The pair's [score](../reconciler.md#pairs) and, per
-  side, how many of its pairs wait under the cap: `score 64; req:orders-6: 3 pair(s)
-  waiting, req:payment-9: none waiting`.
+- Why the pair exists: `tied by diag:contradiction-3; req:orders-6 changed in g413; shares
+  ent:order`, or `req:payment-9 (deleted in g413); diag:contradiction-3 names it`.
 - Whether the two quote the same document: merge duplicates regardless of source document.
-- The open diagnostics naming either side, with `(deleted)` on dead subjects.
-- What a finding on the pair means for the verdict: it carries `contradiction` or
-  `duplicate`, and `consistent` is wrong while it stands. When every such finding names a
-  third statement too, `consistent` is right if the conflict is with that one.
+- The open diagnostics naming either side, and whether each is on the pair or on one side.
 - The open questions about a section that either side is quoted from, and that
   `carried_by` may name one.
-- `load req:<id>` when a side is not in the loaded set in full.
-- `skill judgment`, and the tool per verdict: duplicate, `merge_requirements`;
-  contradiction, `report_diagnostic` `contradiction` with a prompt; consistent,
-  `mark_goal_done` alone.
+- `load req:<id>` for both sides.
+- `skill judgment`, and what each verdict does to the finding. `contradiction` lets a
+  standing contradiction stand, `duplicate` resolves the finding with the merge, and
+  `consistent` is wrong while it stands. When every such finding names a third statement
+  too, `consistent` is right if the conflict is with that one.
 
 ## What the model sees
 
 The session prompt is [assembled](../sessions.md#the-prompt) like every session's: the
 agent contract, the active skills, the project block, the goals block, the loaded set.
 The goal block carries the contract paragraph from
-[`prompts/goals/rejudge-pair.md`](./prompts/goals/rejudge-pair.md): ground the verdict in the
-quotes as much as the statements, repairing a drifted statement first; decide exactly
-one verdict. Merge equivalent requirements while retaining their sources, regardless
-of which documents they quote. A shared topic is insufficient evidence of equivalence.
-contradiction means the two cannot both hold, filed with severity `error` when no
-reading lets both hold and `warning` otherwise, with one `edit` option per side when
-the repair is enumerable; consistent means both can hold and state different facts;
-different behavior for one subject contradicts, it does not duplicate; resolve a lapsed
-diagnostic and refile one naming a dead subject; when in doubt keep both and file;
-several verdicts go in one `settle_pairs` call. Then the change in one line, the gate
-in one line, and the hints.
+[`prompts/goals/rejudge-pair.md`](./prompts/goals/rejudge-pair.md):
+
+- Ground the verdict in the quotes as much as in the statements, and repair a drifted
+  statement first.
+- Decide exactly one verdict. A shared topic is insufficient evidence of equivalence.
+  Different behavior for one subject contradicts, it does not duplicate.
+- Merge equivalent requirements and retain their sources, whatever documents they quote.
+- File a contradiction with severity `error` when no reading lets both hold and `warning`
+  otherwise, with one `edit` option per side when the repair is enumerable.
+- Resolve a lapsed diagnostic and refile one that names a dead subject.
+- When in doubt keep both and file. Several verdicts go in one `settle_pairs` call.
+
+Then the change in one line, the gate in one line, and the hints.
 
 The `judgment` skill is active from the first round: the three verdicts, the review
 asymmetry, prompts, findings, severity, verdict quality
@@ -216,13 +193,12 @@ asymmetry, prompts, findings, severity, verdict quality
 The initially loaded set for the batch holds:
 
 - Both requirements in full: `statement`, quote, section, entities, edges, transition,
-  `confidence` and `reasoning`; the changed side marked with the fields that
-  changed.
+  `confidence` and `reasoning`.
 - The shared entity as a stub (name, one definition line, stereotype, edge count).
 - The open diagnostics naming either requirement, each with its rule, severity,
   message, and subjects, `(deleted)` where a subject is gone.
-- The other pairs of the batch share what is loaded: a requirement loaded once
-  serves all its pairs there.
+
+A requirement loaded once serves all its pairs of the batch.
 
 E.g.:
 
@@ -230,12 +206,12 @@ E.g.:
 ## Goals
 - [g:rejudge-pair:req:orders-6~req:payment-9] mandatory
   [contract paragraph]
-  Change: req:orders-6 revised in g413 (statement, quote); shares ent:order, tokens hold, expire.
-  Gate: a verdict in evidence (duplicate, contradiction, consistent), carried by a mutation or diagnostic.
-  Hints: same document: no; no open diagnostic on the pair; skill judgment
+  Change: findings: diag:contradiction-3; changed: req:orders-6; shared: ent:order (g413 via quote)
+  Gate: a verdict for the pair in evidence; for an acting verdict, the mutation or diagnostic that carried it
+  Hints: tied by diag:contradiction-3; same document: false; skill judgment
 
-## Loaded (4.2k of 24k chars)
-- req:orders-6    full (revised: statement, quote)   docs/orders.md#/orders/holds
+## Loaded (4.2k of 96k chars)
+- req:orders-6    full   docs/orders.md#/orders/holds
 - req:payment-9   full   docs/payment.md#/payment/holds
 - ent:order       stub (definition only)   [7 requirements loadable: h:ent:order:requirements]
 skills: judgment (active); extraction, flow-views, structural-views, abstraction, conformance (load_skill)
@@ -259,7 +235,8 @@ The `rejudge-pair` toolset ([toolsets](../tools.md#toolsets)):
   the goal done; `duplicate` merges the pair, returns the survivor ID, and marks
   the goal done;
   `contradiction` files `contradiction` with the entry's `severity`, `message`, and
-  `prompt` and marks, or, when an open `contradiction` already names both sides,
+  `prompt`, resolves a `duplicate-requirement` that names only the two, and marks, or,
+  when an open `contradiction` already names both sides,
   lets that one carry the verdict with no second filing and no `severity` or
   `message` required (the hint names it); an entry may also name `carried_by`, an
   open contradiction on one side that states the same conflict (one threshold against
@@ -289,13 +266,13 @@ Pair sessions can add supported entity aliases. Coverage belongs to extraction.
 The error asymmetry governs every verdict: a wrong delete destroys information, a missed duplicate only
 leaves a finding for the next build. A contradiction or duplicate found against a
 statement the batch did not pair is filed with `report_diagnostic` all the same,
-provided the evidence is in quotes the session has read; the diagnostic makes the pair
-sticky, and the next change on either side re-judges it.
+provided the evidence is in quotes the session has read.
 
 ## Duplicate consolidation
 
 A `duplicate` verdict calls `merge_requirements`. Union all sources and reconcile
 criteria, edges and transitions. Keep one immutable id and redirect the
-loser. Cross-document repetition supplies another location on the same obligation.
+loser. Cross-document repetition supplies another location on the same obligation. The
+merge [ends the finding](../model/diagnostic.md#lifecycle-and-triage) that tied the two.
 
 `list_views` and `list_diagram_suppressions` inspect authored diagrams and decisions.

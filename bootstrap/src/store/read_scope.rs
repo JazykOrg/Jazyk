@@ -20,8 +20,9 @@ pub(crate) struct ScopeIndex {
     children: std::cell::OnceCell<BTreeMap<String, Vec<String>>>,
     scope_roots: std::cell::OnceCell<BTreeMap<String, Vec<String>>>,
     findings: std::cell::OnceCell<std::collections::HashMap<String, BTreeSet<String>>>,
-    sticky: std::cell::OnceCell<std::collections::HashMap<String, Vec<String>>>,
     spoken: std::cell::OnceCell<std::rc::Rc<crate::goals::SpokenText>>,
+    statement_hashes: std::cell::OnceCell<std::collections::HashMap<String, String>>,
+    unread_parts: std::cell::RefCell<BTreeMap<String, std::rc::Rc<crate::goals::UnreadPart>>>,
     ledger_causes: std::cell::OnceCell<std::collections::HashMap<String, Cause>>,
     settled: std::cell::OnceCell<std::rc::Rc<crate::trace::Settled>>,
     indices: std::cell::OnceCell<std::rc::Rc<crate::derive::Indices>>,
@@ -137,15 +138,38 @@ impl ScopeIndex {
         self.spoken.get_or_init(read).clone()
     }
 
+    // Requirement id to the hash of its statement.
+    pub(crate) fn statement_hashes(
+        &self,
+        store: &Store,
+    ) -> &std::collections::HashMap<String, String> {
+        self.statement_hashes.get_or_init(|| {
+            let requirements = store.graph.requirements.iter();
+            requirements
+                .map(|(id, r)| (id.clone(), super::v5::statement_hash(&r.statement)))
+                .collect()
+        })
+    }
+
+    // The unread statements that the next review of an entity shows.
+    pub(crate) fn unread_part(
+        &self,
+        entity: &str,
+        compute: impl FnOnce() -> crate::goals::UnreadPart,
+    ) -> std::rc::Rc<crate::goals::UnreadPart> {
+        if let Some(known) = self.unread_parts.borrow().get(entity) {
+            return known.clone();
+        }
+        let part = std::rc::Rc::new(compute());
+        let mut parts = self.unread_parts.borrow_mut();
+        parts.insert(entity.to_string(), part.clone());
+        part
+    }
+
     // Subject to the record that explains a ledger goal on it.
     pub(crate) fn ledger_causes(&self, store: &Store) -> &std::collections::HashMap<String, Cause> {
         self.ledger_causes
             .get_or_init(|| crate::goals::ledger_causes(store))
-    }
-
-    // Requirement id to its sticky partners, in diagnostic order.
-    pub(crate) fn sticky(&self, store: &Store) -> &std::collections::HashMap<String, Vec<String>> {
-        self.sticky.get_or_init(|| store.sticky_pairs())
     }
 
     // Parent id to its direct children, by id.

@@ -12,7 +12,8 @@ fn a_split_view_claim_needs_the_parent_under_its_limit() {
     let cases = parse_cases();
     let case = cases.iter().find(|c| c.name == "split-view").unwrap();
     let tmp = own_dir("split-gate");
-    let (store, goal) = seed_derived(case, &tmp).unwrap();
+    let (store, goals) = seed_derived(case, &tmp).unwrap();
+    let goal = &goals[0];
     let v = crate::goals::split_view_goal_gate(&store, &[], &goal.target).expect("over before");
     assert_eq!(v.rule, "over-limit", "{}", v.message);
     let members = store.graph.views[&goal.target].members.clone();

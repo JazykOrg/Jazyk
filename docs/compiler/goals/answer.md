@@ -23,9 +23,10 @@ not triaged `suppressed` or `wontfix`. `via` names what filed the prompt: the to
 (`report_diagnostic`, `update_diagnostic`, `record_generation`) or the check. The
 writers of prompts:
 
-- Judgment sessions. [`rejudge-pair`](./rejudge-pair.md) attaches a prompt to a
+- Judgment sessions. [`review-entity`](./review-entity.md) and
+  [`rejudge-pair`](./rejudge-pair.md) attach a prompt to a
   `contradiction` whose repair is enumerable: one `edit` option per side, rewriting
-  the other document's sentence to agree. [`review-entity`](./review-entity.md) and
+  the other document's sentence to agree. `review-entity` and
   [`dedupe-candidates`](./dedupe-candidates.md) attach one to an `ambiguity` or a
   `duplicate-entity` the model cannot settle from the quotes. A session that must
   hand a choice to the owner files a `decision` diagnostic whose prompt carries the
@@ -166,7 +167,7 @@ dual write ([edit paths](../compilation.md#edit-paths)):
   (`answer.status: applied`); the goal is gone.
 
 Downstream goals derive from the graph change as usual: a revised requirement opens
-[`rejudge-pair`](./rejudge-pair.md) on its neighbors and [`bind`](./bind.md) on its
+[`review-entity`](./review-entity.md) on its entities and [`bind`](./bind.md) on its
 row. An `invented-choice` accepted this way writes the choice into the documents, and
 the next build extracts it as a requirement, so the invention becomes specified.
 

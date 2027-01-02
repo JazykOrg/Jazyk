@@ -1597,6 +1597,34 @@ fn review_keeps_findings_on_live_sections_and_criteria() {
     }
 }
 
+// The merge of two statements ends the finding that ties them, so a review claims it
+// resolved without another call. Mirrors docs/compiler/goals/review-entity.md#gate.
+#[test]
+fn a_merge_backs_the_resolved_verdict_of_a_review() {
+    let mut t = pair_session();
+    let goals = one_goal("review-entity", "ent:cart", Value::Null);
+    t.scope = WorkScope::for_batch("b0-1", &goals);
+    let finding = "diag:duplicate-requirement-1";
+    t.snapshot_mut().graph.diagnostics.insert(
+        finding.into(),
+        open_diag("duplicate-requirement", &["req:a", "req:b"]),
+    );
+    let claim = |verdict: &str| {
+        json!({"goal": "g:review-entity:ent:cart", "justification": "Two of them said the same.",
+            "evidence": {"definition": "current", "diagnostics": [{"id": finding, "verdict": verdict}]}})
+    };
+    let refused = |t: &mut ToolSession, verdict: &str| {
+        let claimed = t.dispatch("mark_goal_done", &claim(verdict));
+        assert_eq!(claimed.unwrap_err().rule, "diagnostic-unbacked");
+    };
+    refused(&mut t, "resolved");
+    let merge = json!({"keep": "req:a", "absorb": "req:b", "reason": "Both say the same."});
+    let reply = t.dispatch("merge_requirements", &merge).unwrap();
+    assert_eq!(reply["resolved"], json!([finding]));
+    refused(&mut t, "stands");
+    t.dispatch("mark_goal_done", &claim("resolved")).unwrap();
+}
+
 #[test]
 fn skill_batch_loads_valid_entries_around_an_unknown_name() {
     let mut t = session();

@@ -33,7 +33,7 @@ field. See [cases](./cases.md#case-format).
   It does not execute a text codec or downgrade an unsupported model. An external
   agent is graded through the [agent-run serving](#agent-run-benchmarks).
 - A case run is one real [session](../compiler/sessions.md#anatomy) in a sandbox
-  store. It holds exactly one goal, the case's kind on the case's target, or it is a
+  store. It holds the case's goal, or the whole batch when the target is `*`, or it is a
   [conversation](./cases.md#conversation-cases) about one request. Same tool
   registry, same [validation gates](../compiler/graph.md#validation-gates), same
   [budgets](../compiler/sessions.md#budgets), same one mid-batch reminder when the
@@ -74,14 +74,6 @@ A [replay](./replays.md) is a case whose tool calls are scripted: it grades the
 harness, not a model, and verifies a fix against the recorded scenario that exposed
 it in seconds. `jazyk replay extract` writes one from any session's trace.
 
-For a same-snapshot performance comparison of decision-only pair judgments, see the
-[checkpoint benchmark](./decision-only-checkpoint.md).
-
-## Offline pair ranking
-
-The [pair ranking evaluator](./pair-ranking.md) compares review orderings and
-budgets against frozen requirement pairs and supplied gate-reviewed labels.
-
 ## Running a subset
 
 `jazyk benchmark [case...]` grades only the named cases (e.g. `jazyk benchmark
@@ -95,7 +87,7 @@ moment: `jazyk benchmark --project <dir> --goal <goal-id>` copies the project (i
 documents and its `.jazyk`) into a sandbox, derives the [board](../compiler/reconciler.md#goal-derivation)
 there, and runs exactly one session holding that one goal, with the goal's derived
 `change` and hints intact (a fan-out goal carries its coupling candidates, a
-rejudge-pair goal its shared entity). The session commits into the sandbox; the
+rejudge-pair goal its findings). The session commits into the sandbox; the
 project is never touched. The run prints the goal's outcome (resolved, failed with
 the model's reason, or aborted), the mutations staged, the goals the commit opened,
 the sandbox path, and the transcript path under the sandbox's `benchmark/trace/`.
@@ -310,7 +302,7 @@ Extraction tier (one `reconcile-section` goal batch covering one fixture documen
 - Convergence discipline: the model stages zero mutations on an already-reconciled
   section. See [converge](./cases/converge.md).
 
-Review tier (one `review-entity` goal):
+Review tier (a `review-entity` goal unless stated otherwise):
 
 - Review judgment: the model flags a planted contradiction and stays quiet on clean
   input. See [review](./cases/review.md).
@@ -322,11 +314,13 @@ Review tier (one `review-entity` goal):
   See [review-lookalike](./cases/review-lookalike.md).
 - Lint application: a project lint rule is reported where it fires and nowhere else.
   See [review-lint](./cases/review-lint.md).
-- Pair judgment (one [`rejudge-pair`](../compiler/goals/rejudge-pair.md) goal): two
-  statements that cannot both hold are filed as `contradiction` naming both, with both
-  requirements retained. One obligation stated in two documents merges under either
-  original ID, preserving both exact sources and redirecting the absorbed ID.
-  See [rejudge-pair](./cases/rejudge-pair.md).
+- Comparison at the size of a real batch: twelve planted repetitions and contradictions are
+  found among 72 statements that look alike, and nothing else is merged or reported. See
+  [review-statements](./cases/review-statements.md).
+- Judgment of a finding (one [`rejudge-pair`](../compiler/goals/rejudge-pair.md) goal): a
+  contradiction that holds stands, with both requirements retained. One obligation stated in
+  two documents merges under either original ID, preserving both exact sources and redirecting
+  the absorbed ID. See [rejudge-pair](./cases/rejudge-pair.md).
 - Lookalike pair judgment (one
   [`dedupe-candidates`](../compiler/goals/dedupe-candidates.md) goal): one concept
   under two names merges with the absorbed name kept as an alias, and two entities

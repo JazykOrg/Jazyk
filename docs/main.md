@@ -66,8 +66,8 @@ LLM session per goal batch over a bounded [loaded set](./compiler/context.md) of
 graph, resolves them with tools and justifies each resolution. Goals come in two
 classes. Compile goals bring the graph in line with the documents. Garbage collection
 (GC) goals restructure it (splitting dense entities and views, declaring edges, merging
-lookalikes) once the neighborhood they target has settled. A build interleaves the two
-classes in bursts until it [converges](./compiler/compilation.md#convergence). A
+lookalikes) once the neighborhood they target has settled. A build reads, judges, tidies, and
+draws until it [converges](./compiler/compilation.md#convergence). A
 rebuild with no changes derives zero goals and makes zero LLM calls.
 
 Diagrams are projections. Each commit computes PlantUML from graph facts and authored views. Changed or missing

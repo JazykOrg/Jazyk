@@ -24,7 +24,7 @@ Repairs.
 Filing findings.
 - `report_diagnostic` rule `nonconformant-instance`, subjects the instance and the type, message naming the offending value or link and what the type says, `reasoning` why the two cannot agree.
 - Severity error when the example sentence and the type's sentence cannot both hold; warning when a reading reconciles them or the type's statement is loose.
-- When the repair is enumerable, attach a prompt: a one-sentence question, one `edit` option per side (rewrite the example sentence, or rewrite the type's sentence), `old_text` copied verbatim from that quote, `freeform` true.
+- When the repair is enumerable, attach a prompt: a one-sentence question, one `edit` option per side (rewrite the example sentence, or rewrite the type's sentence), `subject` the requirement that states the sentence, `old_text` the words of its quote that change, `freeform` true.
 - A pattern across siblings is one finding on the type, not one per instance: when every instance of a type omits or violates the same attribute, file once, subjects the type and the instances, message naming the type's sentence.
 - An open `nonconformant-instance` on this instance whose condition has lapsed is resolved with `resolve_diagnostic`. One filed mechanically stands until the name matches or the instance's attribute is repaired.
 - An example that proves to be a type, or two instances that are one example, is a `review-entity` finding, not a conformance finding: file `ambiguity` naming what you saw and leave the merge or the split to that goal.

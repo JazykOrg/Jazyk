@@ -90,7 +90,7 @@ carries its kind, its class (`compile` or `gc`), whether it is mandatory, its ta
 change that is its evidence and its identity, the cause that opened it, its state, and
 hints. Compile goals bring the graph in line with the documents
 ([`reconcile-section`](./goals/reconcile-section.md),
-[`rejudge-pair`](./goals/rejudge-pair.md), [`retrace`](./goals/retrace.md), and the
+[`review-entity`](./goals/review-entity.md), [`retrace`](./goals/retrace.md), and the
 rest). GC goals restructure it ([`split-view`](./goals/split-view.md),
 [`abstract-entity`](./goals/abstract-entity.md),
 [`dedupe-candidates`](./goals/dedupe-candidates.md), and the rest). See
@@ -103,7 +103,8 @@ The scheduler picks the next batch: the earliest ready [tier](./reconciler.md#re
 the newest evidence first, open goals grouped by [locality](./reconciler.md#batching) (one document, one entity
 neighborhood, one view), filled until the context budget says stop. A GC goal is ready
 when the open or parked compile work that blocks its cone under
-[GC gating](./reconciler.md#gc-gating) has settled. Compile and GC interleave in bursts. Sessions run concurrently,
+[GC gating](./reconciler.md#gc-gating) has settled. A build reads, judges, tidies, and draws in
+[steps](./reconciler.md#scheduling). The sessions of a step run concurrently,
 synchronized only by their commits ([concurrent work](./control-plane.md#concurrent-work)). Hard thresholds
 [escalate](./reconciler.md#escalation) optional goals to mandatory. A goal that four
 sessions left open [parks](./reconciler.md#parked-and-failed). An exhausted budget
@@ -198,7 +199,7 @@ re-deriving after each → checks → verdict
   written with its resolved and opened goals, the resolved goals' decisions written. The
   board re-derives. Goals a commit opened join the running session when they fit its locality
   and budget, or wait for a later one.
-- As each cone's compile goals settle, its GC goals become ready and run in a burst
+- When everything is read and judged, the ready GC goals run in a burst
   (`gc burst: <kind> <target> (<count> > <limit>)`). A GC commit can reopen compile
   goals; the loop runs compile for that cone and comes back, bounded by flip detection
   and budgets.

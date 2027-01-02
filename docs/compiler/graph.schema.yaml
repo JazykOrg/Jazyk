@@ -1542,8 +1542,8 @@ definitions:
         type: object
   pairDecision:
     description: >-
-      One graph/decisions/pairs/<pair>.yaml file: two requirements judged against each
-      other. Lapses when either statement's hash no longer matches
+      One graph/decisions/pairs/<pair>.yaml file: two requirements that a finding ties,
+      judged against each other. Lapses when either statement's hash no longer matches
     type: object
     required: [id, verdict, statements]
     properties:
@@ -1552,13 +1552,18 @@ definitions:
       statements: {type: object, description: Requirement id to the hash of its statement when judged}
   reviewDecision:
     description: >-
-      One graph/decisions/reviews/<id>.yaml file: an entity reviewed against its
-      requirements. Lapses when the entity's fact hash no longer matches
+      One graph/decisions/reviews/<id>.yaml file: an entity reviewed, and the statements
+      that its reviews read. A statement that is missing here or has another hash is unread
     type: object
     required: [id, facts]
     properties:
       id: {type: string}
-      facts: {type: string, description: The entity's fact hash when reviewed}
+      facts:
+        type: string
+        description: >-
+          The hash of the entity's own facts when reviewed. Without read, an older version
+          wrote it over the entity with all its statements
+      read: {type: object, description: Requirement id to the hash of the statement a review read}
   conformanceDecision:
     description: >-
       One graph/decisions/conformance/<id>.yaml file: an instance checked against its

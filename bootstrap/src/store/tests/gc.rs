@@ -553,16 +553,8 @@ fn deleting_a_subject_settles_or_rejudges_its_diagnostics() {
     assert_eq!(node.via, "subjects");
     assert_eq!(node.mutation, 1);
     assert_eq!(node.detail["diagnostic"], did);
-    assert!(s
-        .status
-        .changed_subjects(&REQ_REVIEW_KINDS)
-        .contains(&"req:t-2".to_string()));
+    assert!(s.status.has_change(CHANGE_NODE_DELETED, "req:t-2"));
     assert!(s.status.has_change(CHANGE_REQ_DELETED, "req:t-1"));
-
-    // The open diagnostic alone keeps the survivor's pair judgment due, with no
-    // computed neighbor left.
-    assert!(s.pair_review_neighbors("req:t-2").is_empty());
-    assert!(s.pair_review_due("req:t-2"));
 
     // Every subject deleted: the store resolves the diagnostic itself.
     s.apply(
@@ -602,6 +594,7 @@ fn pair_failure_uses_exact_subjects_and_repairs_a_legacy_record() {
         id: "g:reconcile-section:t.md#/t".into(),
         kind: "reconcile-section".into(),
         target: "t.md#/t".into(),
+        mandatory: true,
         ..Default::default()
     };
     let failure = |goal: Goal| FailedGoal {
@@ -624,6 +617,10 @@ fn pair_failure_uses_exact_subjects_and_repairs_a_legacy_record() {
     assert_eq!(s.graph.diagnostics[&pair_id].goal.as_deref(), Some(&pair));
     assert!(s.status.failed.contains(&failure(pair.clone())));
     assert_eq!(s.graph.diagnostics[&section_id].subjects, [section.target]);
+    // A failure warns only where it holds the build back.
+    // Mirrors docs/compiler/reconciler.md#parked-and-failed.
+    assert_eq!(s.graph.diagnostics[&section_id].severity, "warning");
+    assert_eq!(s.graph.diagnostics[&pair_id].severity, "info");
     let section_before = serde_json::to_value(&s.graph.diagnostics[&section_id]).unwrap();
 
     let legacy = s.graph.diagnostics.get_mut(&pair_id).unwrap();
@@ -772,7 +769,7 @@ fn settle_dangling_diags_heals_a_stranded_graph() {
         "open"
     );
     assert_eq!(
-        s.status.changed_subjects(&REQ_REVIEW_KINDS),
+        s.status.changed_subjects(&[CHANGE_NODE_DELETED]),
         vec!["req:t-2".to_string()]
     );
     // Idempotent: a second sweep resolves nothing new.
@@ -1008,182 +1005,47 @@ fn check_reconcile_leaves_judged_pairs_alone() {
     );
 }
 
-// (b) and (d) of the pair degree cap: an accepted verdict marks the partner
-// judged on both sides' records at the commit, the slot it frees opens the next
-// waiting pair by score, a created record stands while its pair waits, and it
-// clears at the sweep when no candidate remains.
-// Mirrors docs/compiler/reconciler.md#pairs and graph.md#change-records.
+// The sweep over a large store looks up each record once, in indexes that one pass shares.
+// Mirrors docs/compiler/graph.md#the-sweep.
 #[test]
-fn resolving_a_pair_marks_judged_and_opens_the_next_waiting_pair() {
-    let mut s = crate::goals::tests::fanned_store();
-    s.out = own_dir("paircap");
-    let pair = |p: &str| format!("g:rejudge-pair:{}", crate::goals::pair_target("req:hub", p));
-    let plan = crate::goals::pair_plan(&s);
-    assert!(plan.waiting.contains_key(&pair("req:p08")));
-    // An unrelated commit: the sweep keeps every record, the waiting pair's
-    // record among them.
-    s.apply(vec![], &Commit::store("checks"));
-    assert!(s.status.has_change(CHANGE_REQ_CREATED, "req:p08"));
-    assert!(s.status.has_change(CHANGE_REQ_CREATED, "req:p12"));
-    // The session resolves the hub against req:p12 (the closest, opened first).
-    let mut commit = Commit::session(vec![pair("req:p12")], 3, None);
-    commit.resolved.push(Resolved {
-        goal: pair("req:p12"),
-        justification: "consistent: different obligations".into(),
-        evidence: serde_json::json!({"verdict": "consistent"}),
-    });
-    let report = s.apply(vec![], &commit);
-    assert_eq!(report.generation, 7);
-    // req:p12's record listed the hub as its only candidate: judged, then swept.
-    assert!(!s.status.has_change(CHANGE_REQ_CREATED, "req:p12"));
-    // The hub has no record of its own; nothing to mark there. Every other
-    // partner's record stands untouched, req:p08's among them.
-    assert!(s.status.has_change(CHANGE_REQ_CREATED, "req:p08"));
-    assert!(s
-        .status
-        .changes
-        .iter()
-        .filter(|c| c.kind == CHANGE_REQ_CREATED)
-        .all(|c| c.judged().is_empty()));
-    // The slot opens the next waiting pair by score, then target: req:p08.
-    let plan = crate::goals::pair_plan(&s);
-    assert!(
-        plan.open.iter().any(|g| g.id == pair("req:p08")),
-        "{:?}",
-        plan.open.iter().map(|g| &g.id).collect::<Vec<_>>()
-    );
-    assert!(plan.open.iter().all(|g| g.id != pair("req:p12")));
-    assert_eq!(plan.waiting.len(), 3);
-    assert!(plan.waiting.contains_key(&pair("req:p09")));
-    // The journal entry carries the resolution and the persisted status agrees.
-    let entry: JournalEntry = yaml_to(&crate::layout::journal_dir(&s.out).join("g7.yaml")).unwrap();
-    assert_eq!(entry.resolved_goals.len(), 1);
-    assert!(!Store::load(&s.out)
-        .status
-        .has_change(CHANGE_REQ_CREATED, "req:p12"));
-    // A record with two candidates keeps standing after one is judged: give the
-    // hub a record, resolve it against req:p01, and the hub's record lists the
-    // partner while the other candidates keep it alive.
-    let mut batch = RecordBatch::new(8);
-    batch.push(
-        0,
-        CHANGE_REQ_REVISED,
-        "req:hub",
-        "fields",
-        serde_json::Value::Null,
-    );
-    for r in batch.records() {
-        s.status.record_change(r.clone());
-    }
-    let mut commit = Commit::session(vec![pair("req:p01")], 3, None);
-    commit.resolved.push(Resolved {
-        goal: pair("req:p01"),
-        justification: "consistent".into(),
-        evidence: serde_json::json!({"verdict": "consistent"}),
-    });
-    s.apply(vec![], &commit);
-    let hub = s
-        .status
-        .changes
-        .iter()
-        .find(|c| c.kind == CHANGE_REQ_REVISED && c.subject == "req:hub")
-        .expect("the hub's record stands on its other candidates");
-    assert_eq!(hub.judged(), vec!["req:p01".to_string()]);
-    assert!(!s.status.has_change(CHANGE_REQ_CREATED, "req:p01"));
-    let plan = crate::goals::pair_plan(&s);
-    assert!(plan.open.iter().all(|g| g.id != pair("req:p01")));
-    // A failed pair marks nothing judged.
-    let mut commit = Commit::session(vec![pair("req:p02")], 3, None);
-    commit.resolved.clear();
-    s.apply(vec![], &commit);
-    assert!(s
-        .status
-        .changes
-        .iter()
-        .find(|c| c.subject == "req:p02")
-        .is_some_and(|c| c.judged().is_empty()));
-    crate::vfs::remove_dir_all(&s.out).ok();
-}
-
-// The sweep over a large store: the scorer's inputs are computed once per pass,
-// so a pass over thousands of created records costs one walk of the requirements
-// per record. Mirrors docs/compiler/reconciler.md#pairs.
-#[test]
-fn prune_records_scores_thousands_of_records_in_one_pass() {
+fn prune_records_reads_thousands_of_records_in_one_pass() {
     let mut s = Store {
         out: tmp(),
         ..Default::default()
     };
-    let verbs = [
-        "accepts",
-        "rejects",
-        "stores",
-        "renders",
-        "schedules",
-        "archives",
-    ];
-    let nouns = ["order", "invoice", "ticket", "report", "session", "token"];
     for e in 0..300 {
         s.graph
             .entities
             .insert(format!("ent:e{}", e), entity(&format!("Entity {}", e)));
     }
+    let record = |r: usize| {
+        let id = format!("req:r{}", r);
+        ChangeRecord::new(1, r + 1, 1, CHANGE_REQ_CREATED, &id, "statement")
+    };
     for r in 0..3000 {
-        let a = r % 300;
-        let b = (r * 7 + 1) % 300;
+        let entities = vec![
+            format!("ent:e{}", r % 300),
+            format!("ent:e{}", (r * 7 + 1) % 300),
+        ];
         s.graph.requirements.insert(
             format!("req:r{}", r),
             Requirement {
-                statement: format!(
-                    "Entity {} {} the {} of entity {} within {} days.",
-                    a,
-                    verbs[r % verbs.len()],
-                    nouns[(r / 3) % nouns.len()],
-                    b,
-                    r % 30
-                ),
-                entities: vec![format!("ent:e{}", a), format!("ent:e{}", b)],
+                statement: format!("Entity {} closes within {} days.", r % 300, r),
+                entities,
                 ..Default::default()
             },
         );
-        s.status.changes.push(ChangeRecord::new(
-            1,
-            r + 1,
-            1,
-            CHANGE_REQ_CREATED,
-            &format!("req:r{}", r),
-            "statement",
-        ));
+        s.status.changes.push(record(r));
     }
-    let before = s.status.changes.len();
-    // One pass computes the scorer's inputs once for every record; the count is
-    // the deterministic check. The wall clock only catches a pathological pass, so
-    // its bound stays far above any machine under parallel test load.
-    let scorings = PAIR_SCORINGS.with(|n| n.get());
+    // The wall clock only catches a pathological pass, so its bound stays far above any
+    // machine under parallel test load.
     let started = std::time::Instant::now();
     s.prune_records();
+    assert_eq!(s.status.changes.len(), 3000, "nobody has read them");
+    s.take_as_reviewed();
+    s.status.changes.extend((0..3000).map(record));
+    s.prune_records();
+    assert!(s.status.changes.is_empty());
     let took = started.elapsed();
-    assert_eq!(
-        PAIR_SCORINGS.with(|n| n.get()) - scorings,
-        1,
-        "prune_records over {} records scored more than once",
-        before
-    );
-    assert!(
-        took < std::time::Duration::from_secs(120),
-        "prune_records over {} records took {:?}",
-        before,
-        took
-    );
-    // Every record stands or clears exactly as the per-record scorer says.
-    let scoring = s.pair_scoring();
-    for r in 0..10 {
-        let rid = format!("req:r{}", r);
-        let stands = s.status.changes.iter().any(|c| c.subject == rid);
-        let rec = ChangeRecord::new(1, r + 1, 1, CHANGE_REQ_CREATED, &rid, "statement");
-        let candidates = s.pair_review_candidates_with(&rec, &scoring);
-        assert_eq!(stands, !candidates.is_empty(), "{}", rid);
-        assert_eq!(candidates, s.pair_review_candidates(&rec), "{}", rid);
-    }
-    crate::vfs::remove_dir_all(&s.out).ok();
+    assert!(took < std::time::Duration::from_secs(120), "took {took:?}");
 }

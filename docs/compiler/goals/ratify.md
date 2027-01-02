@@ -131,10 +131,10 @@ write, journaled as `ratify` ([journal](../graph.md#journal)):
 - The diagnostic resolves (`status: applied`), the fact is quoted, and the goal is
   gone. No session runs.
 
-A requirement whose statement the human reworded opens `rejudge-pair` and `bind` on
-it. No `review-entity` follows: the accepting commit writes the review decision of each
-entity it touches, because the person just read the sentence and the mention it adds is
-the quote they confirmed ([edit paths](../compilation.md#edit-paths)).
+A requirement whose statement the human reworded opens `bind` on it and a `review-entity`
+on its entities, which compares the new statement with the others. A sentence accepted as it
+was proposed opens no review: the person just read it, and the mention it adds is the quote
+they confirmed ([edit paths](../compilation.md#edit-paths)).
 
 ### Give instructions
 
@@ -206,8 +206,8 @@ extraction's natural key matches the pending fact (a derived or decreed requirem
 keys on its statement, an entity on name and scope,
 [identity](../model/requirement.md#identity)), the upsert refreshes its provenance to
 `quote` and the goal closes. When the wording differs, the quoted statement lands
-beside the derived one and [`rejudge-pair`](./rejudge-pair.md) judges the pair: the
-derived statement is the worse-sourced duplicate, and its deletion closes the goal.
+beside the derived one and [`review-entity`](./review-entity.md) reads both: the derived
+statement is the worse-sourced duplicate, and its merge closes the goal.
 The proposal is a convenience, never the only door.
 
 ## On status surfaces

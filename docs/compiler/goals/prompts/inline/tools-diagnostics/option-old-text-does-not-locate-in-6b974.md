@@ -4,6 +4,6 @@ workflow: >-
   for a person to resolve. These messages validate the finding and any proposed answer
   or document edit, so the human is offered a real decision.
 used_by:
-  - "bootstrap/src/tools/diagnostics.rs"
+  - "bootstrap/src/tools/suggested_edits.rs"
 ---
 option {}: old_text does not locate in {}#{}; copy it verbatim from the section

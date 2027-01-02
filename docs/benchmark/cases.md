@@ -54,7 +54,8 @@ Cases exist for twelve goal kinds: the four the landing graded first
     id, or `scope:<scope>` for the fan-out on a scope's top level
     ([the scope root](../compiler/concepts/levels.md#the-scope-root)).
   These eight kinds derive their goal from the seeded fixture; see
-  [derived goals](#derived-goals).
+  [derived goals](#derived-goals). For them and for `review-entity` the target `*` takes the
+  first batch of the kind that a build would form, and the session gets every goal of the batch.
 - `request` (instead of `goal`): what a person asks a
   [conversation](#conversation-cases) to do, in their words.
 - `given`: the fixture.
@@ -75,6 +76,8 @@ Cases exist for twelve goal kinds: the four the landing graded first
     - `criteria`: map of criterion id → `requirement`, `statement`, `kind`, and a
       `source` (a `section` reference and a `quote`) or a `provenance`
       ([criterion fields](../compiler/model/criterion.md#fields)).
+    - `diagnostics`: map of diagnostic id → `rule`, `severity`, `subjects`, and `message`, for
+      a finding that is open already.
     - `coverage`: map of section reference → state.
   - `deliverable` (optional): map of deliverable-relative path → content, written under
     the sandbox's deliverable directory before the session runs. In a verification
@@ -150,6 +153,8 @@ Graph checks:
   a requirement whose `entities` include it: a contradiction filed on two requirements
   of one entity is on that entity, the shape the judgment doctrine asks for.
 - `diagnosticAbsent {rule}`: no open diagnostic with the rule exists.
+- `diagnosticCount {rule, min?, max?}`: the number of open diagnostics with the rule is
+  within bounds. `max` over the planted findings says that nothing else was reported.
 - `coverageSet {section, state}`: the section's coverage state equals `state`.
 
 Containment checks:
@@ -247,9 +252,9 @@ Deterministic grading: Deterministic grading evaluates observed sandbox evidence
 A `reconcile-section`, `review-entity`, `generate`, or `verify` case builds its goal
 from the kind and the target alone: the fixture's nodes are written straight into the
 sandbox graph. The other kinds carry a `change` the harness computes (a fan-out's
-coupling candidates, a pair's shared entity and tokens, a lookalike score, a query's
+coupling candidates, the findings on a pair, a lookalike score, a query's
 new matches, a crossed limit, an unbound requirement and its criteria count), so
-their goal must be derived, never assembled:
+their goal must be derived, never assembled. So must the goals of a batch (target `*`):
 
 - The fixture is seeded through one commit: every entity, requirement, criterion, and
   view of `given.graph` lands as a `create` mutation in one changeset, parents before
@@ -262,13 +267,16 @@ their goal must be derived, never assembled:
   refuses (an unknown parent, a quote that does not locate) fails the case as a
   fixture error, never as a model failure. The fixture's `deliverable` files are
   written beside the commit, so a `bind` goal finds them.
+- A fixture with `diagnostics` is a graph that a build has left: they are written beside the
+  commit, and the reviews of the entities count as done. A `rejudge-pair` goal
+  [waits for those](../compiler/goals/rejudge-pair.md#created-when).
 - The board derives over the seeded sandbox ([goal derivation](../compiler/reconciler.md#goal-derivation))
   and the case's goal is `g:<kind>:<target>` on it, `change` and hints intact. A
   fixture that derives no such goal is a fixture error.
 - Readiness is not consulted: the seeding commit leaves compile goals open in every
   cone (each section is unprocessed), and readiness is scheduling, not a precondition
   of the session ([snippets](./benchmark.md#snippets-from-a-real-project)).
-- The turn runs as a snippet does, one goal with its derived change, and the checks run
+- The turn runs as a snippet does, its goals with their derived change, and the checks run
   over the sandbox after its commit. A `curate-view` case grades query matches.
 
 ### Conversation cases
@@ -332,9 +340,11 @@ Review tier:
   collapse.
 - [review-lookalike](./cases/review-lookalike.md): lookalike entity merge.
 - [review-lint](./cases/review-lint.md): lint application.
-- [rejudge-pair](./cases/rejudge-pair.md): pair judgment, holding
+- [review-statements](./cases/review-statements.md): a batch of reviews at its real size, with
+  twelve planted pairs among look-alikes.
+- [rejudge-pair](./cases/rejudge-pair.md): the judgment of a finding on two requirements, holding
   `rejudge-pair-contradiction` (two statements that cannot both hold) and
-  `rejudge-pair-duplicate` (one obligation stated in two documents, both kept).
+  `rejudge-pair-duplicate` (one obligation stated in two documents, merged).
 - [dedupe-candidates](./cases/dedupe-candidates.md): lookalike pair judgment,
   holding `dedupe-candidates` (one concept under two names, merged) and
   `dedupe-candidates-separate` (a shared word and nothing else, kept apart).

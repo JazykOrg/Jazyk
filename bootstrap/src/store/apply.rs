@@ -1554,6 +1554,7 @@ impl Store {
                         skipped.push(format!("merge_requirements: {}", error));
                         continue;
                     }
+                    let ended = self.ended_by_merge(&keep, &absorb);
                     let a = self.graph.requirements.remove(&absorb).unwrap();
                     dirt.named(&keep, m);
                     dirt.revised(&keep, m, "merge");
@@ -1653,13 +1654,22 @@ impl Store {
                     for entry in &mut self.status.reevaluate_sources {
                         rewire(&mut entry.requirement);
                     }
+                    let survivor = self.graph.requirements[&keep].statement.clone();
+                    self.carry_reading((&absorb, &a.statement), (&keep, &survivor));
                     self.redirect(&absorb, &keep);
                     remap.insert(absorb.clone(), keep.clone());
+                    let one = format!("{absorb} was merged into {keep}");
                     applied.push(Op::MergeRequirements {
                         keep,
                         absorb,
                         reason,
                     });
+                    for id in ended {
+                        let finding = self.graph.diagnostics.get_mut(&id).unwrap();
+                        finding.resolve(&build);
+                        let reason = one.clone();
+                        applied.push(Op::ResolveDiagnostic { id, reason });
+                    }
                 }
                 Op::DeleteRequirement { id, reason } => {
                     let rid = resolve(&remap, self, &id);
@@ -2711,15 +2721,7 @@ impl Store {
                     let rid = resolve(&remap, self, &id);
                     match self.graph.diagnostics.get_mut(&rid) {
                         Some(d) => {
-                            d.lifecycle = "resolved".to_string();
-                            // Resolving while an answer is being handled is the
-                            // handling session finishing its work.
-                            if let Some(a) = d.answer.as_mut() {
-                                if a.status == "handling" {
-                                    a.status = "handled".to_string();
-                                }
-                            }
-                            d.updated = Some(build.clone());
+                            d.resolve(&build);
                             applied.push(Op::ResolveDiagnostic { id: rid, reason });
                         }
                         None => skipped.push(format!("resolve_diagnostic: unknown id {}", rid)),
@@ -2898,23 +2900,28 @@ impl Store {
 
         // The typed dirtiness this commit caused. A review's own mutations on its
         // target write no record for it: the review saw the result it staged, and a
-        // definition refresh must not reopen the review that made it.
+        // definition refresh must not reopen the review that made it. Every other entity
+        // the commit touched takes one when it is due for a review.
         // Mirrors docs/compiler/graph.md#change-records and
         // docs/compiler/goals/review-entity.md#created-when.
+        self.mark_reviews_read(
+            &commit.resolved,
+            commit.base.as_deref().unwrap_or(before),
+            before,
+            |id| dirt.named_reqs.contains_key(id) || dirt.revised.contains_key(id),
+        );
         let reviewed: BTreeSet<&str> = commit
             .resolved
             .iter()
             .filter_map(|r| r.goal.strip_prefix("g:review-entity:"))
             .collect();
-        // `human_confirmed` (a dual write or an accepted proposal) skips the whole
-        // list: a revised statement still writes `requirement-revised` below.
-        if !human_confirmed {
-            for (id, (m, via)) in &dirt.entities {
-                if self.graph.entities.contains_key(id) && !reviewed.contains(id.as_str()) {
-                    batch.push(*m, CHANGE_ENTITY, id, via, serde_json::Value::Null);
-                }
+        for (id, (m, via)) in &dirt.entities {
+            if self.graph.entities.contains_key(id) && !reviewed.contains(id.as_str()) {
+                batch.push(*m, CHANGE_ENTITY, id, via, serde_json::Value::Null);
             }
         }
+        self.hand_over_reading(before);
+        self.keep_due_reviews(&mut batch, Author::of(commit, human_confirmed));
         for (id, m) in &dirt.created {
             if self.graph.requirements.contains_key(id) {
                 batch.push(
@@ -3146,52 +3153,34 @@ impl Store {
         }
         self.status.spent.rounds += commit.rounds as u64;
         self.status.spent.tokens += commit.tokens.unwrap_or(0);
-        // Authored revisions invalidate even unranked decisions. A merge reuses
-        // matching judgments of the survivor. Earlier work cannot settle an
-        // endpoint revised in this commit.
-        // Mirrors docs/compiler/graph.md#change-records.
-        let revised = |id: &str| dirt.revised.get(id).is_some_and(|(_, via)| *via != "merge");
-        self.decisions
-            .pairs
-            .retain(|_, decision| !decision.statements.keys().any(|id| revised(id)));
-        for record in &mut self.status.changes {
-            if matches!(
-                record.kind.as_str(),
-                CHANGE_REQ_CREATED | CHANGE_REQ_REVISED
-            ) {
-                if let Some(judged) = record
-                    .detail
-                    .get_mut("judged")
-                    .and_then(|v| v.as_array_mut())
-                {
-                    judged.retain(|id| !id.as_str().is_some_and(revised));
+        // A session that another commit overtook judged the statements of its base.
+        let review_base = (commit.base.as_deref()).filter(|_| commit.rebased_from.is_some());
+        let saw = |id: &str| {
+            review_base.is_none_or(|base| {
+                let then = base.graph.requirements.get(id);
+                let now = before.graph.requirements.get(id);
+                match (then, now) {
+                    (Some(then), Some(now)) => {
+                        normalize_statement(&then.statement) == normalize_statement(&now.statement)
+                    }
+                    (None, None) => true,
+                    _ => false,
                 }
-            }
-        }
-        let review_base = commit
-            .base
-            .as_deref()
-            .filter(|_| commit.rebased_from.is_some());
-        self.mark_pairs_judged(&commit.resolved, |id| {
-            revised(id)
-                || dirt.created.contains_key(id)
-                || review_base.is_some_and(|base| {
-                    let reviewed = base.graph.requirements.get(id);
-                    let current = before.graph.requirements.get(id);
-                    !reviewed.zip(current).is_some_and(|(reviewed, current)| {
-                        normalize_statement(&reviewed.statement)
-                            == normalize_statement(&current.statement)
-                    })
-                })
-        });
+            })
+        };
+        self.mark_pairs_judged(&commit.resolved, &applied, saw);
         self.settle_lookalikes(&commit.resolved, generation, &mut batch);
         self.prune_records();
         let changes = self.commit_records(batch);
         if let Some(progress) = &commit.progress {
-            self.status.changes.retain(|c| {
-                !progress.clear_records.contains(&c.id)
-                    || matches!(c.kind.as_str(), CHANGE_REQ_CREATED | CHANGE_REQ_REVISED)
-            });
+            let ends = |c: &ChangeRecord| {
+                progress.clear_records.contains(&c.id) && !self.review_goes_on(c)
+            };
+            let ended: BTreeSet<String> = (self.status.changes.iter())
+                .filter(|c| ends(c))
+                .map(|c| c.id.clone())
+                .collect();
+            self.status.changes.retain(|c| !ended.contains(&c.id));
             self.status
                 .failed
                 .retain(|f| !progress.failed.iter().any(|new| new.goal.id == f.goal.id));
@@ -3200,7 +3189,6 @@ impl Store {
                 .parked
                 .retain(|p| !progress.finished.contains(&p.goal.id));
         }
-        self.mark_answered_pairs_judged(&applied);
         // What the commit deleted stays known while something names it, and a node
         // that came back drops its tombstone at the save below.
         // Mirrors docs/compiler/graph.md#tombstones.

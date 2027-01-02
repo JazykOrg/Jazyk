@@ -99,24 +99,18 @@ pub const VIEW_LIMITS: [&str; 5] = [
     "instances-per-object-view",
 ];
 
-// The pairs of requirements to judge: the neighbors one requirement picks, the least score
-// of a pair, and the score from which it is mandatory. A score is the percent of the
-// lighter statement that the other one says too, and what a restated transition, a
-// restated opening, and two shared entities add. No soft and hard, no resolving goal, so
-// they are constants beside the budgets and not rows of the table.
-// Mirrors docs/compiler/reconciler.md#pairs and graph.md#budgets-and-thresholds.
-pub const PAIRS_PICKED: usize = 3;
-pub const PAIR_SCORE: usize = 40;
-pub const PAIR_CLOSE_SCORE: usize = 50;
-pub const PAIR_SAME_MOVE: usize = 50;
-pub const PAIR_RESTATED_OPENING: usize = 10;
-pub const PAIR_TWO_ENTITIES: usize = 10;
-// The statements a word is weighed against, at least.
-pub const PAIR_STATEMENTS: usize = 1000;
-// The pair degree cap: the most open rejudge-pair goals one requirement takes part
-// in at once. Pinned pairs never wait; the rest open by score as slots free.
-pub const PAIRS_PER_REQUIREMENT: &str = "pairs-per-requirement";
-pub const PAIRS_PER_REQUIREMENT_CAP: usize = 8;
+// What one review of an entity reads, in characters: its unread statements, and the whole
+// list with the read ones beside them. And how many read ones an unread one brings.
+// Mirrors docs/compiler/goals/review-entity.md#what-a-review-reads.
+pub const REVIEW_UNREAD_CHARS: usize = 60_000;
+pub const REVIEW_LIST_CHARS: usize = 72_000;
+pub const REVIEW_CLOSEST: usize = 40;
+// The statements that the weight of a word is counted against, at least: a short list says
+// little about how common a word is.
+pub const REVIEW_LEAST_COUNT: usize = 1000;
+// The children and the mentions that the card of a reviewed entity lists itself.
+pub const CARD_CHILDREN: usize = 12;
+pub const CARD_MENTIONS: usize = 8;
 
 // The lookalike score (docs/compiler/goals/dedupe-candidates.md#the-lookalike-score):
 // the two term weights, the threshold a candidate pair's score reaches, and the holder

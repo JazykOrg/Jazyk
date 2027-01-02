@@ -9,6 +9,7 @@ mod reconcile_section;
 mod rejudge_pair;
 mod retrace;
 mod review_entity;
+mod review_list;
 
 pub(crate) use rejudge_pair::fanned_store;
 

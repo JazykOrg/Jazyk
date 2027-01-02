@@ -827,8 +827,8 @@ The kinds, what each is computed from, and the goal it feeds:
 | `section-removed` | a section in `sources/` that is gone from disk | the sweep |
 | `anchor-stale` | a fact whose quote no longer locates in its section on disk | `reconcile-section` |
 | `alignment-pending` | [alignment](./alignment.md) of `sources/` against disk proposing a move it cannot apply alone | `place-anchors` |
-| `requirement-revised` | a candidate pair of requirements ([pairs](./reconciler.md#pairs)) with no `pairs/` decision whose statement hashes match both statements now | `rejudge-pair`, at most `pairs-per-requirement` open per requirement |
-| `entity-changed` | an entity with no saved `reviews/` decision or a current fact hash that differs from the saved decision. The [review fingerprint](./goals/review-entity.md#created-when) includes the entity fields, direct children, authored mentions, attached requirements and their exact sources, and touching edges | `review-entity` |
+| `requirement-created`, `requirement-revised` | a statement that a local commit wrote and that the reviews of its entities have yet to read | nothing: later goals name it as their cause |
+| `entity-changed` | an entity whose `reviews/` decision is missing, does not hold one of its statements as it reads now, or differs in the entity's own facts ([when](./goals/review-entity.md#created-when)) | `review-entity` |
 | `instance-changed` | an instance whose own and type's fact hash differ from its `conformance/` decision | `conform-instance` |
 | `edges-missing` | a requirement naming several entities with no `edges` and no `structure/` decision on its statement | `declare-edges` |
 | `node-deleted`, `view-member-gone` | a view member, an exclusion, a collapse entry, an instance's type, a derived fact's `from`, an entity a requirement or a criterion names, or a diagnostic subject that names no live node | `retrace`, `rejudge-pair` for a surviving diagnostic subject |
@@ -842,28 +842,24 @@ The kinds, what each is computed from, and the goal it feeds:
 
 What a session judged becomes a decision in the graph, so the finding stops: a
 `rejudge-pair` resolved writes `pairs/<a~b>` with both statement hashes, a
-`review-entity` writes `reviews/<entity>` with the entity's fact hash, a
+`review-entity` writes `reviews/<entity>` with the hash of every statement it read, a
 `conform-instance` writes `conformance/<instance>`, a `declare-edges` judged not
 structural writes `structure/<requirement>`, a `curate-view` resolved writes
 `curation/<view>` with the nodes its query matches, a `dedupe-candidates` kept apart writes
 `lookalikes/<a~b>` with its score. A human edit through a dual write or an accepted
-ratification writes the entity's review the same way: the person reviewed it. A goal a
+ratification confirms the entity's own facts the same way. The statement it wrote is unread
+until a review compares it with the others. A goal a
 session marks failed becomes a `goal-failed` [diagnostic](./model/diagnostic.md) on its
 target. The diagnostic blocks the matching goal while the failure stands. A person
 can answer or resolve the diagnostic. Qualifying changes in evidence reopen the goal
 under [parked and failed](./reconciler.md#parked-and-failed).
 
-An accepted pair judgment writes the exact pair's verdict even if the pair
-leaves the current ranking by commit time. Ranking changes only affect which
-pairs are offered for review. A decision expires when either endpoint is
-missing, redirected, or revised for review, or its statement hash no longer
-matches.
-A rebased review only writes a verdict when both endpoint statements still
-match the review's snapshot.
-A requirement merge leaves decisions between other requirements intact.
-Decisions on the survivor remain valid when both endpoint statements still
-match. A decision on the absorbed requirement is never retargeted to the
-survivor. The resulting pair needs its own judgment if eligible.
+A pair decision names its exact pair. It expires when a side is missing, redirected, or its
+statement hash no longer matches, and when [no finding ties](./reconciler.md#pairs) the pair
+any more.
+A rebased session writes a verdict only when both statements still match its snapshot.
+A requirement merge leaves decisions between other requirements intact. A decision on the
+absorbed requirement is never retargeted to the survivor.
 
 Change records: The Graph store uses change records and durable judgments to represent what still needs building.
 
@@ -928,7 +924,7 @@ resolved_goals:
   - {goal: g:reconcile-section:docs/orders.md#/orders/holds, justification: "Hold expiry moved to 30 days; req:orders-6 revised, section covered."}
   - {goal: g:retrace:view:usecase/holds, justification: "Dropped the deleted member; the flow reads through."}
 opened_goals:
-  - {goal: g:rejudge-pair:req:orders-6~req:payment-9, cause: {generation: 413, mutation: 1, via: entities}}
+  - {goal: g:review-entity:ent:order, cause: {generation: 413, mutation: 1, via: entities}}
 rounds: 6
 tokens: 9800
 cachedTokens: 6100
@@ -1141,7 +1137,7 @@ The judgment half restructures: decoupling, splitting, combining. The kinds are
 [`curate-view`](./goals/curate-view.md), [`split-view`](./goals/split-view.md), and
 [`abstract-entity`](./goals/abstract-entity.md). A GC goal becomes ready when the open or
 parked compile work blocking its cone under [GC gating](./reconciler.md#gc-gating)
-has settled. The build interleaves the classes in bursts
+has settled. A build runs the GC goals after it has read and judged
 ([compile and garbage collection](./compilation.md#compile-and-garbage-collection),
 [readiness](./reconciler.md#readiness)). GC mutations are ordinary changesets: they open
 compile goals like any other commit, and [flip detection](./reconciler.md#flip-detection)
@@ -1271,13 +1267,12 @@ The sub-agent limits are registry constants too: `AGENT_MAX_DEPTH` is 3,
 and `AGENT_WAIT_MAX_MS` (300000) bound a wait for sub-agents
 ([limits](../frontends/subagents.md#limits)).
 
-The constants of the [pairs](./reconciler.md#pairs) are of the same kind. `pairs-picked` is
-3, the neighbors one requirement picks. `pair-score` is 40, the least score of a pair.
-`pair-close-score` is 50, the score from which a pair
-is mandatory. `pairs-per-requirement`
-is 8, the most open `rejudge-pair` goals one requirement takes part in at once, the
-rest waiting by score. They have no soft and hard
-thresholds and no goal resolves them, so they are not rows of the table above.
+The sizes of a [review](./goals/review-entity.md#what-a-review-reads) are of the same kind.
+`REVIEW_UNREAD_CHARS` is 60000, the unread statements one review shows. `REVIEW_LIST_CHARS`
+is 72000, the whole list of an entity. `REVIEW_CLOSEST` is 40, the read statements that one
+unread statement brings. `REVIEW_LEAST_COUNT` is 1000, the statements that the weight of a
+word is counted against, at least. `CARD_CHILDREN` is 12 and `CARD_MENTIONS` is 8, what the
+card of an entity lists itself.
 
 ## Concurrency
 
@@ -1345,7 +1340,7 @@ requirement. `merge_requirements` consolidates obligations and leaves a redirect
 The quote gate requires a non-empty verbatim contiguous passage within one section;
 it does not count sentences. Every source participates independently in alignment,
 stale-anchor checks, change records, and the sweep. A missing section removes only
-its sources. Statement hashes exclude sources; review fact hashes include them.
+its sources. Statement hashes exclude sources, so another source opens no review.
 
 ## Authored diagram persistence
 

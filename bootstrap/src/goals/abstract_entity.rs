@@ -7,8 +7,8 @@ pub struct AbstractEntity;
 // use most (never a stem), with the section quoting most of them.
 // Mirrors docs/compiler/goals/abstract-entity.md#hints.
 pub fn cohesion_groups(store: &Store, id: &str) -> Vec<(String, usize, String)> {
-    // Function words the pair scorer's stop list keeps (they carry weight between two
-    // statements) that name no concept a group could be about.
+    // Function words that the stop list keeps (they carry weight between two statements)
+    // and that name no concept a group could be about.
     const FUNCTION: [&str; 72] = [
         "every", "from", "must", "may", "can", "will", "does", "did", "has", "have", "had", "into",
         "than", "more", "most", "one", "any", "some", "their", "they", "them", "after", "before",

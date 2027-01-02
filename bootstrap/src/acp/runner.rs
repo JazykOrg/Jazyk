@@ -667,16 +667,17 @@ impl AcpRunner {
         // One reminder when the session ended in prose with the batch uncommitted:
         // the generic agent ends its turn on a plain answer by design, so the client
         // owns the "you are mid-batch" reminder. A second prose ending fails the
-        // session through the board check below.
+        // session through the board check below. What a commit can leave open is
+        // optional, and it stays open.
         // Mirrors docs/frontends/acp.md#worker-sessions.
         if !batch.is_ledger() && !cancelled() {
             if let Ok(o) = &outcome {
                 if o.stop == "end_turn" && !o.idled {
                     // One that the session resolved and that opened again waits for the next.
                     let now = crate::store::read_generation(&self.out);
-                    let (_, resolved) = journal_diff(&self.out, gen_before, now, &goal_ids);
-                    let left = goal_ids.iter().filter(|id| !resolved.contains(id));
-                    let left = self.still_open(left);
+                    let (applied, resolved) = journal_diff(&self.out, gen_before, now, &goal_ids);
+                    let committed = applied > 0 || !resolved.is_empty();
+                    let left = self.still_open(owed(&batch.goals, &resolved, committed));
                     if !left.is_empty() {
                         let reminder = format!(
                             include_str!(concat!(
@@ -943,6 +944,18 @@ impl SessionRunner for AcpRunner {
     }
 }
 
+// The goals of a session that ended in prose: all of them when it committed nothing, and
+// the mandatory ones when it did. What a commit leaves open is optional then.
+// Mirrors docs/frontends/acp.md#worker-sessions.
+fn owed<'g>(
+    goals: &'g [crate::model::Goal],
+    resolved: &'g [String],
+    committed: bool,
+) -> impl Iterator<Item = &'g String> {
+    let owed = goals.iter().filter(move |g| g.mandatory || !committed);
+    owed.map(|g| &g.id).filter(|id| !resolved.contains(id))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -974,6 +987,23 @@ mod tests {
             stale: 0,
             proposals: 0,
         }
+    }
+
+    #[test]
+    fn a_session_that_committed_is_reminded_of_mandatory_goals_only() {
+        let goal = |id: &str, mandatory: bool| crate::model::Goal {
+            id: id.into(),
+            mandatory,
+            ..Default::default()
+        };
+        let goals = [goal("g:a", true), goal("g:b", true), goal("g:c", false)];
+        let left = |resolved: &[&str], committed: bool| -> Vec<String> {
+            let resolved: Vec<String> = resolved.iter().map(|id| id.to_string()).collect();
+            owed(&goals, &resolved, committed).cloned().collect()
+        };
+        assert_eq!(left(&[], false), ["g:a", "g:b", "g:c"]);
+        assert_eq!(left(&["g:a"], true), ["g:b"]);
+        assert!(left(&["g:a", "g:b"], true).is_empty());
     }
 
     // The terminal events among what a label produced, as (kind, detail).

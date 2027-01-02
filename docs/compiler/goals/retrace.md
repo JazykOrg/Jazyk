@@ -49,8 +49,8 @@ merge of two branches. The requirement then names a dead entity until someone re
 it. The agent that deleted it sees that as a
 [`dangling-reference`](../follow-ups.md#graph-integrity) follow-up. When nobody acts on
 it, this goal does. `parent` never dangles: the children of a deleted entity move to its
-parent. A requirement deleted while entities reference it changes their fact hashes
-and derives [`review-entity`](./review-entity.md). `retrace` derives where a stored
+parent. A deleted requirement leaves the entities it named without a statement they had,
+which derives [`review-entity`](./review-entity.md). `retrace` derives where a stored
 reference or provenance on a live node names the dead node. A merge rewrites
 references mechanically and derives no retrace. When a section disappears,
 the sweep removes its unprotected source locations. Pending placement protects
@@ -142,9 +142,8 @@ Computed by the harness and rendered under the goal block:
 - The dangling references on the target, computed: `members[3]`, `collapse`,
   `attributes.tier.provenance`, `from[0]`.
 - Candidate replacements: requirements sourced from the same section as the dead one
-  whose statements share its content tokens (the pair scorer,
-  [pairs](../reconciler.md#pairs)), so a statement re-extracted under a new id is found
-  without a search.
+  whose statements share its [words](./review-entity.md#near-order), so a statement
+  re-extracted under a new id is found without a search.
 - For a view: the member order with the dead member's position marked, and the
   member with a guarded transition right after it, whose branch depended on the dead step.
 - For an instance: the type it instantiated, and whether another requirement still

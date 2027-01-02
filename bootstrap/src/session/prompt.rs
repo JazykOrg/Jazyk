@@ -664,6 +664,12 @@ pub(crate) fn initial_loaded_excluding(
             continue;
         };
         let of_kind: Vec<Goal> = batch.iter().filter(|x| x.kind == g.kind).cloned().collect();
+        if g.kind == "review-entity" {
+            let entities = of_kind
+                .iter()
+                .map(|g| store.resolve_id(&g.target).to_string());
+            loaded.load_reviews(store, &entities.collect::<Vec<_>>());
+        }
         for line in k.pack(store, &of_kind).lines() {
             let full = line.contains(" full");
             let Some(target) = line

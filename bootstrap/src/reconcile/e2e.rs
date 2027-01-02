@@ -1305,14 +1305,11 @@ fn f1_compiles_from_an_empty_store_to_converged_with_a_scripted_executor() {
         .iter()
         .map(|g| g.split(':').nth(1).unwrap_or("").to_string())
         .collect();
-    for k in [
-        "reconcile-section",
-        "review-entity",
-        "rejudge-pair",
-        "declare-edges",
-    ] {
+    for k in ["reconcile-section", "review-entity", "declare-edges"] {
         assert!(kinds.contains(k), "{:?}", kinds);
     }
+    // Every review compared its statements in one list, and no finding was left to judge.
+    assert!(!kinds.contains("rejudge-pair"), "{:?}", kinds);
     let count = |kind: &str| {
         marked
             .iter()
@@ -2033,11 +2030,12 @@ fn accepting_a_ratification_proposal_lands_the_sentence_and_flips_the_fact_to_a_
 
 // A dual write through the chat tool that wraps `Store::dual_write`: the sentence and
 // the requirement move in one changeset, the requirement keeps its id under the new
-// quote, the section is not re-dirtied (one journal entry, and the next build derives
-// zero goals). Mirrors docs/compiler/compilation.md#edit-paths.
+// quote, the section is not re-dirtied (one journal entry, and the next build only
+// compares the new statement with the others).
+// Mirrors docs/compiler/compilation.md#edit-paths.
 #[test]
 fn a_dual_write_moves_the_sentence_and_the_requirement_together_without_redirtying() {
-    let (dir, project, _runner, _) = converge_f1("dual");
+    let (dir, project, runner, _) = converge_f1("dual");
     let out = project.out.clone();
     let before = Store::load(&out);
     let old = "A Product has a name and a price.";
@@ -2103,22 +2101,10 @@ fn a_dual_write_moves_the_sentence_and_the_requirement_together_without_redirtyi
         entry.mutations
     );
     assert_not_dirty(&project);
-    // Not re-dirtied: no `place-anchors` or `reconcile-section` follows the write, and
-    // the rewritten sentence is the human's review: Product's mention followed it
-    // without an `entity-changed` record. The revised statement keeps its
-    // `requirement-revised` record, so its pairs would be judged; on f1 no neighbor
-    // shares two content tokens with it, so the next build derives zero goals.
+    // Not re-dirtied: no `place-anchors` or `reconcile-section` follows the write. Nobody
+    // compared the revised statement with the others yet, so each entity it names is due
+    // for one review, and the build after that derives nothing.
     // Mirrors docs/compiler/compilation.md#edit-paths.
-    assert!(
-        !after
-            .status
-            .changes
-            .iter()
-            .any(|c| c.kind == crate::store::CHANGE_ENTITY
-                && c.generation == after.status.generation),
-        "{:?}",
-        after.status.changes
-    );
     assert!(
         after
             .status
@@ -2126,6 +2112,13 @@ fn a_dual_write_moves_the_sentence_and_the_requirement_together_without_redirtyi
         "{:?}",
         after.status.changes
     );
+    let named = r.entities.iter().map(|e| format!("g:review-entity:{e}"));
+    let named: BTreeSet<String> = named.collect();
+    let (report, events) = build(&project, &runner);
+    assert_clean_build(&report, &events);
+    let resolved = goal_events(&events, "resolved").into_iter().cloned();
+    let resolved: BTreeSet<String> = resolved.collect();
+    assert_eq!((resolved, report.sessions), (named, 1));
     assert_rebuild_is_a_no_op(&project, "dual");
     crate::vfs::remove_dir_all(&dir).ok();
 }
@@ -2614,7 +2607,6 @@ struct Flight {
     started: usize,
     most: usize,
     reconciles: usize,
-    gc_beside_compile: usize,
     run_files: Vec<crate::control::RunProgress>,
     // The first two reconcile sessions, whether the first committed, and the
     // generation the second started its serving at.
@@ -2624,9 +2616,20 @@ struct Flight {
     second_from: u64,
 }
 
+// The step of a build that works on a goal: read, judge, tidy, draw, and the ledger.
+fn step_of(goal: &Goal) -> &'static str {
+    match crate::goals::tier(&goal.kind) {
+        Some(0 | 1) => "read",
+        Some(2) => "judge",
+        Some(3) => "draw",
+        Some(_) => "ledger",
+        None => "tidy",
+    }
+}
+
 // The scripted executor behind `slots` concurrent sessions. Every session checks the
-// scheduling rules against the sessions in flight when it starts: no goal target of
-// either lies in the cone of the other's, whatever their tiers. The first two reconcile
+// scheduling rules against the sessions in flight when it starts: they work on one step,
+// and no goal target of either lies in the cone of the other's. The first two reconcile
 // sessions wait for each other before they work, so a build that runs them at once is
 // seen to.
 struct Concurrent {
@@ -2668,8 +2671,8 @@ impl SessionRunner for Concurrent {
             let mut f = self.flight.lock().unwrap();
             let store = Store::load(&self.inner.out);
             let refs = crate::board::Refs::build(&store);
-            let mut beside = 0;
             for (other, goals) in &f.active {
+                assert_eq!(step_of(&batch.goals[0]), step_of(&goals[0]), "{other}");
                 for g in &batch.goals {
                     let cone = crate::board::cone_with(&store, &refs, &g.target);
                     for c in goals {
@@ -2683,13 +2686,7 @@ impl SessionRunner for Concurrent {
                         );
                     }
                 }
-                if batch.goals.iter().any(|g| g.class == "gc")
-                    && goals.iter().any(|g| g.class == "compile")
-                {
-                    beside += 1;
-                }
             }
-            f.gc_beside_compile += beside;
             f.active.insert(batch.id.clone(), batch.goals.clone());
             f.started += 1;
             f.most = f.most.max(f.active.len());
@@ -2835,6 +2832,10 @@ fn two_slots_run_disjoint_batches_at_once_and_converge() {
     let unique: BTreeSet<&&String> = starts.iter().collect();
     assert_eq!(unique.len(), starts.len(), "{:?}", starts);
     assert_eq!(report.sessions as usize, starts.len());
+    // Everything is read before the first judgment.
+    let reads = |goals: &Vec<String>| goals.iter().any(|g| g.starts_with("g:reconcile-section:"));
+    let judged = batches.iter().position(|b| !reads(b)).unwrap();
+    assert!(!batches[judged..].iter().any(reads), "{batches:?}");
     // The run file goes with the build.
     assert!(crate::control::runs(&out).is_empty());
     assert!(
@@ -2844,38 +2845,37 @@ fn two_slots_run_disjoint_batches_at_once_and_converge() {
                 .next()
                 .is_none()
     );
-    eprintln!(
-        "[e2e two-slots] {} sessions, {} GC session(s) beside compile work",
-        report.sessions, f.gc_beside_compile
-    );
 }
 
-// The review of a diagram opens beside a session that still reads, and that one commits two
-// entities into its area first. The diagram lands, and the review opens again for them.
+// Another worker commits two entities into the area of a diagram while its review runs. The
+// diagram lands, and the review opens again for them.
 // Mirrors docs/compiler/graph.md#commit-conflicts.
 #[test]
 fn a_review_whose_area_grew_meanwhile_lands_and_opens_again() {
     let (_dir, project) = two_roots("grown-area");
-    let mut runner = Concurrent::new(&project, 2);
+    let mut runner = ScriptedRunner::new(&project);
     let out = project.out.clone();
     let reviews = std::sync::atomic::AtomicUsize::new(0);
-    runner.inner.meanwhile = Some(Box::new(move |batch, opened| {
+    runner.meanwhile = Some(Box::new(move |batch, opened| {
         use std::sync::atomic::Ordering::SeqCst;
-        let wait = |until: &dyn Fn() -> bool| {
-            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
-            while !until() {
-                assert!(std::time::Instant::now() < deadline, "{} waits", batch.id);
-                std::thread::sleep(std::time::Duration::from_millis(5));
-            }
-        };
-        let known = opened.graph.entities.len();
-        if batch.kind() == "reconcile-section" && known > 0 {
-            wait(&|| reviews.load(SeqCst) > 0);
-        }
         let review = "g:diagram-coverage:structure:scope:public";
         if batch.goal_ids().iter().any(|id| id == review) && reviews.fetch_add(1, SeqCst) == 0 {
-            assert_eq!(known, 2);
-            wait(&|| Store::load(&out).graph.entities.len() == 4);
+            assert_eq!(opened.graph.entities.len(), 4);
+            let op = |name: &str| crate::store::Op::CreateEntity {
+                id: format!("ent:{}", name.to_lowercase()),
+                entity: Entity {
+                    name: name.into(),
+                    provenance: Some(Provenance::Decree {
+                        author: "Fixture owner".into(),
+                        at: "fixture".into(),
+                        note: None,
+                    }),
+                    ..Default::default()
+                },
+            };
+            let other = crate::store::Commit::store("decree");
+            let report = Store::load(&out).apply(vec![op("Invoice"), op("Refund")], &other);
+            assert!(report.skipped.is_empty(), "{:?}", report.skipped);
         }
     }));
     let (report, events) = build(&project, &runner);
@@ -2887,7 +2887,7 @@ fn a_review_whose_area_grew_meanwhile_lands_and_opens_again() {
     assert!(reviews.count() > 1, "{resolved:?}");
     let views = Store::load(&project.out).graph.views;
     let members: Vec<usize> = views.values().map(|view| view.members.len()).collect();
-    assert!(members.contains(&4), "{views:?}");
+    assert!(members.contains(&6), "{views:?}");
 }
 
 // One slot is the sequential loop: the same sessions in the same order as the plain

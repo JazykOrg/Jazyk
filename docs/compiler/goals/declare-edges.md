@@ -91,9 +91,9 @@ At `done`, the per-mutation gates hold and a clean batch commits
 ([commit](../sessions.md#commit)). The commit recomputes the relationships
 ([derived data](../graph.md#derived-data)) and the views that show the pair redraw at
 the same commit. An edges-only `update_requirement` leaves the statement hash alone, so
-no pair is judged again ([pairs](../reconciler.md#pairs)). A `composition` edge changes
-the fact hash of both ends, so [`review-entity`](./review-entity.md#created-when) sees
-it on its next review.
+no statement is read again. A `composition` edge changes the own facts of both ends, so
+[`review-entity`](./review-entity.md#created-when) derives and checks that the part has its
+parent.
 
 The goal fails (`mark_goal_failed`) when the sentence is too ambiguous to type honestly
 and `dependency` would be a guess about whether any relationship exists at all: the

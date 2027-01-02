@@ -24,6 +24,7 @@ mod requirements;
 mod scope;
 mod sections;
 mod session;
+mod suggested_edits;
 #[cfg(test)]
 mod tests;
 mod views;

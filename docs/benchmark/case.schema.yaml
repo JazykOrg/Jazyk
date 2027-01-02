@@ -115,7 +115,9 @@ properties:
           entity id for derive-criteria, a requirement
           pair `req:a~req:b` for rejudge-pair, an entity pair `ent:a~ent:b` for
           dedupe-candidates, a view id for curate-view and split-view, an entity id or
-          `scope:<scope>` for abstract-entity
+          `scope:<scope>` for abstract-entity. `*` takes the first batch of the kind that a
+          build would form, for review-entity and for a kind whose goals derive from the
+          fixture
         type: string
   given:
     description: The fixture the sandbox store is seeded from
@@ -164,6 +166,14 @@ properties:
             additionalProperties:
               type: object
               required: [requirement, statement, kind]
+          diagnostics:
+            description: >-
+              Map of diagnostic id to diagnostic fields: rule, severity, subjects, message. A
+              fixture with one counts the reviews of its entities as done
+            type: object
+            additionalProperties:
+              type: object
+              required: [rule, severity, subjects, message]
           coverage:
             description: Map of section reference to a pre-set coverage state
             type: object
@@ -277,6 +287,8 @@ definitions:
         $ref: '#/definitions/diagnosticExists'
       diagnosticAbsent:
         $ref: '#/definitions/diagnosticAbsent'
+      diagnosticCount:
+        $ref: '#/definitions/diagnosticCount'
       coverageSet:
         $ref: '#/definitions/coverageSet'
       childCount:
@@ -560,6 +572,20 @@ definitions:
     properties:
       rule:
         type: string
+  diagnosticCount:
+    description: The number of open diagnostics with this rule in the resulting graph is within bounds
+    type: object
+    required: [rule]
+    additionalProperties: false
+    properties:
+      rule:
+        type: string
+      min:
+        type: integer
+        minimum: 0
+      max:
+        type: integer
+        minimum: 0
   coverageSet:
     description: The section's coverage state equals state after the session
     type: object

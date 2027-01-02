@@ -184,9 +184,9 @@ Commits serialize publication. Later commits merge fields and report overwrites
 
 Work runs concurrently. A build keeps up to `max_sessions` sessions of one
 [executor](#executors) running at once (default 1 for a local endpoint, so a laptop
-model still works one batch at a time by resource choice). Readiness keeps its order:
-a build opens a higher [tier](./reconciler.md#readiness) only after every lower-tier
-batch it opened has committed or ended ([scheduling](./reconciler.md#scheduling)).
+model still works one batch at a time by resource choice). A build works in
+[steps](./reconciler.md#scheduling): it opens a later one only after every batch of an
+earlier one that it opened has committed or ended.
 Two builds may run at once on one set: they share the board, race on commits, and
 each keeps its own run file. Each records its own spend in `local/build.yaml`, and the
 shared totals are their sum ([storage layout](./graph.md#storage-layout)). An external consumer over MCP works the same way:

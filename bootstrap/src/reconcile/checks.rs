@@ -673,7 +673,6 @@ fn checks_of(store: &Store, proj: &Project, asked: &dyn Fn(&str) -> bool) -> Vec
                 by_entity.entry(e).or_default().push(rid);
             }
         }
-        let judged = store.sticky_pairs();
         let mut flagged: BTreeSet<(String, String)> = BTreeSet::new();
         for list in by_entity.values() {
             let words: Vec<BTreeSet<&str>> = (list.iter())
@@ -689,10 +688,11 @@ fn checks_of(store: &Store, proj: &Project, asked: &dyn Fn(&str) -> bool) -> Vec
                 if ra.sources.is_empty() || rb.sources.is_empty() {
                     continue;
                 }
-                // A pair a session judged is its finding, not the check's: a
-                // one-subject twin beside the two-subject diagnostic is the same
-                // finding twice (docs/compiler/compilation.md#checks).
-                if judged.get(first).is_some_and(|o| o.contains(second)) {
+                // A finding that names both already says it, and who read both of them
+                // judged them, whatever the verdict was.
+                // Mirrors docs/compiler/compilation.md#checks.
+                let judged = store.is_judged(first, second) || store.were_compared(first, second);
+                if judged || store.are_tied(first, second) {
                     continue;
                 }
                 let shared = ra.sources.iter().any(|sa| {

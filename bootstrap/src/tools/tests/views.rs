@@ -207,7 +207,27 @@ fn a_diagram_review_suppression_commits_and_reopens_after_cumulative_growth() {
         64,
         24000,
     );
-    t.dispatch("suppress_diagram_coverage",&json!({"id":goal.target,"reason":"These independent glossary entries are clearer as an alphabetical list","expectedAreaHash":goal.change["areaHash"]})).unwrap();
+    // The first hint and the refusal of an early claim say what is asked.
+    // Mirrors docs/compiler/goals/diagram-coverage.md#hints.
+    let asks = "asks how the 10 elements directly under scope:public fit together";
+    assert!(goal.hints[0].starts_with(asks), "{:?}", goal.hints);
+    let claim =
+        json!({"goal":goal.id,"justification":"The glossary needs no picture of its entries"});
+    let early = t.dispatch("mark_goal_done", &claim).unwrap_err().message;
+    assert!(
+        early.contains("is not answered yet. It asks how the 10 elements"),
+        "{early}"
+    );
+    let reason = "These independent glossary entries are clearer as an alphabetical list";
+    let mut suppress = json!({"id":goal.target,"reason":reason,"expectedAreaHash":"older"});
+    let moved = t.dispatch("suppress_diagram_coverage", &suppress);
+    let moved = moved.unwrap_err().message;
+    assert!(
+        moved.contains(goal.change["areaHash"].as_str().unwrap()),
+        "{moved}"
+    );
+    suppress.as_object_mut().unwrap().remove("expectedAreaHash");
+    t.dispatch("suppress_diagram_coverage", &suppress).unwrap();
     t.dispatch("mark_goal_done",&json!({"goal":goal.id,"justification":"Saved a reasoned suppression of this glossary area's structural suggestion"})).unwrap();
     t.dispatch("done", &json!({"summary":"Retain the glossary as a list"}))
         .unwrap();

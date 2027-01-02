@@ -310,6 +310,39 @@ fn obsolete_place_anchors_outcomes_leave_the_section_ready() {
     assert!(b.is_ready(RECONCILE), "{:?}", b.readiness.get(RECONCILE));
 }
 
+// A later session drew what an earlier one could not.
+// Mirrors docs/compiler/reconciler.md#parked-and-failed.
+#[test]
+fn a_diagram_question_that_is_answered_leaves_no_failure() {
+    let mut s = Store::default();
+    for n in 0..4 {
+        let entity = Entity {
+            name: format!("Part {n}"),
+            ..Default::default()
+        };
+        s.graph.entities.insert(format!("ent:part-{n}"), entity);
+    }
+    const QUESTION: &str = "g:diagram-coverage:structure:scope:public";
+    let goal = derive(&s).goal(QUESTION).cloned().unwrap();
+    s.status.failed.push(FailedGoal {
+        goal,
+        reason: "The documents do not say how the parts fit together".into(),
+    });
+    let b = derive(&s);
+    assert!(b.dropped_failed.is_empty(), "{:?}", b.dropped_failed);
+    let state = &b.goal(QUESTION).unwrap().state;
+    assert!(matches!(state, GoalState::Failed { .. }), "{state:?}");
+    let view = View {
+        kind: "component".into(),
+        members: s.graph.entities.keys().cloned().collect(),
+        ..Default::default()
+    };
+    s.graph.views.insert("view:component/parts".into(), view);
+    let b = derive(&s);
+    assert!(b.goal(QUESTION).is_none());
+    assert_eq!(b.dropped_failed, [QUESTION]);
+}
+
 // A failed place-anchors goal leaves its document undecided: the document's
 // sections wait, and nothing else does. Mirrors
 // docs/compiler/goals/place-anchors.md#readiness.

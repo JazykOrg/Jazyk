@@ -10,7 +10,9 @@ view is created at commit. Rendering files are disposable output.
 - `title` and kind form the natural key. IDs remain stable when a title changes.
 - `purpose` states the reader's question. `description` adds optional context.
 - `area` identifies `{target, extent, document?}`. The target is an entity or
-  scope root. Extent is `area` or `selection`.
+  scope root. Extent is `area` when the diagram shows all of the target. Then it is
+  [reviewed again](../goals/diagram-coverage.md#hints) when it falls behind. Extent is
+  `selection` when it shows a part on purpose.
 - `members` is ordered. `query` expands structural membership. `excluded` names
   omitted members with reasons. `collapse` names shown ancestors hiding detail.
 - `relationships` selects canonical directional `{a, b, type}` groups before

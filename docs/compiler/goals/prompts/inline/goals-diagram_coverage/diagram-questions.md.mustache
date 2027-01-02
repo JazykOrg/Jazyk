@@ -1,0 +1,36 @@
+<!--
+Workflow: A diagram goal asks one question about one area of the graph. The harness counts which elements of the area the saved diagrams show, and closes the question by the rules below (bootstrap/src/diagrams.rs, covered). The session reads its line among the hints of the goal, and again in the error when it claims the goal too early.
+Used by: bootstrap/src/goals/diagram_coverage.rs.
+This is a fragment bundle: the family of the question selects one marker.
+Rationale: A diagram answers by what it shows. In a live run of a small project a session failed 15 questions, and every one was already answered by a diagram that named another area.
+Arguments: target, the entity or scope the question is about. kinds, the diagram kinds that can answer it. count, the number of elements in the area. need, how many of them the diagrams have to show. members, every element one diagram has to show. section, the document section a diagram is drawn in. view, the diagram that fell behind. missing, how many elements it lacks.
+-->
+<!-- structure -->
+asks how the {{{count}}} elements directly under {{{target}}} fit together; answered by one diagram ({{{kinds}}}) that shows {{{need}}} of them, or by several with area.target {{{target}}} that show them between them
+
+<!-- system -->
+asks what stands around {{{target}}}; answered by one {{{kinds}}} diagram that shows all of {{{members}}}
+
+<!-- flow -->
+asks how {{{count}}} statements play out at the level of {{{target}}}; answered by diagrams ({{{kinds}}}) that have {{{need}}} of them as members between them
+
+<!-- state -->
+asks which states {{{target}}} goes through; answered by a {{{kinds}}} diagram with {{{target}}} as its member
+
+<!-- timing -->
+asks whether the times in the criteria of {{{target}}} are worth drawing; answered by a {{{kinds}}} diagram with {{{target}}} among its members
+
+<!-- object -->
+asks which examples of {{{target}}} the documents give; answered by {{{kinds}}} diagrams that show {{{need}}} of the {{{count}}} between them
+
+<!-- deployment -->
+asks where the parts of {{{target}}} run; answered by {{{kinds}}} diagrams that show the elements behind {{{need}}} of the {{{count}}} placement values
+
+<!-- overview -->
+asks how the {{{count}}} sequence diagrams of {{{target}}} follow each other; answered by an {{{kinds}}} diagram whose links name {{{need}}} of them
+
+<!-- source -->
+asks for the diagram that {{{section}}} draws; answered by a diagram with that section and a verbatim quote from it, never by a suppression
+
+<!-- drift -->
+asks whether {{{view}}} still shows its area, because it lacks {{{missing}}} of {{{count}}} elements; answered by adding them with update_view, or by area.extent selection when it shows a part on purpose

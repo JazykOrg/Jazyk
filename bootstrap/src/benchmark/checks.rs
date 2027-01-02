@@ -637,6 +637,12 @@ pub fn eval_check(kind: &str, arg: &Value, store: &Store, staged: usize) -> Opti
                 .find(|c| c.subject == store.resolve_id(vid) && c.limit == limit)
                 .map(|c| format!("{}: {} {} > {}", vid, c.count, limit, c.soft))
         }
+        "diagnosticCount" => {
+            let rule = arg["rule"].as_str().unwrap_or_default();
+            let open = store.graph.diagnostics.values();
+            let n = open.filter(|d| d.lifecycle == "open" && d.rule == rule);
+            within(n.count(), arg, &format!("{rule} diagnostics"))
+        }
         "diagnosticAbsent" => {
             let rule = arg["rule"].as_str().unwrap_or_default();
             store

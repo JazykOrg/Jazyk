@@ -21,8 +21,8 @@ direction and type.
   `b→a dependency` side by side, each group with its own requirements.
 - `cardinality` on a group: present when every contributing edge that states one states
   the same one. Disagreeing cardinalities leave the group without one. Each requirement's
-  own edge keeps its value, and [`rejudge-pair`](../goals/rejudge-pair.md) sees the
-  disagreement when either requirement changes.
+  own edge keeps its value, and [`review-entity`](../goals/review-entity.md) reads the
+  statements that disagree.
 
 E.g.:
 

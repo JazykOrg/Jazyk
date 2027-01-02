@@ -178,11 +178,11 @@ pub fn run_case(case: &Case) -> ReplayReport {
     };
     // The fixture seeds as a case's does: a derived goal through one commit, an
     // assembled one straight into the graph (docs/benchmark/cases.md#derived-goals).
-    let mut derived: Option<crate::model::Goal> = None;
+    let mut derived: Vec<crate::model::Goal> = Vec::new();
     let mut store = if case.derives_goal() {
         match benchmark::seed_derived(case, &tmp) {
-            Ok((s, g)) => {
-                derived = Some(g);
+            Ok((s, goals)) => {
+                derived = goals;
                 s
             }
             Err(e) => {
@@ -198,7 +198,7 @@ pub fn run_case(case: &Case) -> ReplayReport {
         benchmark::sandbox(case, &tmp)
     };
     let dirty = benchmark::case_dirty_sections(&store, case);
-    let item = match &derived {
+    let item = match derived.first() {
         Some(g) => WorkItem::from_goal(g),
         None => WorkItem {
             task: case.task_type.clone(),
@@ -224,7 +224,7 @@ pub fn run_case(case: &Case) -> ReplayReport {
     }
     // The batch's other goals derive from the same seeded board
     // (docs/benchmark/replays.md#replay-format).
-    let mut extra: Vec<crate::model::Goal> = Vec::new();
+    let mut extra: Vec<crate::model::Goal> = derived.iter().skip(1).cloned().collect();
     if !case.extra_goals.is_empty() {
         let proj = crate::project::Project {
             root: tmp.clone(),
@@ -289,7 +289,7 @@ pub fn run_case(case: &Case) -> ReplayReport {
         &item,
         &case.lint,
         &gs,
-        derived.as_ref(),
+        derived.first(),
         &extra,
     );
     for step in &case.steps {
@@ -307,10 +307,10 @@ pub fn run_case(case: &Case) -> ReplayReport {
     if session.done.is_some() && staged > 0 {
         let commit = session.commit(0, None);
         let ops = std::mem::take(&mut session.staged);
-        if derived.is_some() {
-            store.apply(ops, &commit);
-        } else {
+        if derived.is_empty() {
             store.apply(ops, &item.commit(0, None));
+        } else {
+            store.apply(ops, &commit);
         }
     }
     for (kind, arg) in &case.checks {

@@ -5,7 +5,9 @@ use super::*;
 pub struct ReviewEntity;
 
 // Lookalikes of an entity from the name index: name-similar (a token superset either
-// way, or a shared stem) and related but separate (a name that extends this one).
+// way, or a shared stem) and related but separate (a name that extends this one). One that
+// was kept separate is left out while that decision applies.
+// Mirrors docs/compiler/goals/review-entity.md#hints.
 pub fn lookalikes(store: &Store, id: &str) -> (Vec<(String, String)>, Vec<(String, String)>) {
     let Some(e) = store.graph.entities.get(id) else {
         return (Vec::new(), Vec::new());
@@ -23,6 +25,9 @@ pub fn lookalikes(store: &Store, id: &str) -> (Vec<(String, String)>, Vec<(Strin
         }
         let shared = mine.intersection(&theirs).count();
         if shared == 0 {
+            continue;
+        }
+        if store.status.lookalike(&pair_target(id, oid)).is_some() {
             continue;
         }
         let dice = 2.0 * shared as f64 / (mine.len() + theirs.len()) as f64;
@@ -192,17 +197,37 @@ pub fn unparented_parts(store: &Store, id: &str) -> Vec<(String, String, String)
     out
 }
 
-// The open diagnostics a review lists on an entity and its statements, harness-owned
-// rules aside: the review gate holds one `diagnostics` verdict per id.
-// Mirrors docs/compiler/goals/review-entity.md#gate.
+// Whether a subject of a diagnostic is still there.
+pub fn subject_lives(store: &Store, subject: &str) -> bool {
+    let id = store.resolve_id(subject);
+    store.graph.entities.contains_key(id)
+        || store.graph.requirements.contains_key(id)
+        || store.graph.criteria.contains_key(id)
+        || split_section_ref(subject).is_some_and(|(doc, section)| {
+            let record = store.docs.get(&doc);
+            record.is_some_and(|record| record.sections.contains_key(&section))
+        })
+}
+
+// The open diagnostics that a review can settle, harness-owned rules aside: about the
+// entity itself, a statement the review shows as unread, or a subject that is gone. The
+// review gate holds one `diagnostics` verdict per id.
+// Mirrors docs/compiler/goals/review-entity.md#hints and #gate.
 pub fn review_diagnostics(store: &Store, id: &str) -> Vec<String> {
     let reqs = store.requirements_referencing(id);
     let mut subjects: Vec<&str> = reqs.iter().map(String::as_str).collect();
     subjects.push(id);
-    open_diags_naming(store, &subjects)
-        .into_iter()
-        .map(|(did, _)| did.clone())
-        .collect()
+    let open = open_diags_naming(store, &subjects);
+    if open.is_empty() {
+        return Vec::new();
+    }
+    let unread = unread_part(store, id);
+    let settles = |d: &Diagnostic| {
+        let mut subjects = d.subjects.iter();
+        subjects.any(|s| s == id || unread.shown.contains(s) || !subject_lives(store, s))
+    };
+    let open = open.into_iter().filter(|(_, d)| settles(d));
+    open.map(|(did, _)| did.clone()).collect()
 }
 
 // What the hints of a review list, each with the evidence key its verdict comes under.
@@ -251,26 +276,26 @@ impl GoalKind for ReviewEntity {
         for (id, recs) in by_subject {
             let e = &store.graph.entities[&id];
             let vias: BTreeSet<String> = recs.iter().map(|r| r.via.clone()).collect();
-            let mut requirements: Vec<String> = Vec::new();
-            let mut deleted: Vec<String> = Vec::new();
-            for r in &recs {
-                requirements.extend(str_list(&r.detail["requirements"]));
-                deleted.extend(str_list(&r.detail["deleted"]));
-            }
-            requirements.sort();
-            requirements.dedup();
+            let deleted: Vec<String> = recs
+                .iter()
+                .flat_map(|r| str_list(&r.detail["deleted"]))
+                .collect();
+            let reqs = store.requirements_referencing(&id);
+            let unread = store.unread_statements(&id).len();
+            // The count tells the next part of a long list from the one that was read.
             let change = json!({
                 "via": vias,
-                "requirements": requirements,
+                "statements": reqs.len(),
+                "unread": unread,
                 "deleted": deleted,
             });
             let cause = earliest_cause(&recs);
-            let reqs = store.requirements_referencing(&id);
             let mut hints = vec![format!(
-                "entity-changed via {} in g{}; {} requirement(s) on it",
+                "entity-changed via {} in g{}; {} statement(s) on it, {} unread",
                 vias.iter().cloned().collect::<Vec<_>>().join(", "),
                 cause.as_ref().map(|c| c.generation).unwrap_or(0),
-                reqs.len()
+                reqs.len(),
+                unread
             )];
             let (similar, related) = lookalikes(store, &id);
             if !similar.is_empty() {
@@ -304,26 +329,6 @@ impl GoalKind for ReviewEntity {
                         .join("; ")
                 ));
             }
-            let no_edges: Vec<&String> = reqs
-                .iter()
-                .filter(|r| {
-                    store
-                        .graph
-                        .requirements
-                        .get(*r)
-                        .is_some_and(|q| q.entities.len() >= 2 && q.edges.is_empty())
-                })
-                .collect();
-            if !no_edges.is_empty() {
-                hints.push(format!(
-                    "multi-entity statements without edges (each has its own declare-edges goal; leave the edges to it): {}",
-                    no_edges
-                        .iter()
-                        .map(|s| s.as_str())
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ));
-            }
             // A stated composition whose part has no parent, or a parent disagreeing
             // with the stated whole: the review's contract says to set parent on the
             // part, so name each such edge (both the missing and the mismatch case).
@@ -337,38 +342,23 @@ impl GoalKind for ReviewEntity {
                     parentless.join(", ")
                 ));
             }
-            let mut subjects: Vec<&str> = reqs.iter().map(String::as_str).collect();
-            subjects.push(&id);
-            let diags = open_diags_naming(store, &subjects);
+            let diags = review_diagnostics(store, &id);
             if !diags.is_empty() {
+                let line = |did: &String| {
+                    let d = &store.graph.diagnostics[did];
+                    let mut dead = d.subjects.iter().filter(|s| !subject_lives(store, s));
+                    let dead = match dead.next() {
+                        None => String::new(),
+                        Some(first) => dead.fold(format!(", deleted: {first}"), |all, next| {
+                            format!("{all}, {next}")
+                        }),
+                    };
+                    format!("{} ({}{})", did, d.rule, dead)
+                };
                 hints.push(format!(
                     "{} open diagnostic(s): {}",
                     diags.len(),
-                    diags
-                        .iter()
-                        .map(|(did, d)| {
-                            let dead: Vec<&str> = d
-                                .subjects
-                                .iter()
-                                .filter(|s| {
-                                    !store.graph.requirements.contains_key(*s)
-                                        && !store.graph.entities.contains_key(*s)
-                                })
-                                .map(String::as_str)
-                                .collect();
-                            format!(
-                                "{} ({}{})",
-                                did,
-                                d.rule,
-                                if dead.is_empty() {
-                                    String::new()
-                                } else {
-                                    format!(", deleted: {}", dead.join(", "))
-                                }
-                            )
-                        })
-                        .collect::<Vec<_>>()
-                        .join(", ")
+                    diags.iter().map(line).collect::<Vec<_>>().join(", ")
                 ));
             }
             // The level views around the entity, so a review never guesses a view
@@ -401,7 +391,6 @@ impl GoalKind for ReviewEntity {
                     ));
                 }
             }
-            hints.push(format!("load {}", id));
             hints.push("skill judgment; update_entity, merge_entities, update_requirement, report_diagnostic, resolve_diagnostic".into());
             out.push(build_goal(self, &id, true, change, cause, hints));
         }
@@ -413,7 +402,7 @@ impl GoalKind for ReviewEntity {
     fn pack(&self, store: &Store, batch: &[Goal]) -> String {
         let mut lines = Vec::new();
         for g in batch {
-            lines.push(format!("- {} full", g.target));
+            lines.push(format!("- {} card", g.target));
             let (similar, related) = lookalikes(store, &g.target);
             for (id, _) in similar.iter().chain(related.iter()) {
                 lines.push(format!("- {} stub", id));

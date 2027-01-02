@@ -105,7 +105,8 @@ impl Fixture {
                 },
             );
         }
-        revise(&mut store, "req:a");
+        tie(&mut store, &["req:a", "req:b"]);
+        tie(&mut store, &["req:a", "req:c"]);
         store.save_for_test();
         crate::board::tests::control_auto().save(&project.out);
         Self {
@@ -141,13 +142,13 @@ impl Drop for Fixture {
     }
 }
 
-fn revise(store: &mut Store, id: &str) {
-    let mut batch =
-        crate::store::RecordBatch::after(store.status.generation, &store.status.changes);
-    batch.push(0, crate::store::CHANGE_REQ_REVISED, id, "fields", json!({}));
-    for record in batch.records() {
-        store.status.record_change(record.clone());
-    }
+// A finding on two statements that nobody has judged.
+fn tie(store: &mut Store, subjects: &[&str]) {
+    let id = format!("diag:contradiction-{}", store.graph.diagnostics.len() + 1);
+    let finding = json!({"rule": "contradiction", "severity": "error", "subjects": subjects,
+        "message": "They cannot both hold."});
+    let finding = serde_json::from_value(finding).unwrap();
+    store.graph.diagnostics.insert(id, finding);
 }
 
 fn call(server: &McpServer, name: &str, args: Value) -> Value {
@@ -193,7 +194,7 @@ fn exact_pair_scope_survives_same_generation_repacking_and_never_expands() {
     );
     f.assert_no_work(&server);
 
-    revise(&mut f.store, "req:x");
+    tie(&mut f.store, &["req:x", "req:y"]);
     f.store.save_for_test();
     crate::control::claim_goals(&f.project.out, &batch.id, "other", &batch.goals).unwrap();
     let repacked = crate::board::Board::compute(&f.project, &f.project.out);
@@ -309,7 +310,8 @@ fn exact_preview_retry_returns_only_valid_endpoints_through_workspace() {
     let mut f = Fixture::new("exact-preview-retry-workspace");
     let fanned = crate::goals::tests::fanned_store();
     f.store.graph = fanned.graph;
-    f.store.status.changes = fanned.status.changes;
+    // No finding ties the hub to this one.
+    f.store.graph.diagnostics.remove("diag:contradiction-08");
     for requirement in f.store.graph.requirements.values_mut() {
         requirement.sources.push(SourceRef {
             doc: "docs/a.md".into(),
@@ -327,10 +329,10 @@ fn exact_preview_retry_returns_only_valid_endpoints_through_workspace() {
         false,
     );
     let first = "g:ds_main::rejudge-pair:req:hub~req:p01";
-    let waiting = "g:ds_main::rejudge-pair:req:hub~req:p08";
+    let untied = "g:ds_main::rejudge-pair:req:hub~req:p08";
     let last = "g:ds_main::rejudge-pair:req:hub~req:p12";
     let before = files(&f.project.out);
-    let all_invalid = call(&server, "goals", json!({"reviewPairs":[waiting]}));
+    let all_invalid = call(&server, "goals", json!({"reviewPairs":[untied]}));
     assert_eq!(all_invalid["validScope"], json!([]));
     assert!(all_invalid.get("eligibleScope").is_none());
     assert!(all_invalid.get("reviewEndpoints").is_none());
@@ -339,7 +341,7 @@ fn exact_preview_retry_returns_only_valid_endpoints_through_workspace() {
         .handle(
             "tools/call",
             &json!({
-                "name":"goals", "arguments":{"reviewPairs":[first, waiting, last]}
+                "name":"goals", "arguments":{"reviewPairs":[first, untied, last]}
             }),
         )
         .unwrap();
@@ -352,7 +354,7 @@ fn exact_preview_retry_returns_only_valid_endpoints_through_workspace() {
     );
     assert_eq!(
         refused["mismatches"],
-        json!([{"index":1,"goal":waiting,"reason":"waiting"}])
+        json!([{"index":1,"goal":untied,"reason":"not-open"}])
     );
     let scope = refused["validScope"].as_array().unwrap();
     assert!(refused.get("eligibleScope").is_none());
@@ -415,12 +417,13 @@ fn an_exact_scope_gives_its_opening_again() {
     assert_eq!(again, opened);
 }
 
+// A verdict writes the decision of its pair and nothing else, and opens no further goal.
+// Mirrors docs/compiler/goals/rejudge-pair.md#created-when.
 #[test]
-fn pure_pair_checkpoint_records_the_refilled_goal_and_its_cause() {
-    let mut f = Fixture::new("exact-pair-checkpoint-refill");
+fn a_pair_checkpoint_records_its_verdict_and_opens_nothing() {
+    let mut f = Fixture::new("exact-pair-checkpoint");
     let fanned = crate::goals::tests::fanned_store();
     f.store.graph = fanned.graph;
-    f.store.status.changes = fanned.status.changes;
     for requirement in f.store.graph.requirements.values_mut() {
         requirement.sources.push(SourceRef {
             doc: "docs/a.md".into(),
@@ -431,10 +434,9 @@ fn pure_pair_checkpoint_records_the_refilled_goal_and_its_cause() {
     f.store.save_for_test();
     let server = f.server();
     let settled = "g:rejudge-pair:req:hub~req:p01";
-    let refilled = "g:rejudge-pair:req:hub~req:p08";
+    let other = "g:rejudge-pair:req:hub~req:p08";
     let prior = crate::board::Board::compute(&f.project, &f.project.out);
-    assert!(prior.is_ready(settled));
-    assert!(prior.waiting.contains_key(refilled));
+    assert!(prior.is_ready(settled) && prior.is_ready(other));
     let preview = call(&server, "goals", json!({"reviewPairs":[settled]}));
     let opening = call(
         &server,
@@ -445,7 +447,7 @@ fn pure_pair_checkpoint_records_the_refilled_goal_and_its_cause() {
     let result = call(
         &server,
         "settle_pairs",
-        json!({"verdicts":[{"goal":settled,"verdict":"consistent","justification":"The requirements describe distinct compatible gateway duties."}]}),
+        json!({"verdicts":[{"goal":settled,"verdict":"contradiction","justification":"The gateway cannot both reject and drop a token."}]}),
     );
     assert_eq!(result["settled"], json!([settled]), "{result}");
     let done = call(
@@ -456,7 +458,10 @@ fn pure_pair_checkpoint_records_the_refilled_goal_and_its_cause() {
     assert_eq!(done["committed"], true, "{done}");
     assert_eq!(done["applied"], 0);
     assert_eq!(done["resolved"], json!([settled]));
-    assert_eq!(done["opened"], json!([refilled]));
+    assert!(
+        done["opened"].as_array().is_none_or(Vec::is_empty),
+        "{done}"
+    );
 
     let generation = done["generation"].as_u64().unwrap();
     let entry = crate::goals::read_journal_entry(
@@ -467,15 +472,14 @@ fn pure_pair_checkpoint_records_the_refilled_goal_and_its_cause() {
     assert_eq!(entry.work_id.as_deref(), opening["workId"].as_str());
     assert!(entry.mutations.is_empty());
     assert_eq!(entry.resolved_goals[0].goal, settled);
+    assert!(entry.opened_goals.is_empty());
     let after = crate::board::Board::compute(&f.project, &f.project.out);
-    assert!(after.is_ready(refilled));
+    assert!(after.is_ready(other));
     assert!(!after.open(settled));
-    assert!(!after.waiting.contains_key(refilled));
-    assert_eq!(entry.opened_goals.len(), 1);
-    assert_eq!(entry.opened_goals[0].goal, refilled);
+    let store = Store::load(&f.project.out);
     assert_eq!(
-        Some(&entry.opened_goals[0].cause),
-        after.goal(refilled).unwrap().cause.as_ref()
+        store.decisions.pairs["req:hub~req:p01"].verdict,
+        "diagnosed"
     );
 }
 

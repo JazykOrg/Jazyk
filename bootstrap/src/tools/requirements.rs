@@ -1031,11 +1031,18 @@ impl ToolSession {
         let keep = self.canon_req_id(&Self::str_arg(args, "keep")?)?;
         let absorb = self.canon_req_id(&Self::str_arg(args, "absorb")?)?;
         let reason = Self::str_arg(args, "reason")?;
+        let before = self.ended_by_merges();
         self.stage(Op::MergeRequirements {
             keep: keep.clone(),
             absorb,
             reason,
         })?;
-        Ok(json!({"id": keep, "merged": true}))
+        let mut reply = json!({"id": keep, "merged": true});
+        let ended = self.ended_by_merges();
+        let ended: Vec<&String> = ended.difference(&before).collect();
+        if !ended.is_empty() {
+            reply["resolved"] = json!(ended);
+        }
+        Ok(reply)
     }
 }

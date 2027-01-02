@@ -31,9 +31,7 @@ pub fn estimate(store: &Store, g: &Goal) -> usize {
             800 + 700 * proposals
         }
         "rejudge-pair" => {
-            // Both sides load full plus their neighbor stubs: the cost follows
-            // the statements, never a flat guess (a 13-pair batch of long
-            // statements does not fit where 13 flat guesses said it would).
+            // Both sides load full: the cost follows the statements.
             let side = |id: &str| {
                 store
                     .graph
@@ -47,7 +45,7 @@ pub fn estimate(store: &Store, g: &Goal) -> usize {
                 None => 1_400,
             }
         }
-        "review-entity" => 1_500 + 140 * store.requirements_referencing(&g.target).len(),
+        "review-entity" => 1_500 + goals::review_room(store, &g.target),
         // The listed requirements load full and each yields two or three criteria.
         "derive-criteria" => {
             900 + 700
@@ -161,10 +159,9 @@ impl Board {
             std::cmp::Reverse(if by_age { self.age(&g.id) } else { 0 })
         };
         let executor = |g: &Goal| proj.executors.resolve(&g.kind, &g.class).map(String::from);
-        // Group key: class, tier, executor, kind, whether nobody asked for the text, and
-        // whether a pair is optional. GC goals sit after the compile tiers, mandatory before
-        // optional.
-        type Key = (u8, u8, Option<String>, String, bool, bool);
+        // Group key: class, tier, executor, kind, and whether nobody asked for the text. GC
+        // goals sit after the compile tiers, mandatory before optional.
+        type Key = (u8, u8, Option<String>, String, bool);
         let mut groups: BTreeMap<Key, Vec<&Goal>> = BTreeMap::new();
         for g in ready {
             let key = match Class::parse(&g.class) {
@@ -182,7 +179,6 @@ impl Board {
                         g.kind.clone()
                     },
                     self.unasked.contains(&g.id),
-                    g.kind == "rejudge-pair" && !g.mandatory,
                 ))
                 .or_default()
                 .push(g);
@@ -221,23 +217,8 @@ impl Board {
                 .saturating_sub(skills_size(names))
                 .max(6_000)
         };
-        // The closest pairs first, whatever entities they name. One that parked comes back
-        // before them. Mirrors docs/compiler/reconciler.md#batching.
-        let by_closeness = |members: &[&Goal]| -> Vec<(String, Vec<String>)> {
-            let mut pairs: Vec<&&Goal> = members.iter().collect();
-            pairs.sort_by_cached_key(|g| {
-                let score = self.closeness.get(&g.id).copied().unwrap_or(0);
-                let parked = matches!(g.state, GoalState::Parked);
-                (!parked, std::cmp::Reverse(score), g.id.clone())
-            });
-            vec![(String::new(), pairs.iter().map(|g| g.id.clone()).collect())]
-        };
-        for ((class, tier, exec, kind, _unasked, _optional), members) in groups {
-            let pairs = kind == "rejudge-pair";
-            let mut localities = match pairs {
-                true => by_closeness(&members),
-                false => self.localities(store, &members),
-            };
+        for ((class, tier, exec, _kind, _unasked), members) in groups {
+            let mut localities = self.localities(store, &members);
             localities.sort_by_cached_key(|(label, ids)| {
                 let goals = || ids.iter().filter_map(|id| self.goal(id));
                 let resumed = goals().any(|g| matches!(g.state, GoalState::Parked));
@@ -249,9 +230,6 @@ impl Board {
             let mut size = 0usize;
             let mut sections = 0usize;
             let mut criteria = 0usize;
-            // The requirements the batch already loads: a pair pays only for the sides
-            // the batch does not hold yet (docs/compiler/reconciler.md#batching).
-            let mut charged: BTreeSet<String> = BTreeSet::new();
             let flush = |current: &mut Vec<String>,
                          skills: &mut Vec<&str>,
                          label: &mut String,
@@ -279,11 +257,10 @@ impl Board {
                     size = 0;
                     sections = 0;
                     criteria = 0;
-                    charged.clear();
                 }
                 // The newest evidence first, then parked goals, sections in document order,
                 // deepest abstraction first. Development starts before standalone binding
-                // within a locality. Pairs have their order.
+                // within a locality.
                 let in_order = |id: &String| {
                     let g = self.goal(id).unwrap();
                     let age = (g.kind != "reconcile-section").then(|| recent(g));
@@ -297,32 +274,10 @@ impl Board {
                     };
                     (age, parked, kind, order, id.clone())
                 };
-                if !pairs {
-                    ids.sort_by_cached_key(in_order);
-                }
+                ids.sort_by_cached_key(in_order);
                 for id in ids {
                     let g = self.goal(&id).unwrap();
-                    let sides: Vec<String> = match (g.kind.as_str(), g.target.split_once('~')) {
-                        ("rejudge-pair", Some((a, b))) => vec![a.to_string(), b.to_string()],
-                        _ => Vec::new(),
-                    };
-                    let mut cost = if sides.is_empty() {
-                        estimate(store, g)
-                    } else {
-                        let side = |id: &str| {
-                            store
-                                .graph
-                                .requirements
-                                .get(store.resolve_id(id))
-                                .map(|r| 260 + r.statement.len() + 90 * r.entities.len())
-                                .unwrap_or(400)
-                        };
-                        700 + sides
-                            .iter()
-                            .filter(|x| !charged.contains(*x))
-                            .map(|x| side(x))
-                            .sum::<usize>()
-                    };
+                    let cost = estimate(store, g);
                     let is_section = g.kind == "reconcile-section";
                     let is_criteria = g.kind == "derive-criteria";
                     let max_sections =
@@ -342,9 +297,6 @@ impl Board {
                         size = 0;
                         sections = 0;
                         criteria = 0;
-                        charged.clear();
-                        // A fresh batch holds none of the pair's sides yet.
-                        cost = estimate(store, g);
                         with_goal = goals::skills_for(&g.kind, store, &g.target);
                     }
                     if current.is_empty() {
@@ -359,14 +311,12 @@ impl Board {
                     if is_criteria {
                         criteria += 1;
                     }
-                    charged.extend(sides);
                 }
                 if wall {
                     flush(&mut current, &mut skills, &mut label, &mut batches);
                     size = 0;
                     sections = 0;
                     criteria = 0;
-                    charged.clear();
                 }
             }
             flush(&mut current, &mut skills, &mut label, &mut batches);
@@ -379,23 +329,7 @@ impl Board {
             let goals = b.goals.iter().filter_map(|id| self.goal(id));
             goals.map(recent).min()
         };
-        // The batches of pairs stand in the order of their closeness here and keep it: a
-        // looser one never counts as newer than a closer one.
-        let mut pairs: BTreeMap<String, (Option<std::cmp::Reverse<u64>>, usize)> = BTreeMap::new();
-        let mut closer = None;
-        for (at, b) in batches.iter().enumerate() {
-            if let Some(first) = b
-                .goals
-                .first()
-                .filter(|id| self.closeness.contains_key(*id))
-            {
-                closer = newest(b).max(closer);
-                pairs.insert(first.clone(), (closer, at));
-            }
-        }
         let rank = |b: &Batch| {
-            let of_pairs = b.goals.first().and_then(|first| pairs.get(first));
-            let (newest, order) = of_pairs.copied().unwrap_or((newest(b), usize::MAX));
             let parked = b
                 .goals
                 .iter()
@@ -424,11 +358,10 @@ impl Board {
                 (!extracts, self.is_unasked(b)),
                 b.tier.unwrap_or(0),
                 optional,
-                newest,
+                newest(b),
                 !parked,
                 level,
                 generation,
-                order,
                 b.locality.clone(),
             )
         };

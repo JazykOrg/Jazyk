@@ -4,4 +4,4 @@ used_by:
   - "bootstrap/src/goals/rejudge_pair.rs"
 ---
 <!-- {}: the findings on the pair. -->
-skill judgment; {} stands on the pair and names another statement too: settle_pairs verdict contradiction (or duplicate) carries it and files nothing, consistent is right when these two agree and the conflict is with the other one
+skill judgment; {} stands on the pair and names another statement too: settle_pairs verdict contradiction lets a standing contradiction stand and files nothing, duplicate merges the two, consistent is right when these two agree and the conflict is with the other one

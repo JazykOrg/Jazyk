@@ -218,10 +218,10 @@ any alternative the requirements support), `freeform: true`. The commit writes
 
 ### After the split
 
-- Compile goals reopen in the cone and the loop runs them before returning: the commit
-  writes `entity-changed` on the target and each sub-entity
-  ([`review-entity`](./review-entity.md)), `requirement-revised` on each moved statement
-  ([`rejudge-pair`](./rejudge-pair.md)), and the ledger comparison flags the target's
+- The split is a judgment of its own, so it opens no review by itself. A sub-entity takes
+  over [what was read](./review-entity.md#the-record-of-a-review) of its statements. A
+  statement that the session rewrote, or moved to an entity that existed before, is unread
+  there and opens one. The ledger comparison flags the target's
   changed fact set for [`generate`](./generate.md)
   ([compile and garbage collection](../compilation.md#compile-and-garbage-collection)).
 - Relationships and state machines recompute at commit. Containment navigation

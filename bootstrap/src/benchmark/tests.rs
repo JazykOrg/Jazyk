@@ -95,7 +95,7 @@ fn runtime_fixture_is_a_real_project_with_private_state() {
         stale_anchors: Vec::new(),
         proposals: Vec::new(),
     };
-    let mut worker = case_session(store.clone(), &item, &case.lint, &gs, None).session;
+    let mut worker = case_session(store.clone(), &item, &case.lint, &gs, &[]).session;
     worker
         .dispatch(
             "begin_generation",
@@ -141,7 +141,7 @@ fn deliverable_cases_read_the_contracts_live_runs_read() {
         stale_anchors: Vec::new(),
         proposals: Vec::new(),
     };
-    let cs = case_session(store, &item, &case.lint, &gs, None);
+    let cs = case_session(store, &item, &case.lint, &gs, &[]);
     let contract = crate::gen::contract();
     assert_eq!(cs.prompt.matches(contract.as_str()).count(), 1);
     assert_eq!(cs.prompt.matches(crate::task_runtime::PROMPT).count(), 1);
@@ -158,10 +158,11 @@ fn deliverable_cases_read_the_contracts_live_runs_read() {
 
     let case = cases.iter().find(|c| c.name == "bind-descriptor").unwrap();
     let tmp = own_dir("opening-contract-bind");
-    let (store, goal) = seed_derived(case, &tmp).unwrap();
+    let (store, goals) = seed_derived(case, &tmp).unwrap();
+    let goal = &goals[0];
     let gs = fixture_gen_settings(&tmp).unwrap();
-    let item = crate::model::WorkItem::from_goal(&goal);
-    let cs = case_session(store, &item, &case.lint, &gs, Some(&goal));
+    let item = crate::model::WorkItem::from_goal(goal);
+    let cs = case_session(store, &item, &case.lint, &gs, &goals);
     assert!(!cs.prompt.contains(contract.as_str()));
     assert_eq!(cs.prompt.matches(crate::task_runtime::PROMPT).count(), 1);
     let mut worker = cs.session;
@@ -201,7 +202,7 @@ fn a_case_session_prompt_carries_the_open_batch_protocol() {
         worker: "agentic".into(),
         code: vec!["**".into()],
     };
-    let cs = case_session(store, &item, &case.lint, &gs, None);
+    let cs = case_session(store, &item, &case.lint, &gs, &[]);
     assert!(cs.prompt.contains("which is already open"), "{}", cs.prompt);
     assert!(
         !cs.prompt.contains("First call `begin_goals`"),
@@ -234,9 +235,9 @@ fn a_case_batch_lists_the_sections_that_owe_a_mark() {
 #[test]
 fn parses_all_embedded_cases() {
     let cases = parse_cases();
-    // Thirty-three files; review, verify-judge, rejudge-pair, dedupe-candidates,
+    // Thirty-four files; review, verify-judge, rejudge-pair, dedupe-candidates,
     // abstract-entity, and declare-edges hold two blocks each, feature-loop four.
-    assert_eq!(cases.len(), 42);
+    assert_eq!(cases.len(), 43);
     // The new tiers parse with their pars and fixtures.
     let gen = cases.iter().find(|c| c.name == "gen-basic").unwrap();
     assert_eq!(gen.tier, "generation");
@@ -278,7 +279,7 @@ fn parses_all_embedded_cases() {
     assert_eq!(extract.checks.len(), 6);
     // Tier defaults to extraction; the review and structure cases declare theirs.
     assert_eq!(extract.tier, "extraction");
-    assert_eq!(cases.iter().filter(|c| c.tier == "review").count(), 11);
+    assert_eq!(cases.iter().filter(|c| c.tier == "review").count(), 12);
     assert_eq!(cases.iter().filter(|c| c.tier == "structure").count(), 6);
     // A conversation case has a request, and no goal to derive or assemble.
     let loops: Vec<&Case> = cases.iter().filter(|c| c.tier == "loop").collect();
@@ -354,13 +355,17 @@ pub(super) fn own_dir(name: &str) -> std::path::PathBuf {
 fn derived_cases_seed_and_derive_their_goal() {
     let cases = parse_cases();
     let derived: Vec<&Case> = cases.iter().filter(|c| c.derives_goal()).collect();
-    assert_eq!(derived.len(), 14);
+    assert_eq!(derived.len(), 15);
     for case in derived {
         let tmp = own_dir(&case.name);
-        let (store, goal) =
+        let (store, goals) =
             seed_derived(case, &tmp).unwrap_or_else(|e| panic!("{}: {}", case.name, e));
-        assert_eq!(goal.kind, case.kind, "{}", case.name);
-        assert_eq!(goal.target, case.target, "{}", case.name);
+        let goal = &goals[0];
+        assert!(goals.iter().all(|g| g.kind == case.kind), "{}", case.name);
+        match case.target.as_str() {
+            "*" => assert!(goals.len() > 1, "{}", case.name),
+            target => assert_eq!((goals.len(), goal.target.as_str()), (1, target)),
+        }
         // Every fixture quote locates, or the case is unwinnable.
         for (id, r) in &store.graph.requirements {
             let s = r.sources.first().unwrap();
@@ -382,13 +387,15 @@ fn derived_cases_seed_and_derive_their_goal() {
             }
         }
         // No check is satisfied by the untouched fixture where the case expects
-        // work: the planted trap is real.
+        // work: the planted trap is real. A finding that holds expects none.
         let vacuous = case
             .checks
             .iter()
             .all(|(kind, arg)| eval_check(kind, arg, &store, 0).is_none());
-        let expects_no_work =
-            case.name == "dedupe-candidates-separate" || case.name == "declare-edges-none";
+        let expects_no_work = matches!(
+            case.name.as_str(),
+            "dedupe-candidates-separate" | "declare-edges-none" | "rejudge-pair-contradiction"
+        );
         assert_eq!(
             !vacuous, !expects_no_work,
             "{}: vacuous={}",

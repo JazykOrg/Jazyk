@@ -270,6 +270,143 @@ fn a_prompt_can_propose_to_take_text_out() {
     );
 }
 
+// A session whose graph quotes two documents that disagree.
+fn claims_and_refunds() -> ToolSession {
+    let mut t = session();
+    let quoted = |doc: &str, text: &str, quote: &str| Requirement {
+        sources: vec![SourceRef {
+            doc: doc.into(),
+            section: "/terms".into(),
+            quote: quote.into(),
+        }],
+        ..quoted_req(text, &["ent:customer"], quote)
+    };
+    let claim = "A claim is answered within 30 days.";
+    let refund = "Claims get an answer after a week.";
+    let store = t.snapshot_mut();
+    for (doc, text) in [
+        (
+            "claims.md",
+            format!("# Terms\nA refund is paid within 30 days. {claim}\n\n    limit: 30 days\n"),
+        ),
+        ("refunds.md", format!("# Terms\n{refund}\n")),
+    ] {
+        let record = DocRecord {
+            content_hash: hash_hex(&text),
+            sections: crate::md::parse_sections(&text),
+            coverage: BTreeMap::new(),
+        };
+        store.docs.insert(doc.into(), record);
+    }
+    let requirements = &mut store.graph.requirements;
+    requirements.insert(
+        "req:claims-1".into(),
+        quoted(
+            "claims.md",
+            "A claim gets its answer in thirty days.",
+            claim,
+        ),
+    );
+    requirements.insert(
+        "req:refunds-1".into(),
+        quoted("refunds.md", "A claim gets its answer in a week.", refund),
+    );
+    t
+}
+
+fn options(edits: &[Value]) -> Value {
+    let options: Vec<Value> = edits
+        .iter()
+        .map(|edit| json!({"label": "This one", "edit": edit}))
+        .collect();
+    json!({"question": "How long does an answer take?", "options": options})
+}
+
+// An option names the statement it corrects, and the engine finds the text.
+// Mirrors docs/compiler/model/diagnostic.md#prompts.
+#[test]
+fn an_option_names_the_statement_it_corrects() {
+    let t = claims_and_refunds();
+    let edit = |edit: Value| {
+        let prompt = t.parse_prompt(&options(&[edit])).unwrap().unwrap();
+        let edit = prompt.options[0].edit.clone().unwrap();
+        (edit.doc, edit.old_text, edit.new_text)
+    };
+    let stored = |doc: &str, old: &str, new: &str| (doc.to_string(), old.into(), new.into());
+    assert_eq!(
+        edit(
+            json!({"subject": "req:refunds-1", "old_text": "after a week", "new_text": "within 30 days"})
+        ),
+        stored("refunds.md", "after a week", "within 30 days")
+    );
+    // Without words the whole quote changes.
+    assert_eq!(
+        edit(json!({"subject": "refunds-1", "new_text": "Claims get an answer in 30 days."})),
+        stored(
+            "refunds.md",
+            "Claims get an answer after a week.",
+            "Claims get an answer in 30 days."
+        )
+    );
+    // Another sentence of the section holds the same words, so the quote says which one.
+    assert_eq!(
+        edit(
+            json!({"subject": "req:claims-1", "old_text": "within 30 days", "new_text": "within a week"})
+        ),
+        stored(
+            "claims.md",
+            "A claim is answered within 30 days.",
+            "A claim is answered within a week."
+        )
+    );
+    // The value of an example stands beside the quote.
+    assert_eq!(
+        edit(json!({"subject": "req:claims-1", "old_text": "limit: 30", "new_text": "limit: 7"})),
+        stored("claims.md", "limit: 30", "limit: 7")
+    );
+}
+
+// A reader of the statements does not know how the documents word them. One error shows
+// the quotes of every option that missed, so one more call is enough.
+// Mirrors docs/compiler/model/diagnostic.md#prompts.
+#[test]
+fn one_error_shows_the_quotes_of_every_option_that_missed() {
+    let mut t = claims_and_refunds();
+    let missed = options(&[
+        json!({"subject": "req:claims-1", "old_text": "in thirty days", "new_text": "in a week"}),
+        json!({"subject": "req:refunds-1", "old_text": "in a week", "new_text": "in thirty days"}),
+    ]);
+    let refused = t.parse_prompt(&missed).unwrap_err();
+    assert_eq!(refused.rule, "bad-prompt");
+    for shown in [
+        "option 0",
+        "claims.md#/terms: \"A claim is answered within 30 days.\"",
+        "option 1",
+        "refunds.md#/terms: \"Claims get an answer after a week.\"",
+    ] {
+        assert!(refused.message.contains(shown), "{}", refused.message);
+    }
+    // A derived statement has no text to change.
+    let derived = Requirement {
+        sources: Vec::new(),
+        ..quoted_req("An answer takes a while.", &["ent:customer"], "")
+    };
+    t.snapshot_mut()
+        .graph
+        .requirements
+        .insert("req:claims-2".into(), derived);
+    let refused = t
+        .parse_prompt(&options(&[
+            json!({"subject": "req:claims-2", "new_text": "It takes a week."}),
+        ]))
+        .unwrap_err();
+    assert!(
+        refused.message.contains("quotes no document"),
+        "{}",
+        refused.message
+    );
+}
+
 // An edit option's facts are gated at report time: a requirement quoted from the
 // edit's section, an editable field, a value the update_requirement gates accept.
 // Mirrors docs/compiler/model/diagnostic.md#prompts.

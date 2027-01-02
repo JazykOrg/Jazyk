@@ -157,7 +157,7 @@ pub fn run_goal(llm: &Llm, root: &std::path::Path, goal_id: &str, force: bool) -
         &Default::default(),
         &gs,
         Some(&transcript),
-        Some(&goal),
+        std::slice::from_ref(&goal),
     );
     let code = match failed {
         Some(TurnFail::Abort(why)) => {
@@ -345,14 +345,14 @@ verdict: unmeasured  the endpoint never produced a completion ({})",
             // the board; a fixture error fails the case before any turn runs.
             // Mirrors docs/benchmark/cases.md#derived-goals.
             let mut fixture_error: Option<String> = None;
-            let mut derived_goal: Option<Goal> = None;
+            let mut derived: Vec<Goal> = Vec::new();
             let mut store = if case.is_conversation() {
                 fixture_error = seed_conversation(case, &tmp).err();
                 Store::load(&tmp.join(".jazyk/ds_main"))
             } else if case.derives_goal() {
                 match seed_derived(case, &tmp) {
-                    Ok((s, g)) => {
-                        derived_goal = Some(g);
+                    Ok((s, goals)) => {
+                        derived = goals;
                         s
                     }
                     Err(e) => {
@@ -365,7 +365,7 @@ verdict: unmeasured  the endpoint never produced a completion ({})",
                 sandbox(case, &tmp)
             };
             let dirty = case_dirty_sections(&store, case);
-            let item = match &derived_goal {
+            let item = match derived.first() {
                 Some(g) => WorkItem::from_goal(g),
                 None => WorkItem {
                     task: case.task_type.clone(),
@@ -441,15 +441,15 @@ verdict: unmeasured  the endpoint never produced a completion ({})",
                         &case.lint,
                         &gs,
                         Some(&transcript),
-                        derived_goal.as_ref(),
+                        &derived,
                     );
                     let staged = staged_ops.len();
                     let failed = failed.or_else(|| {
                         // A derived goal keeps the session's journal resolution.
-                        let commit = if derived_goal.is_some() {
-                            commit
-                        } else {
+                        let commit = if derived.is_empty() {
                             item.commit(rounds_n, Some(0))
+                        } else {
+                            commit
                         };
                         apply_case_mutations(&mut store, staged_ops, &commit)
                             .err()

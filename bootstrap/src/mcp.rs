@@ -195,8 +195,8 @@ enum CaseWork {
 #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 struct CaseGoal {
     item: WorkItem,
-    // The goal the fixture derived, when the kind derives one.
-    derived: Option<crate::model::Goal>,
+    // The goals the fixture derived, when the kind derives them.
+    derived: Vec<crate::model::Goal>,
     session: ToolSession,
 }
 

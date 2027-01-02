@@ -45,6 +45,9 @@ pub fn edit(proj: &Project, out: &Path, body: &Value) -> Result<Value, super::Re
     {
         return Err((400, "A human decision note is required".into()));
     }
+    if tool == "suppress_diagram_coverage" && args["expectedAreaHash"].as_str().is_none() {
+        return Err((400, "expectedAreaHash is required".into()));
+    }
     let server = McpServer::new(proj.clone(), out.into(), vec!["chat".into()], true);
     let reply = server.commit_graph_edits(
         &[(tool.into(), args.clone())],

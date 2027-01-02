@@ -33,7 +33,7 @@ pub(super) fn doc_stem(doc: &str) -> String {
 }
 
 // Number of ancestors of an entity (a root has depth 0). Bounded against a cycle.
-fn depth_of(store: &Store, id: &str) -> usize {
+pub(super) fn depth_of(store: &Store, id: &str) -> usize {
     let mut cur = id;
     let mut depth = 0;
     while let Some(p) = store

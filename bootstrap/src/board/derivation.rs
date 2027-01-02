@@ -30,10 +30,11 @@ pub(super) fn is_open(g: &Goal) -> bool {
     matches!(g.state, GoalState::Open | GoalState::Parked)
 }
 
-// These goals depend on the current proposals or ledger comparison, even if
-// the target still exists. Mirrors docs/compiler/reconciler.md#parked-and-failed.
+// These goals depend on the current proposals, the current ledger comparison, or the
+// diagrams there are, even if the target still exists.
+// Mirrors docs/compiler/reconciler.md#parked-and-failed.
 fn needs_current_finding(kind: &str) -> bool {
-    kind == "place-anchors" || LEDGER_KINDS.contains(&kind)
+    ["place-anchors", "diagram-coverage"].contains(&kind) || LEDGER_KINDS.contains(&kind)
 }
 
 // The document a goal's target lives in, when it has one.
@@ -204,8 +205,6 @@ fn memo_key(proj: &Project, out: &Path) -> String {
 // can start.
 struct GoalList {
     goals: Vec<Goal>,
-    waiting: BTreeMap<String, goals::WaitingPair>,
-    closeness: BTreeMap<String, usize>,
     dropped_parked: Vec<String>,
     parked_reasons: BTreeMap<String, String>,
     reopened: Vec<String>,
@@ -215,17 +214,10 @@ struct GoalList {
 impl GoalList {
     // The goals of the kinds somebody asks for.
     fn derive(store: &Store, gen: &GenSettings, wanted: impl Fn(&str) -> bool) -> GoalList {
-        // The pair plan is computed once: its open goals stand in for the kind's
-        // derivation, its waiting pairs ride on the board.
-        let pairs = match wanted("rejudge-pair") {
-            true => goals::pair_plan(store),
-            false => goals::PairPlan::default(),
-        };
         let mut goals: Vec<Goal> = REGISTRY
             .iter()
-            .filter(|k| k.kind() != "rejudge-pair" && wanted(k.kind()))
+            .filter(|k| wanted(k.kind()))
             .flat_map(|k| k.derive_goals(store, gen))
-            .chain(pairs.open)
             .collect();
         goals.sort_by(|a, b| a.id.cmp(&b.id));
         goals.dedup_by(|a, b| a.id == b.id);
@@ -333,8 +325,6 @@ impl GoalList {
         goals.sort_by(|a, b| a.id.cmp(&b.id));
         GoalList {
             goals,
-            waiting: pairs.waiting,
-            closeness: pairs.scores,
             dropped_parked,
             parked_reasons,
             reopened,
@@ -471,8 +461,6 @@ impl Board {
         let gen = GenSettings::resolve(proj);
         let GoalList {
             mut goals,
-            waiting,
-            closeness,
             dropped_parked,
             parked_reasons,
             reopened,
@@ -634,7 +622,7 @@ impl Board {
             if unasked.contains(&o.id) {
                 continue;
             }
-            if !o.mandatory || goals::tier(&o.kind).is_none_or(|t| t > 2) {
+            if goals::tier(&o.kind).is_none_or(|t| t > 2) {
                 continue;
             }
             match goals::pair_members(&o.target) {
@@ -736,8 +724,6 @@ impl Board {
             records,
             by_id,
             open_kinds,
-            waiting,
-            closeness,
             outside,
             read_elsewhere: (0, 0),
             selected: crate::selection::current().is_some(),

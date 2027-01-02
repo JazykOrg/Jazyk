@@ -9,11 +9,13 @@ mod gc;
 mod journal;
 mod lock;
 mod mutations;
-mod neighbors;
 mod open_work;
+mod pairs;
 mod prose;
 mod requirement_concepts;
+mod reviews;
 mod sync;
+mod text;
 
 // A fresh directory per call: parallel tests each hold a store of their own, so a
 // commit never finds another test's generation on disk (`store-moved`).

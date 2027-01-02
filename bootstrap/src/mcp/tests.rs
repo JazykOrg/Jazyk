@@ -2,6 +2,7 @@ use super::server::{instructions_for, instructions_in};
 use super::*;
 
 mod authority;
+mod build_session;
 mod catalog;
 mod chat;
 mod follow_ups;

@@ -232,7 +232,7 @@ pub(crate) fn render_sets_overview(summary: &serde_json::Value) -> String {
             "not compiled (optional: `jazyk compile` starts model sessions)".to_string()
         } else {
             format!(
-                "{}, generation {}, verdict {verdict}",
+                "{}, local generation {}, verdict {verdict}",
                 set["state"].as_str().unwrap_or("?"),
                 set["generation"].as_u64().unwrap_or(0),
             )
@@ -324,7 +324,13 @@ pub(super) fn committed_status(proj: &Project, store: &Store) -> serde_json::Val
                     .unwrap_or_else(|| l.sessions * 100 / c.sessions.max(1));
                 json!({"kind": kind, "share": share})
             });
-        json!({"sessions": c.sessions, "tokens": c.tokens, "top": top})
+        json!({
+            "sessions": c.sessions,
+            "unmeasured": c.unmeasured,
+            "tokens": c.tokens,
+            "top": top,
+            "model": c.main_model(),
+        })
     } else {
         serde_json::Value::Null
     };
@@ -481,7 +487,7 @@ fn add_status_board(
 pub(crate) fn render_status(r: &serde_json::Value) -> String {
     let mut s = String::new();
     s.push_str(&format!(
-        "store: version {}, generation {}\n",
+        "store: version {}, local generation {}\n",
         r["version"], r["generation"]
     ));
     s.push_str(&format!(
@@ -548,14 +554,23 @@ pub(crate) fn render_status(r: &serde_json::Value) -> String {
         s.push_str(&format!("medium: {}\n", m));
     }
     s.push_str(&format!("{}\n", r["shape"]["line"].as_str().unwrap_or("")));
-    if let Some(cost) = r["cost"].as_object() {
-        let tokens = cost["tokens"].as_u64().unwrap_or(0);
-        let tokens = if tokens >= 1000 {
-            format!("{}k", tokens / 1000)
-        } else {
-            tokens.to_string()
+    let cost = &r["cost"];
+    if cost.is_object() {
+        let n = |key: &str| cost[key].as_u64().unwrap_or(0);
+        let unmeasured = match n("unmeasured") {
+            0 => String::new(),
+            unmeasured => format!(" ({unmeasured} unmeasured)"),
         };
-        let mut line = format!("cost: {} sessions, {} tokens", cost["sessions"], tokens);
+        // No figure from any session is an unknown spend, never a free one.
+        let tokens = match n("tokens") {
+            0 if n("unmeasured") > 0 => "tokens unknown".to_string(),
+            tokens => format!("{} tokens", crate::costs::short(tokens)),
+        };
+        let sessions = match n("sessions") {
+            1 => "1 session".to_string(),
+            sessions => format!("{sessions} sessions"),
+        };
+        let mut line = format!("cost: {sessions}{unmeasured}, {tokens}");
         if let Some(top) = cost["top"].as_object() {
             if top["share"].as_u64().unwrap_or(0) > 0 {
                 line.push_str(&format!(
@@ -564,6 +579,9 @@ pub(crate) fn render_status(r: &serde_json::Value) -> String {
                     top["kind"].as_str().unwrap_or("")
                 ));
             }
+        }
+        if let Some(model) = cost["model"].as_str() {
+            line.push_str(&format!(", {model}"));
         }
         s.push_str(&line);
         s.push('\n');

@@ -414,7 +414,8 @@ the docs". It stopped, and none of the twelve sections had been read.
 The backlog is the part of `open` that is not extraction: judgment, diagram reviews,
 restructuring over a hard limit, and released ledger work. A build works through it like
 any other goal, after extraction. What a bounded build leaves stays open for the next
-one. A backlog of zero is not printed.
+one. [`--no-backlog`](../frontends/cli.md#jazyk-compile) leaves all of it. A backlog of zero is
+not printed.
 
 A build whose verdict write is refused ([concurrency](./graph.md#concurrency)) reports
 `unsaved` with the reason and is not converged, whatever its verdict: the verdict never

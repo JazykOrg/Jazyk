@@ -1,5 +1,13 @@
 use super::*;
 
+// Whether a message asks for the tool list, alone or in a batch.
+pub(crate) fn lists_tools(message: &Value) -> bool {
+    match message {
+        Value::Array(items) => items.iter().any(lists_tools),
+        one => one["method"] == "tools/list" && !one["id"].is_null(),
+    }
+}
+
 impl McpServer {
     // The stdio transport: line-delimited JSON-RPC until stdin ends.
     pub fn run(&self) {
@@ -50,9 +58,15 @@ impl McpServer {
                 writeln!(out, "{}", resp).ok();
                 out.flush().ok();
             }
-            if let Some(note) = message.ok().and_then(|m| self.tools_list_changed(&m)) {
+            let Ok(message) = message else {
+                continue;
+            };
+            if let Some(note) = self.tools_list_changed(&message) {
                 writeln!(out, "{}", note).ok();
                 out.flush().ok();
+            }
+            if lists_tools(&message) {
+                self.open_for_a_build();
             }
         }
     }
@@ -83,13 +97,7 @@ impl McpServer {
     // that moved the list since then answers the notification, and the new names
     // become the baseline. Mirrors docs/frontends/mcp.md#the-work-loop.
     fn tools_list_changed(&self, message: &Value) -> Option<Value> {
-        fn lists(m: &Value) -> bool {
-            match m {
-                Value::Array(items) => items.iter().any(lists),
-                m => m["method"] == "tools/list" && !m["id"].is_null(),
-            }
-        }
-        let listing = lists(message);
+        let listing = lists_tools(message);
         if !listing && self.listed.lock().unwrap().is_none() {
             return None;
         }

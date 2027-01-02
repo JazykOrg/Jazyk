@@ -523,7 +523,10 @@ pub(crate) async fn request_scoped(
                 &llm,
                 &p.out,
                 &trace,
-                body["sessions"].as_u64().map(|n| n as usize),
+                crate::reconcile::Bounds {
+                    sessions: body["sessions"].as_u64().map(|n| n as usize),
+                    ..Default::default()
+                },
             )
             .await;
             ok(json!({

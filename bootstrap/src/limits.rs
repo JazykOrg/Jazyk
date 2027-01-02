@@ -309,6 +309,9 @@ pub const FOLLOW_UPS_PER_PAGE: usize = 20;
 pub const UNREAD_IN_REPLY: usize = 10;
 // The characters of the goals a whole board lists.
 pub const BOARD_CHARS: usize = 100_000;
+// The characters up to which Claude Code shows a long reply whole.
+// Mirrors docs/frontends/mcp.md#long-replies.
+pub const LONG_REPLY_CHARS: usize = 200_000;
 // The documents that a commit in a conversation names beside the ones of its batch.
 // Mirrors docs/frontends/mcp.md#what-a-commit-writes.
 pub const TOOK_IN_NAMES: usize = 10;

@@ -163,12 +163,23 @@ pub fn run_compile(paths: &[String], opts: &Options) -> i32 {
         let _selection =
             (!items.is_empty()).then(|| selection::enter(selection::Handle::new(Some(items))));
         let trace = trace_for(opts).with_transcript(&out, "compile");
-        let report = reconcile::compile_with(&proj, &llm, &out, &trace, opts.sessions);
+        let bounds = reconcile::Bounds {
+            sessions: opts.sessions,
+            no_backlog: opts.no_backlog,
+        };
+        let report = reconcile::compile_with(&proj, &llm, &out, &trace, bounds);
         trace.finish_transcript("done", &serde_json::json!(report));
-        println!("{}: {}", set.name, verdict_line(&report));
-        if !report.converged() {
-            code = 1;
+        if !opts.quiet {
+            print_feedback(&report, &out);
         }
+        println!("{}: {}", set.name, verdict_line(&report));
+        // The worst of the sets: a refused one, an incomplete one, one that only ran out of
+        // sessions.
+        let worst = |code: &i32| [0, 3, 1, 2].iter().position(|known| known == code);
+        code = [code, report.exit_code()]
+            .into_iter()
+            .max_by_key(worst)
+            .unwrap_or(code);
     }
     if selected == 0 && !opts.select.is_empty() {
         eprintln!("jazyk: --select: the change touched no section that waits to be read");
@@ -178,6 +189,21 @@ pub fn run_compile(paths: &[String], opts: &Options) -> i32 {
         println!("No dirty document sets.");
     }
     code
+}
+
+// What the sessions of a build said about jazyk. Mirrors docs/frontends/cli.md#jazyk-compile.
+fn print_feedback(report: &reconcile::BuildReport, out: &Path) {
+    let lines = report.feedback_lines();
+    let entries = match lines.len() {
+        0 => return,
+        1 => "1 entry".to_string(),
+        n => format!("{n} entries"),
+    };
+    let file = crate::feedback::path(out);
+    eprintln!("feedback about jazyk: {entries} in {}", file.display());
+    for line in lines {
+        eprintln!("  {line}");
+    }
 }
 
 pub fn run_check(paths: &[String], opts: &Options) -> i32 {

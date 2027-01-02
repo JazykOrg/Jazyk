@@ -565,6 +565,7 @@ mod tests {
             &crate::mcp::SERVING,
             &[
                 ("initialize", &["policy", "capabilities"]),
+                ("initialize-build", &[]),
                 ("project-unloadable", &["config", "error"]),
                 ("toolsets", &["modes"]),
                 ("initialized", &[]),
@@ -628,6 +629,7 @@ mod tests {
                 ("nothing-pending", &[]),
                 ("next-batch", &["batch"]),
                 ("rest-of-batch", &["batch"]),
+                ("rest-of-open-batch", &["batch"]),
                 ("session-over", &[]),
                 ("open-batch", &["batch"]),
                 ("open-batches", &["batches"]),

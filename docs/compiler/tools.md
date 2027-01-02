@@ -688,7 +688,9 @@ a hosted project's log is kept by its host
 the serving instructions say so, since an agent whose own guard screens outbound data
 once refused the call as an export to an external destination.
 Findings about the documents are [diagnostics](./model/diagnostic.md); findings about
-jazyk are feedback.
+jazyk are feedback. [`jazyk compile`](../frontends/cli.md#jazyk-compile) prints what its own
+sessions reported, and its report lists the entries in `feedback`, so nobody has to open the
+log to notice them.
 
 - `kind`: one of `ambiguous`, `wrong`, `confusing`, `missing`, `other`. An unknown value
   is recorded as `other` rather than rejected.
@@ -1411,7 +1413,8 @@ with the decision as its note, and it retains a ratification proposal as any dec
   decision was left out (`decision-kept-out`).
 - For an entity that is there already, the decision is the origin of the fields that the call gives.
 - `edit_fact` decrees one field of a fact.
-- Over ACP [the person confirms the call](../frontends/acp.md#permissions).
+- Over ACP [the person confirms the call](../frontends/acp.md#permissions) if the agent asks
+  before graph writes.
 
 An agent that was told to record such a decision once wrote a derived requirement first and then
 set its statement again with `edit_fact`, because no tool took the decision with a new fact.

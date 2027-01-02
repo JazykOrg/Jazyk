@@ -101,17 +101,19 @@ impl Store {
     // split the same way; 0 leaves the field absent.
     // Mirrors docs/compiler/graph.md#journal.
     pub fn stamp_tokens(out: &Path, from: u64, to: u64, tokens: u64, cached: u64) {
-        Self::stamp_tokens_of(out, from, to, tokens, cached, None)
+        Self::stamp_tokens_of(out, from, to, tokens, cached, None, None)
     }
 
-    // The same, limited to the session entries of one batch when other sessions
-    // committed in the range (docs/compiler/reconciler.md#scheduling).
+    // The same with the model that the agent named, limited to the session entries of one
+    // batch when other sessions committed in the range
+    // (docs/compiler/reconciler.md#scheduling).
     pub fn stamp_tokens_of(
         out: &Path,
         from: u64,
         to: u64,
         tokens: u64,
         cached: u64,
+        model: Option<&str>,
         batch: Option<&[String]>,
     ) {
         if tokens == 0 || to <= from || newer_version(out).is_some() {
@@ -150,6 +152,7 @@ impl Store {
         for (i, (p, mut entry)) in entries.into_iter().enumerate() {
             entry.tokens = Some(split(tokens, i));
             entry.cached_tokens = (cached > 0).then(|| split(cached, i));
+            entry.model = model.map(String::from);
             report_write(&p, write_yaml(&p, &entry));
         }
     }

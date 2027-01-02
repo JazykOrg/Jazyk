@@ -141,6 +141,7 @@ pub const BUILTIN_AGENTS: &[(&str, &str, &str, &[&str], &[(&str, &str)])] = &[
         &[
             ("CLAUDECODE", ""),
             ("CLAUDE_CODE_THINKING_DISPLAY", "summarized"),
+            ("MCP_TOOL_TIMEOUT", "1800000"),
         ],
     ),
     (
@@ -151,6 +152,17 @@ pub const BUILTIN_AGENTS: &[(&str, &str, &str, &[&str], &[(&str, &str)])] = &[
         &[],
     ),
     ("opencode", "OpenCode", "opencode", &["acp"], &[]),
+];
+
+// How the adapter that runs Claude Code names itself in its `initialize` reply.
+pub const CLAUDE_ADAPTER: &str = "@agentclientprotocol/claude-agent-acp";
+
+// The variables of a Claude Code session that needs no coding agent.
+// Mirrors docs/frontends/acp.md#lean-claude-sessions.
+pub const LEAN_CLAUDE_ENV: [(&str, &str); 3] = [
+    ("CLAUDE_CODE_DISABLE_CLAUDE_MDS", "1"),
+    ("CLAUDE_CODE_DISABLE_AUTO_MEMORY", "1"),
+    ("CLAUDE_CODE_PROMPT_CACHE_TTL", "5m"),
 ];
 
 // Built-in profiles an `[acp.agents.<name>]` table replaces, one line each naming the
@@ -479,6 +491,9 @@ mod tests {
             "CLAUDE_CODE_THINKING_DISPLAY".to_string(),
             "summarized".to_string()
         )));
+        // The longest that a recorded command runs (docs/frontends/acp.md#agents).
+        let wait = (crate::limits::COMMAND_TIMEOUT_SECS * 1_000).to_string();
+        assert!(claude.env.contains(&("MCP_TOOL_TIMEOUT".to_string(), wait)));
         let opencode = resolve_acp(Some("opencode"), &none, &none, |_| None).unwrap();
         assert_eq!(
             (opencode.command.as_str(), opencode.args.clone()),

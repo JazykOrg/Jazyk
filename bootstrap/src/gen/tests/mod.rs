@@ -55,6 +55,7 @@ impl crate::runner::SessionRunner for StubRunner {
             rounds: 1,
             tokens: 0,
             cached: 0,
+            model: None,
             failed: self.failed.clone(),
             resolved: Vec::new(),
             stopped: self.stopped.clone(),

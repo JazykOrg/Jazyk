@@ -204,7 +204,15 @@ batch at a time and any moment can be copied for a
 derives the board and makes no LLM call. A value that is not a whole number is a usage
 error, never an unlimited run.
 [Executor overrides](../compiler/project-settings.md#executors) per goal kind or class
-send some sessions to a different agent.
+send some sessions to a different agent. `--agent NAME` runs every session on that
+[agent profile](./acp.md#executors), e.g. `jazyk compile --agent claude`.
+
+`--no-backlog` runs only the goals that read the documents. The build ends when the graph
+holds their text, and leaves the [backlog](../compiler/compilation.md#convergence) to a later
+build: the search for contradictions, the reviews, and the restructuring. The backlog of a
+large project can need far more sessions than a change, so somebody can decide about it apart.
+The board summary line names the option and counts only the goals that the build works
+(`compile (no backlog): 12 goals ...`).
 
 `--select <path>` runs a [selected build](../compiler/compilation.md#selected-builds):
 only the goals in the selection run. The flag repeats. A path is a document or a
@@ -220,7 +228,17 @@ stay open.
 
 Terminal output, in order:
 
-- The board summary first, once the documents are parsed and the board is derived: the
+- What the build goes on from: its agent, and what the graph holds already. The
+  [generation](../compiler/graph.md#the-generation) counts the commits of this checkout, so it is
+  0 in a fresh worktree of a compiled project, and nothing starts over there. A graph without a
+  requirement or an entity says `graph: empty`. E.g.:
+
+```
+[build] agent: claude
+[build] graph: 412 requirements, 96 entities, 185 of 193 sections read, local generation 0
+```
+
+- The board summary, once the documents are parsed and the board is derived: the
   goal count, the count per kind, and the blocked count. E.g.:
 
 ```
@@ -236,16 +254,26 @@ compile: 27 goals (12 reconcile-section, 9 rejudge-pair, 6 retrace), 3 blocked
 gc burst: abstract-entity ent:order (54 > 50)
 ```
 
+- The [feedback](../compiler/tools.md#feedback-tool) that the sessions of this build gave about
+  jazyk, when they gave any: the file that keeps it, then one line each with the batch, the
+  kind, the subject, and the start of the message. E.g.:
+
+```
+feedback about jazyk: 1 entry in /home/ana/.cache/jazyk/shop-1a2b3c4d/main/feedback.jsonl
+  b413-2 confusing, update_criterion: The refusal names no field that is wrong.
+```
+
 - The verdict last, with its counts. `converged` when the graph reflects the documents
   and no mandatory goal failed; the backlog, blocked, and optional counts ride beside it.
   `incomplete` otherwise, with the counts of open, failed, blocked, and optional goals.
   Judgment and restructuring a bounded run left open are the
   [backlog](../compiler/compilation.md#convergence). A build that
   [stopped early](../compiler/reconciler.md#a-build-that-stops-early) says why in the same
-  line. E.g.:
+  line, and a converged one that it left the backlog. E.g.:
 
 ```
 converged, 12 backlog, 2 blocked, 1 optional advised
+converged, 12 backlog (backlog left: the session limit of 1 (--sessions) ran out)
 incomplete: 15 open (12 backlog), 1 failed, 2 blocked, 5 optional advised
 incomplete: 15 open, 0 failed, 0 blocked, 0 optional advised (stopped early: the session limit of 1 (--sessions) ran out)
 ```
@@ -267,6 +295,9 @@ Live trace:
   for the request (messages, size) and its answer (elapsed, completion tokens), and the
   section each accepted call names.
 - `--quiet`: prints the board summary, the `gc burst:` lines, and the verdict only.
+- Every session of an external agent ends with a line that says
+  [what it used](./acp.md#what-a-session-used), when the agent reports it: the model and the
+  tokens.
 - `--record`: writes a [graph snapshot](../compiler/sessions.md#snapshots) per batch to
   the log directory, for `jazyk replay extract`. Without it no snapshot is written.
 
@@ -281,9 +312,16 @@ persists the transcript; only the terminal rendering is quiet. After the build,
 An immediately repeated `jazyk compile` prints `compile: 0 goals` and the verdict, and
 makes no LLM call ([incremental builds](../compiler/compilation.md#incremental-builds)).
 
-Exit codes: `0` on `converged` (the backlog, blocked, and optional counts do not change
-it), `1` on `incomplete` (a section the graph does not reflect yet, or a failed mandatory
-goal), `2` on a usage error (see [help](#help)).
+Exit codes:
+
+- `0` on `converged`. The backlog, blocked, and optional counts do not change it.
+- `1` on `incomplete`: a section the graph does not reflect yet, or a failed mandatory goal.
+- `2` on a usage error (see [help](#help)).
+- `3` when the build only ran out of its `--sessions` count. Nothing failed and nothing is
+  parked, and the same command goes on from there. So a script that compiles in rounds can tell
+  the end of a round from a build that could not go on.
+
+With several sets, the first of `2`, `1`, and `3` that a set ended with is the code.
 
 CLI compilation and release: CLI compilation and release commands build, check, or watch selected document sets, ask an attached agent to compile, and approve generation.
 
@@ -553,7 +591,7 @@ indented `warning:` line per selection that matches no file. The
 [meters](#meters) of the project follow. A set's line has its name, then:
 
 - its [state](../compiler/document-sets.md#dirty-state-and-execution) (`clean`, `backlog`,
-  `dirty`, or `empty`), the generation, and the last verdict. `backlog` means that every
+  `dirty`, or `empty`), the local generation, and the last verdict. `backlog` means that every
   section is read and only judgment or restructuring is left. Before the first build it
   says `not compiled` instead, and that a compile is optional. The
   [loop](./agent-workflows.md#the-loop) needs none. A fresh clone or worktree of a
@@ -570,7 +608,7 @@ A project without sets says so and names `jazyk sets add`. `--json` prints the
 `jazyk sets list` prints, with the meters under `meters`. E.g.:
 
 ```
-Documents: backlog, generation 32, verdict converged; 11 ready, 31 on request (`jazyk release generate`), 2 for a person
+Documents: backlog, local generation 32, verdict converged; 11 ready, 31 on request (`jazyk release generate`), 2 for a person
 Orders: not compiled (optional: `jazyk compile` starts model sessions); 12 to compile
   warning: No files match docs/orders/**/*.md
 extraction: 96% (185 of 193 sections)
@@ -590,7 +628,8 @@ With `--set` it summarizes that set's `store.yaml` and `local/build.yaml` (see
 (no `jazyk.toml` above the working directory) it says so on stderr and reads the ad hoc
 store at the working directory. The lines, in order:
 
-- the store `version` and the generation counter,
+- the store `version` and the local generation. It counts the commits of this checkout, so a
+  fresh worktree of a compiled project starts at 0 with the whole graph,
 - the last verdict with its counts,
 - one `running:` line per build running on the set, from its
   [run file](../compiler/graph.md#a-builds-progress): its command, the sessions it
@@ -615,7 +654,10 @@ store at the working directory. The lines, in order:
   under hard, over hard. A node over hard is what the `level-shape` check
   ([checks](../compiler/compilation.md#checks)) reports and what a mandatory
   `abstract-entity` goal on the board line is open for,
-- the last build's cost (`costs`: sessions, tokens, the share per goal kind),
+- the last build's cost (`costs`: sessions, tokens, the share per goal kind, and the model that
+  used the most tokens when the agent names it). A session whose agent
+  [reports no tokens](./acp.md#what-a-session-used) is unmeasured. The line counts these apart,
+  and says `tokens unknown` when no session has a figure, never 0,
 - the [unattached remainder](../consumers/gen.md#the-unattached-remainder): generated
   mass no requirement claims, summed over the ledger, with the worst entity's ratio,
 - the [unclaimed report](../consumers/bind.md#the-unclaimed-report): deliverable
@@ -631,7 +673,7 @@ store at the working directory. The lines, in order:
 E.g.:
 
 ```
-store: version 2, generation 413
+store: version 7, local generation 413
 verdict: converged, 2 blocked, 1 optional advised
 board: 0 open (0 compile, 0 gc), 2 blocked, 0 parked, 0 failed, 1 optional
 extraction: 96% (185 of 193 sections)
@@ -641,7 +683,7 @@ follow-ups: 1 error, 4 warnings, 9 info (`jazyk follow-ups --all`)
 entities with no interaction evidence: 3
 diagnostics: 1 error, 4 warnings
 shape: 3 / 11 / 42 nodes per depth; fan-out 2-9: 12, 10-15: 2, over 15: 0
-cost: 41 sessions, 310k tokens (78% reconcile-section)
+cost: 41 sessions (2 unmeasured), 310k tokens (78% reconcile-section), claude-opus-5-5
 unattached: 3 file(s), 120 line(s) (worst cart at 0.32)
 unclaimed: 3 file(s) no binding names (`jazyk decompile` drafts docs for them)
   - src/cart.rs
@@ -726,6 +768,8 @@ report covers every build, where `costs` in `build.yaml` covers the last one.
     side's document,
   - a target with no document (a view, a scope, a derived node, a node since deleted)
     lands under `(no document)`.
+- `by model`: per model that an entry names, the session entries, their tokens, and their
+  cached tokens. It prints only when some entry names a model.
 - `per requirement` and `per criterion`: the measured tokens divided by the
   requirements and the criteria in the graph now.
 
@@ -764,7 +808,8 @@ printed only when there is one.
 `sessions`, `measured`, `reported` (the agent-reported sessions), `unmeasured`,
 `tokens`, `cached` (the cached input tokens
 over the measured sessions, `0` when none reported any), `by_kind` and `by_document`
-(each a list of `{name, goals, tokens, cached, unmeasured}`, heaviest first),
+(each a list of `{name, goals, tokens, cached, unmeasured}`, heaviest first), `by_model`
+(a list of `{name, sessions, tokens, cached}`, heaviest first),
 `requirements`, `criteria`, `per_requirement`, `per_criterion`. A figure no session
 measured is `null` (and `-` in the text), never `0`. Exit `0`.
 

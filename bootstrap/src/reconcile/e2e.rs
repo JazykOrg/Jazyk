@@ -836,6 +836,7 @@ impl SessionRunner for ScriptedRunner {
                 rounds: 1,
                 tokens: 1,
                 cached: 0,
+                model: None,
                 failed: Some(error),
                 resolved: Vec::new(),
                 stopped: None,
@@ -949,6 +950,7 @@ impl SessionRunner for ScriptedRunner {
             rounds: 1,
             tokens: 0,
             cached: 0,
+            model: None,
             failed: None,
             resolved,
             stopped: None,
@@ -1050,7 +1052,14 @@ pub(super) fn build(
 ) -> (super::BuildReport, Vec<TraceEvent>) {
     let (trace, events) = capture();
     let guard = begin_internal_build(project, &project.out, "compile").expect("the build lease");
-    let report = super::compile_under(project, &project.out, &trace, None, runner, guard);
+    let report = super::compile_under(
+        project,
+        &project.out,
+        &trace,
+        Default::default(),
+        runner,
+        guard,
+    );
     let events = events.lock().unwrap().clone();
     (report, events)
 }
@@ -3043,10 +3052,210 @@ fn a_joined_session_keeps_each_of_its_documents_to_itself() {
     let runner = Joining::new(&project, 2);
     let (trace, _) = capture();
     let guard = begin_internal_build(&project, &project.out, "compile").unwrap();
-    super::compile_under(&project, &project.out, &trace, Some(2), &runner, guard);
+    let bounds = super::Bounds {
+        sessions: Some(2),
+        ..Default::default()
+    };
+    super::compile_under(&project, &project.out, &trace, bounds, &runner, guard);
     let (catalog, orders) = ("docs/catalog.md".to_string(), "docs/orders.md".to_string());
     assert_eq!(
         runner.sessions(),
         [vec![catalog.clone(), orders], vec![catalog]]
     );
+}
+
+// A runner whose agent names its model, reports what it used, and says something about jazyk.
+struct Telling(ScriptedRunner);
+
+impl SessionRunner for Telling {
+    fn agent_name(&self) -> String {
+        "telling".into()
+    }
+    fn set_build_token(&self, token: Option<String>) {
+        self.0.set_build_token(token)
+    }
+    fn run_item(&self, batch: &BatchRun, trace: &Trace) -> SessionReport {
+        let entry = crate::feedback::Entry {
+            at: crate::verify::now_iso(),
+            kind: "confusing".into(),
+            subject: "update_criterion".into(),
+            message: "The refusal names\nno field that is wrong.".into(),
+            target: batch.id.clone(),
+            ..Default::default()
+        };
+        crate::feedback::append(&self.0.out, &entry).expect("a feedback log");
+        SessionReport {
+            tokens: 1_200,
+            cached: 900,
+            model: Some("model-1".into()),
+            ..self.0.run_item(batch, trace)
+        }
+    }
+    fn ask(&self, s: &str, u: &str, l: &str, st: &str) -> Result<String, String> {
+        self.0.ask(s, u, l, st)
+    }
+    fn ask_traced(
+        &self,
+        s: &str,
+        u: &str,
+        l: &str,
+        st: &str,
+        t: Option<&Trace>,
+    ) -> Result<String, String> {
+        self.0.ask_traced(s, u, l, st, t)
+    }
+}
+
+fn bounded(
+    project: &Project,
+    runner: &dyn SessionRunner,
+    bounds: super::Bounds,
+) -> (super::BuildReport, Vec<TraceEvent>) {
+    let (trace, events) = capture();
+    let guard = begin_internal_build(project, &project.out, "compile").unwrap();
+    let report = super::compile_under(project, &project.out, &trace, bounds, runner, guard);
+    let events = events.lock().unwrap().clone();
+    (report, events)
+}
+
+// The lines a build says for itself.
+fn said(events: &[TraceEvent]) -> Vec<&str> {
+    let build =
+        |event: &'_ TraceEvent| matches!(event, TraceEvent::Note { label, .. } if label == "build");
+    let notes = events.iter().filter(|event| build(event));
+    notes
+        .filter_map(|event| match event {
+            TraceEvent::Note { text, .. } => Some(text.as_str()),
+            _ => None,
+        })
+        .collect()
+}
+
+// `--no-backlog` reads the documents and leaves what judges them to a later build. The sessions
+// of an agent that reports nothing are counted apart.
+// Mirrors docs/frontends/cli.md#jazyk-compile.
+#[test]
+fn a_build_without_its_backlog_only_reads() {
+    let (dir, project) = two_roots("no-backlog");
+    let runner = ScriptedRunner::new(&project);
+    let bounds = super::Bounds {
+        no_backlog: true,
+        ..Default::default()
+    };
+    let (report, events) = bounded(&project, &runner, bounds);
+    assert_eq!(report.exit_code(), 0, "{report:?}");
+    assert!(report.stopped_early.is_none(), "{report:?}");
+    assert!(report.verdict.contains(" backlog"), "{}", report.verdict);
+    let board = events.iter().find_map(|event| match event {
+        TraceEvent::Board {
+            goals,
+            kinds,
+            no_backlog,
+            ..
+        } => Some((*goals, kinds.clone(), *no_backlog)),
+        _ => None,
+    });
+    let reading = vec![("reconcile-section".to_string(), 2)];
+    assert_eq!(board, Some((2, reading, true)));
+    let resolved = goal_events(&events, "resolved");
+    assert_eq!(resolved.len(), 2, "{resolved:?}");
+    let lines = said(&events);
+    assert!(lines.contains(&"graph: empty"), "{lines:?}");
+    let costs = Store::load(&project.out).status.costs;
+    assert_eq!(costs.unmeasured, costs.sessions);
+    assert!(costs.sessions > 0 && costs.by_model.is_empty());
+
+    // Nothing is left to read, so the same command opens no session.
+    let (again, _) = bounded(&project, &runner, bounds);
+    assert_eq!((again.sessions, again.exit_code()), (0, 0), "{again:?}");
+    let (whole, events) = bounded(&project, &runner, Default::default());
+    assert!(whole.sessions > 0 && whole.converged(), "{whole:?}");
+    assert!(!whole.verdict.contains(" backlog"), "{}", whole.verdict);
+    let lines = said(&events);
+    let graph = lines.iter().find(|line| line.starts_with("graph: "));
+    let graph = graph.unwrap();
+    assert!(graph.contains("2 of 2 sections read"), "{graph}");
+    assert!(graph.contains("local generation "), "{graph}");
+    crate::vfs::remove_dir_all(&dir).ok();
+}
+
+// A round that ends tells so, and the one that read the last section left the backlog.
+// Mirrors docs/compiler/reconciler.md#a-build-that-stops-early.
+#[test]
+fn a_build_that_ran_out_of_sessions_has_its_own_exit_code() {
+    let (dir, project) = two_roots("rounds");
+    let runner = ScriptedRunner::new(&project);
+    let one = super::Bounds {
+        sessions: Some(1),
+        ..Default::default()
+    };
+    let (first, events) = bounded(&project, &runner, one);
+    assert_eq!(first.exit_code(), 3, "{first:?}");
+    let why = "the session limit of 1 (--sessions) ran out";
+    let line = first.verdict_line();
+    assert!(line.ends_with(&format!("(stopped early: {why})")), "{line}");
+    let stop = said(&events).into_iter().find(|l| l.starts_with("stopped"));
+    assert!(stop.unwrap().ends_with(" goals stay open"), "{stop:?}");
+
+    let (second, events) = bounded(&project, &runner, one);
+    assert_eq!(second.exit_code(), 0, "{second:?}");
+    let line = second.verdict_line();
+    assert!(line.ends_with(&format!("(backlog left: {why})")), "{line}");
+    let stop = said(&events).into_iter().find(|l| l.starts_with("stopped"));
+    assert!(stop.unwrap().ends_with(", all of them backlog"), "{stop:?}");
+
+    // A goal that failed or was parked is no plain end of a round.
+    for (failed, parked) in [(1, 0), (0, 1)] {
+        let stuck = super::BuildReport {
+            failed,
+            parked,
+            ..first.clone()
+        };
+        assert_eq!(stuck.exit_code(), 1);
+    }
+    crate::vfs::remove_dir_all(&dir).ok();
+}
+
+// What an agent says about its model, its tokens, and jazyk reaches the journal, the costs, and
+// the report. Mirrors docs/frontends/acp.md#what-a-session-used.
+#[test]
+fn a_build_keeps_what_its_agent_reports() {
+    let (dir, project) = two_roots("telling");
+    let runner = Telling(ScriptedRunner::new(&project));
+    let earlier = crate::feedback::Entry {
+        at: "2026-01-01T00:00:00Z".into(),
+        target: "b0-1".into(),
+        message: "An earlier build.".into(),
+        ..Default::default()
+    };
+    crate::feedback::append(&project.out, &earlier).unwrap();
+    let bounds = super::Bounds {
+        no_backlog: true,
+        ..Default::default()
+    };
+    let (report, _) = bounded(&project, &runner, bounds);
+    let store = Store::load(&project.out);
+    let costs = &store.status.costs;
+    let sessions = costs.sessions;
+    assert_eq!((costs.unmeasured, costs.tokens), (0, 1_200 * sessions));
+    assert_eq!(costs.main_model(), Some("model-1"));
+    assert_eq!(costs.by_model["model-1"].sessions, sessions);
+    let journal = crate::goals::read_journal(&project.out);
+    let entries: Vec<_> = journal.iter().filter(|e| e.kind == "session").collect();
+    assert_eq!(entries.len() as u64, sessions);
+    for entry in entries {
+        assert_eq!(entry.model.as_deref(), Some("model-1"));
+        assert_eq!(
+            (entry.tokens, entry.cached_tokens),
+            (Some(1_200), Some(900))
+        );
+    }
+    let lines = report.feedback_lines();
+    assert_eq!(lines.len() as u64, sessions, "{lines:?}");
+    let message = "confusing, update_criterion: The refusal names no field that is wrong.";
+    assert!(
+        lines.iter().all(|line| line.ends_with(message)),
+        "{lines:?}"
+    );
+    crate::vfs::remove_dir_all(&dir).ok();
 }

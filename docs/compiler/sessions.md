@@ -87,19 +87,21 @@ that it cut the batch from, and reads neither again. The parts, in order:
    full with their edges and stubs). What the block says is loaded is in the prompt:
    a session starts working, never with a round of reads for text the harness already
    chose.
-6. The protocol line, with `{target}` set to the batch id:
-   [`worker-protocol.md`](./goals/prompts/session/worker-protocol.md.mustache) when the prompt travels
-   ahead of the claim (an ACP session prompt, `jazyk preview`), which tells the agent
-   to call `begin_goals` first; [`serving-protocol.md`](./goals/prompts/session/serving-protocol.md.mustache)
-   when `begin_goals` itself returns the prompt over a standalone MCP serving, which
-   says the batch is open and not to call `begin_goals` again for it. The two lines
-   describe one loop from either side of opening it. A session run in process with its
-   batch already open (a [benchmark](../benchmark/benchmark.md#runs) case, a
-   [snippet](../benchmark/benchmark.md#snippets-from-a-real-project), a
-   [replay](../benchmark/replays.md)) gets
-   [`open-batch-protocol.md`](./goals/prompts/session/open-batch-protocol.md.mustache) instead: its tools
-   hold no `begin_goals`, and every probe of a local model once opened by noting that its
-   instructions named a tool it did not have.
+6. The protocol line, with `{target}` set to the batch id. There is one per way that a batch
+   opens:
+   - [`open-batch-protocol.md`](./goals/prompts/session/open-batch-protocol.md.mustache): the batch is
+     open when the model starts. That is so for the graph batches of
+     [a build](../frontends/mcp.md#the-open-batch-of-a-build), and for a session that runs in
+     process (a [benchmark](../benchmark/benchmark.md#runs) case, a
+     [snippet](../benchmark/benchmark.md#snippets-from-a-real-project), a
+     [replay](../benchmark/replays.md)). The session's tools hold no `begin_goals`, so the line
+     does not name it. Every probe of a local model once opened by noting that its
+     instructions named a tool it did not have.
+   - [`worker-protocol.md`](./goals/prompts/session/worker-protocol.md.mustache): the prompt of a ledger
+     batch travels ahead of the claim. The line tells the agent to call `begin_goals` first.
+   - [`serving-protocol.md`](./goals/prompts/session/serving-protocol.md.mustache): `begin_goals` itself
+     returned the prompt over a standalone MCP serving. The line says that the batch is open and
+     not to call `begin_goals` again for it.
 
 E.g., a tier 2 batch after a session revised `req:orders-6` (contract paragraphs
 shortened here; the real ones are the payload files):
@@ -141,7 +143,7 @@ shortened here; the real ones are the payload files):
 - ent:order-service   stub (definition only)   [5 edges loadable: h:ent:order-service]
 Skills: judgment (active, 6.4k); extraction, flow-views, structural-views, abstraction, conformance (load_skill)
 
-PROTOCOL: the `jazyk` tools carry this batch, b413-3. First call `begin_goals` with {"batch": "b413-3"} ...
+PROTOCOL: the `jazyk` tools carry this batch, b413-3, which is already open: ...
 ```
 
 The diagnostics line names how many of its counts are ratification proposals for
@@ -318,6 +320,10 @@ Every session sees, on top of its kinds' slices:
   `report_feedback`, and `report_spend`,
 - the [goal tools](./tools.md#goal-tools): `mark_goal_done`, `mark_goal_failed`,
   `load_skill`, `done`.
+
+A [session of a build](../frontends/mcp.md#the-open-batch-of-a-build) does not see
+`report_spend`, because the build reads from the agent's answer
+[what the session used](../frontends/acp.md#what-a-session-used).
 
 The write slice per kind is on the kind's page and in the catalog: entity, requirement,
 and coverage tools for `reconcile-section`; judgment tools for `rejudge-pair` and
@@ -693,8 +699,9 @@ A rejected completion retains staged work and reports its repair. It does not
 drop coverage marks or commit a partial changeset implicitly.
 
 Every session's token count lands in `build.yaml` under `costs` (`sessions`, `tokens`,
-`by_kind`, `by_class`), so the choice of executor per kind is informed by what each kind
-spends ([storage layout](./graph.md#storage-layout)). A session's tokens are what the
+`by_kind`, `by_class`, `by_model`), so the choice of executor per kind is informed by what each
+kind spends ([storage layout](./graph.md#storage-layout)). A session whose agent reports no
+tokens counts there as `unmeasured`. A session's tokens are what the
 endpoint bills: the input and the output tokens of every model round, refused rounds
 included, read from the usage the response carries (its total, or its prompt plus
 completion tokens). A response without usage is billed by estimate, a quarter token per
@@ -714,7 +721,8 @@ says how much of it was priced at the cache rate. The embedded agent reports bot
 round in its usage update's meta (`jazyk.tokens`, `jazyk.cachedTokens`), the runner sums
 them over the turn, and the journal entry carries them as `tokens` and `cachedTokens`
 ([journal](./graph.md#journal)); `jazyk status --costs` prints the cached share beside
-the spend ([status](../frontends/cli.md#jazyk-status)).
+the spend ([status](../frontends/cli.md#jazyk-status)). An external agent reports them in
+[its answer](../frontends/acp.md#what-a-session-used), with the model that it used.
 
 ## Snapshots
 
@@ -758,7 +766,9 @@ The event kinds:
   [`jazyk compile`](../frontends/cli.md#jazyk-compile) prints first
   (`compile: 21 goals (9 reconcile-section, ...), 3 blocked`).
   In a [selected build](./compilation.md#selected-builds) the counts cover the
-  selected goals and the event carries `selection`.
+  selected goals and the event carries `selection`. In a build
+  [without the backlog](../frontends/cli.md#jazyk-compile) they cover the goals that read
+  the documents, and the event carries `noBacklog: true`.
 - `batchStart`: the scheduler formed a batch. Carries the batch id, the class and tier,
   the goals with their kinds and targets, and the resolved executor, so a reader sees
   what is about to run before any session starts.

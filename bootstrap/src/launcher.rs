@@ -213,7 +213,10 @@ pub(crate) fn command_shape(cmd: &str) -> Option<(Option<usize>, &'static [&'sta
         "setup" => (Some(1), &["--list", "--remove"]),
         "paseo" => (Some(0), &["--paseo-home"]),
         c if c != "gui" && crate::start::choice(c).is_some() => (Some(0), &[]),
-        "compile" => (None, &["--sessions", "--select", "--record"]),
+        "compile" => (
+            None,
+            &["--sessions", "--no-backlog", "--select", "--record"],
+        ),
         "sets" => (
             Some(2),
             &["--docs", "--source", "--roots", "--name", "--json"],
@@ -358,24 +361,29 @@ pub(crate) fn cmd_usage(cmd: &str) -> Option<String> {
              exit: 0 when something was set up, 1 when nothing was written"
             .to_string(),
         "compile" => format!(
-            "usage: jazyk compile [path...] [--set ID] [--sessions N] [--select PART]... [--record]\n\n\
+            "usage: jazyk compile [path...] [--set ID] [--agent NAME] [--sessions N] [--no-backlog]\n\
+             \x20                    [--select PART]... [--record]\n\n\
              Run one build per document set: the set --set names, else every set\n\
              claiming one of the paths (a path no set claims is a usage error), else\n\
              every dirty set. The reconciler derives the goal board from the documents\n\
              and the graph; sessions resolve ready goals batch by batch until the\n\
-             board converges. Prints the board summary first, a `gc burst:` line as\n\
-             each burst starts, goal lines as goals resolve or fail, and the verdict\n\
-             with its counts last.\n\n\
+             board converges. Prints what the graph holds and the board summary first, a\n\
+             `gc burst:` line as each burst starts, goal lines as goals resolve or fail,\n\
+             and the verdict with its counts last.\n\n\
              options:\n  \
+             --agent NAME    the agent profile of every session, e.g. claude, codex, embedded\n  \
              --sessions N    run at most N sessions, then stop with an honest incomplete\n  \
              \x20               (0 derives the board without an LLM call)\n  \
+             --no-backlog    only read the documents; judgment, reviews, and restructuring\n  \
+             \x20               stay open for a later build\n  \
              --select PART   only a part of the documents: PATH, PATH:12-40 (lines),\n  \
              \x20               PATH#SECTION, or `change` for what your change touched\n  \
              --verbose, -v   every session's prompt, the goal cascade, raw payloads\n  \
              --quiet, -q     only the board summary, gc bursts, and the verdict\n  \
              --record        write a graph snapshot per batch to the log directory, for replays\n\
              {}\n\n\
-             exit: 0 on converged, 1 on incomplete, 2 on a usage error",
+             exit: 0 on converged, 1 on incomplete, 2 on a usage error, 3 when the build only\n\
+             ran out of its --sessions count and the same command goes on from there",
             COMMON_LLM
         ),
         "check" => format!(
@@ -1000,6 +1008,7 @@ pub fn run() {
             "--json" => opts.json = true,
             "--once" => opts.once = true,
             "--costs" => opts.costs = true,
+            "--no-backlog" => opts.no_backlog = true,
             "--force" => opts.force = true,
             "--list" => opts.list = true,
             "--audit" => opts.audit = true,

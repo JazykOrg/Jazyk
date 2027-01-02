@@ -61,6 +61,11 @@ impl McpServer {
                 true,
             ));
         }
+        if method == "tools/call" {
+            if let Some(reply) = self.ahead_of_a_build_call(params) {
+                return reply;
+            }
+        }
         let mut reply = match self.scoped() {
             true => self.on_batches(method, params, || self.route(method, params)),
             false => self.route(method, params),
@@ -68,10 +73,13 @@ impl McpServer {
         // A serving scoped to one batch never holds several.
         let several =
             self.bridge.only.is_none() && self.modes.iter().any(|m| m == "compile" || m == "chat");
-        if method == "tools/list" && several {
-            if let Ok(list) = reply.as_mut() {
+        if let (true, Ok(list)) = (method == "tools/list", reply.as_mut()) {
+            if several {
                 Self::add_batch_argument(list);
             }
+            self.keep_to_a_build(list);
+            self.keep_long_replies(list);
+            super::hints::add_hints(list);
         }
         if method != "tools/call" || !params["name"].is_string() {
             return reply;

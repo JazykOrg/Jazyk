@@ -22,6 +22,14 @@ struct Line {
     unmeasured: u64,
 }
 
+// A token count as a person reads it: `438k` from a thousand on.
+pub fn short(tokens: u64) -> String {
+    match tokens {
+        1_000.. => format!("{}k", tokens / 1_000),
+        _ => tokens.to_string(),
+    }
+}
+
 impl Line {
     fn measured(&self) -> u64 {
         self.goals - self.unmeasured
@@ -58,8 +66,16 @@ pub fn report(entries: &[JournalEntry], graph: &Graph) -> Value {
     let mut cached = 0u64;
     let mut by_kind: BTreeMap<String, Line> = BTreeMap::new();
     let mut by_doc: BTreeMap<String, Line> = BTreeMap::new();
+    // Sessions, tokens, and cached tokens per model that an entry names.
+    let mut by_model: BTreeMap<&str, (u64, u64, u64)> = BTreeMap::new();
     for e in entries.iter().filter(|e| e.kind == "session") {
         sessions += 1;
+        if let Some(model) = &e.model {
+            let line = by_model.entry(model).or_default();
+            line.0 += 1;
+            line.1 += e.tokens.unwrap_or(0);
+            line.2 += e.cached_tokens.unwrap_or(0);
+        }
         if let Some(t) = e.tokens {
             measured += 1;
             if e.tokens_source.as_deref() == Some(crate::model::TOKENS_SOURCE_AGENT) {
@@ -119,6 +135,14 @@ pub fn report(entries: &[JournalEntry], graph: &Graph) -> Value {
             })
             .collect::<Vec<_>>()
     };
+    let mut by_model: Vec<_> = by_model.into_iter().collect();
+    by_model.sort_by_key(|(name, (_, tokens, _))| (std::cmp::Reverse(*tokens), *name));
+    let by_model: Vec<Value> = by_model
+        .into_iter()
+        .map(|(name, (sessions, tokens, cached))| {
+            json!({"name": name, "sessions": sessions, "tokens": tokens, "cached": cached})
+        })
+        .collect();
     let gens: Vec<u64> = entries.iter().map(|e| e.generation).collect();
     json!({
         "first": gens.iter().min(),
@@ -131,6 +155,7 @@ pub fn report(entries: &[JournalEntry], graph: &Graph) -> Value {
         "cached": if measured > 0 { json!(cached) } else { Value::Null },
         "by_kind": lines(&by_kind),
         "by_document": lines(&by_doc),
+        "by_model": by_model,
         "requirements": graph.requirements.len(),
         "criteria": graph.criteria.len(),
         "per_requirement": per(graph.requirements.len()),
@@ -330,6 +355,28 @@ pub fn render(r: &Value) -> String {
             num(&l["unmeasured"]),
             w = w
         ));
+    }
+    let models = r["by_model"].as_array().filter(|models| !models.is_empty());
+    if let Some(models) = models {
+        let w = width("by_model");
+        out.push_str(&format!(
+            "by model:{:pad$}{:>9}{:>9}{}\n",
+            "",
+            "sessions",
+            "tokens",
+            cached_head,
+            pad = w + 2 - "by model:".len()
+        ));
+        for l in models {
+            out.push_str(&format!(
+                "  {:w$}{:>9}{:>9}{}\n",
+                l["name"].as_str().unwrap_or(""),
+                num(&l["sessions"]),
+                num(&l["tokens"]),
+                cached_col(l),
+                w = w
+            ));
+        }
     }
     if r["tokens"].is_null() {
         out.push_str(&format!(
@@ -642,6 +689,33 @@ mod tests {
             kline.split_whitespace().collect::<Vec<_>>(),
             ["reconcile-section", "1", "1000", "1000", "0"]
         );
+    }
+
+    // Mirrors docs/frontends/cli.md#jazyk-status.
+    #[test]
+    fn the_models_of_the_sessions_are_listed_when_an_entry_names_one() {
+        let of = |g: u64, model: Option<&str>, tokens: u64| {
+            let mut entry = session(g, &["g:reconcile-section:docs/a.md#/a"], Some(tokens));
+            entry.model = model.map(String::from);
+            entry.cached_tokens = Some(tokens / 2);
+            entry
+        };
+        let small = of(2, Some("small"), 400);
+        let large = [of(3, Some("large"), 1_000), of(4, Some("large"), 2_000)];
+        let mut entries = vec![small, of(5, None, 800)];
+        entries.extend(large);
+        let r = report(&entries, &Graph::default());
+        let models = json!([
+            {"name": "large", "sessions": 2, "tokens": 3_000, "cached": 1_500},
+            {"name": "small", "sessions": 1, "tokens": 400, "cached": 200},
+        ]);
+        assert_eq!(r["by_model"], models);
+        let text = render(&r);
+        let row = text.lines().find(|l| l.trim_start().starts_with("large"));
+        let row: Vec<&str> = row.unwrap().split_whitespace().collect();
+        assert_eq!(row, ["large", "2", "3000", "1500"], "{text}");
+        let without = report(&[of(5, None, 800)], &Graph::default());
+        assert!(!render(&without).contains("by model"));
     }
 
     // A session the agent priced itself (tokensSource: agent) counts in the tokens like

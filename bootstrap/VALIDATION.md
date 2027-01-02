@@ -1144,3 +1144,32 @@ The raw result SHA-256 is
 `42cc9b9bd20f33b328384861305d652425c11b4dfbbde4efd0527e8648169ff9`.
 No provider inference or production action was used. Scratch worktrees and mock
 processes were removed. The existing Colima profile remained stopped.
+
+## Lean sessions and tool hints, 2027-01-01
+
+One session of `jazyk compile` read `docs/system.md` of `example/f1` (three sections) on
+Claude Code (`@agentclientprotocol/claude-agent-acp` 0.99.0, `claude-opus-5-5`): once with
+`29a0af7b0`, and once with [lean sessions](../docs/frontends/acp.md#lean-claude-sessions). Each
+run had a fresh copy of the project. The figures come from the transcripts of Claude Code. The
+last row counts every token at the price of a new input token: 2 for one written to the
+one-hour cache, 1.25 for the five-minute cache, 0.1 for one read from the cache, and 5 for
+output.
+
+| | before | lean |
+| --- | --- | --- |
+| Requests | 8 | 4 |
+| Duration | 44 s | 32 s |
+| Tokens written to the cache | 61,813 (one hour) | 33,311 (five minutes) |
+| Tokens read from the cache | 489,096 | 88,618 |
+| Output tokens | 4,435 | 3,834 |
+| Worth in input tokens | 195,000 | 70,000 |
+
+Both graphs hold the same four entities, with eight and nine requirements. In a build of two
+sessions, the second one read 11,628 of the 26,822 tokens of its first request from the cache,
+because the tools and the system prompt are the same. These are single runs. They show the
+size of the difference, not its exact value.
+
+Codex (`@agentclientprotocol/codex-acp` 2.4.0, `gpt-6.1-sol`) with its automatic reviewer read
+the same document in one session each. Without [tool hints](../docs/frontends/mcp.md#tool-hints)
+the session took 106 seconds. The reviewer judged each of its 25 calls, 37 seconds together.
+With tool hints the session made 24 calls in 60 seconds, and the reviewer judged none.

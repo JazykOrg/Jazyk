@@ -470,15 +470,21 @@ fn a_quote_given_again_with_other_line_breaks_changes_nothing() {
         source: Some(source.clone()),
         provenance: None,
     };
+    let unchanged = |s: &Store| {
+        let entry = journal_entry(s, s.status.generation);
+        entry.mutations[0]["unchanged"].clone()
+    };
     s.status.changes.clear();
     let r = s.apply(vec![requote(&again)], &session());
     assert!(r.skipped.is_empty(), "{:?}", r.skipped);
+    assert_eq!(unchanged(&s), true);
     assert_eq!(s.graph.requirements["req:t-1"].sources[0].quote, ships);
     assert!(!s.status.has_change(CHANGE_ENTITY, "ent:order"));
     assert_eq!(s.graph.entities["ent:order"].mentions.len(), 1);
     assert!(!std::fs::read_to_string(&file).unwrap().contains("Monday"));
     // Another quote is a change.
     s.apply(vec![requote(&other)], &session());
+    assert!(unchanged(&s).is_null());
     assert_eq!(s.graph.requirements["req:t-1"].sources, [other]);
     assert!(s.status.has_change(CHANGE_ENTITY, "ent:order"));
 }

@@ -885,16 +885,7 @@ impl McpServer {
         let contract = crate::session::Contract::of(&store, &goals, protocol);
         let scope = WorkScope::for_batch(&batch.id, &goals);
         let kinds = scope.kinds();
-        let mut reply = if self.bridge.packaged {
-            // The bridge already delivered the contract as the session prompt.
-            json!({
-                "batch": batch.id,
-                "goals": goals.iter().map(|g| g.id.clone()).collect::<Vec<_>>(),
-                "note": include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-lifecycle/changeset-open-stage-findings-with-the-write-a81e7.md")),
-            })
-        } else {
-            told
-        };
+        let mut reply = told;
         let mut session = ToolSession::new(store, scope, self.mutation_limit, self.context_budget);
         session.loaded = loaded;
         session.skills = skills;
@@ -921,6 +912,10 @@ impl McpServer {
                 false => Value::Null,
             }),
         };
+        if self.bridge.packaged {
+            // The bridge already delivered the contract as the session prompt.
+            reply = opening.acknowledged(include_str!(concat!(env!("OUT_DIR"), "/payloads/goals/prompts/inline/mcp-lifecycle/changeset-open-stage-findings-with-the-write-a81e7.md")));
+        }
         if let Some(review) = review {
             let work_lock = match crate::open_work::Lock::acquire(&self.out) {
                 Ok(lock) => lock,
@@ -1351,7 +1346,7 @@ impl McpServer {
                     }
                 } else if self.bridge.only.is_some() {
                     parts.push(match self.rest_of_batch(&board2) {
-                        Some(rest) => SERVING.fill("rest-of-batch", &[("batch", &rest.id)]),
+                        Some(rest) => self.rest_note(&rest.id),
                         None => SERVING.get("session-over").to_string(),
                     });
                 } else if converged && counts.backlog > 0 {
@@ -1448,7 +1443,7 @@ impl McpServer {
                 return said(SERVING.get("session-over").to_string());
             };
             let mut v = board.batch_json(&rest);
-            v["note"] = json!(SERVING.fill("rest-of-batch", &[("batch", &rest.id)]));
+            v["note"] = json!(self.rest_note(&rest.id));
             return v;
         }
         if let Some(note) = self.request_read(board, asked) {
@@ -1468,9 +1463,18 @@ impl McpServer {
         }
     }
 
+    // How the agent goes on with what a checkpoint left of its batch.
+    fn rest_note(&self, batch: &str) -> String {
+        let note = match self.works_for_a_build() {
+            true => "rest-of-open-batch",
+            false => "rest-of-batch",
+        };
+        SERVING.fill(note, &[("batch", batch)])
+    }
+
     // The goals that are registered for the one batch of this session. Two builds can number
     // their batches alike. Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
-    fn registered_goals(&self) -> Option<Vec<String>> {
+    pub(super) fn registered_goals(&self) -> Option<Vec<String>> {
         let only = self.bridge.only.as_ref()?;
         let entries = crate::control::leases(&self.out).into_iter();
         let named = entries.filter(|l| &l.task == only && !l.goals.is_empty());
@@ -1478,31 +1482,19 @@ impl McpServer {
         named.min_by_key(|l| l.worker != worker).map(|l| l.goals)
     }
 
-    // Whether this session only does graph work that a build gave it. The build derives the
-    // board before the session and after it.
+    // The board of the goals that a build gave this session, while one of them is open. The
+    // build derives the whole board before the session and after it.
     // Mirrors docs/frontends/mcp.md#mcp-into-acp-sessions.
-    fn works_for_a_build<'a>(&self, goals: impl IntoIterator<Item = &'a String>) -> bool {
-        let of_graph = |id: &String| {
-            crate::goals::parse_goal_id(id)
-                .is_some_and(|(kind, _)| !crate::board::LEDGER_KINDS.contains(&kind))
-        };
-        self.bridge.packaged
-            && self.bridge.only.is_some()
-            && self.bridge.build_token.is_some()
-            && goals.into_iter().all(of_graph)
-    }
-
-    // The board of the goals that a build gave this session, while one of them is open.
     fn given_board(
         &self,
         store: &Store,
         project: &crate::project::Project,
         control: &crate::control::Control,
     ) -> Option<crate::board::Board> {
-        let given = self.registered_goals()?;
-        if !self.works_for_a_build(&given) {
+        if !self.works_for_a_build() {
             return None;
         }
+        let given = self.registered_goals()?;
         let kinds = given
             .iter()
             .filter_map(|id| crate::goals::parse_goal_id(id));
@@ -1543,7 +1535,7 @@ impl McpServer {
 
     // Whether a commit ends the session of a build, which records the goals that it opened.
     fn ends_for_a_build(&self, o: &OpenBatch) -> bool {
-        self.works_for_a_build(o.goals.iter().map(|g| &g.id)) && !self.leaves_a_rest(o)
+        self.works_for_a_build() && !self.leaves_a_rest(o)
     }
 
     // What the last commit left of the one batch that this session works on.
@@ -1879,7 +1871,7 @@ impl McpServer {
             reply["ratificationNote"] = json!(SERVING.fill("derived-wait", &[("count", &count)]));
         }
         // A build records what its sessions opened, and they know a part of the board alone.
-        let for_a_build = self.works_for_a_build(o.goals.iter().map(|g| &g.id));
+        let for_a_build = self.works_for_a_build();
         let new: Vec<&Goal> = (board.open_goals().into_iter())
             .filter(|g| !for_a_build && !o.known_open.contains(&g.id))
             .collect();

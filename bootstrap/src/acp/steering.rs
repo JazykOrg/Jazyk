@@ -49,10 +49,7 @@ pub fn supported(handshake: &Value) -> bool {
                 handshake["agentInfo"]["version"].as_str()
             ),
             (Some("@agentclientprotocol/codex-acp"), Some("2.4.0"))
-                | (
-                    Some("@agentclientprotocol/claude-agent-acp"),
-                    Some("0.99.0")
-                )
+                | (Some(super::config::CLAUDE_ADAPTER), Some("0.99.0"))
         )
 }
 #[cfg(test)]

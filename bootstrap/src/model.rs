@@ -1337,6 +1337,9 @@ pub struct JournalEntry {
         skip_serializing_if = "Option::is_none"
     )]
     pub tokens_source: Option<String>,
+    // The model that did the work, when its agent names one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
 }
 
 // The value of a journal entry's `tokensSource` when the agent reported its own bill.
@@ -1362,34 +1365,39 @@ pub struct CostLine {
     pub tokens: u64,
 }
 
-// Cost accounting for the last build, by goal kind and class.
+// Cost accounting for the last build, by goal kind, class, and model.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Costs {
     #[serde(default, skip_serializing_if = "is_zero")]
     pub sessions: u64,
+    // The sessions whose agent reported no tokens: what they spent is unknown.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub unmeasured: u64,
     #[serde(default, skip_serializing_if = "is_zero")]
     pub tokens: u64,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub by_kind: BTreeMap<String, CostLine>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub by_class: BTreeMap<String, CostLine>,
+    // The sessions whose agent named its model.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub by_model: BTreeMap<String, CostLine>,
 }
 
 impl Costs {
     pub fn is_empty(&self) -> bool {
-        self.sessions == 0
-            && self.tokens == 0
-            && self.by_kind.is_empty()
-            && self.by_class.is_empty()
+        *self == Costs::default()
     }
 
     // Add another build's spend, line by line.
     pub fn add(&mut self, other: &Costs) {
         self.sessions += other.sessions;
+        self.unmeasured += other.unmeasured;
         self.tokens += other.tokens;
         for (map, theirs) in [
             (&mut self.by_kind, &other.by_kind),
             (&mut self.by_class, &other.by_class),
+            (&mut self.by_model, &other.by_model),
         ] {
             for (key, line) in theirs {
                 let mine = map.entry(key.clone()).or_default();
@@ -1418,6 +1426,19 @@ impl Costs {
             line.sessions += 1;
             line.tokens += tokens;
         }
+    }
+
+    // Name the model of a charged session.
+    pub fn charge_model(&mut self, model: &str, tokens: u64) {
+        let line = self.by_model.entry(model.to_string()).or_default();
+        line.sessions += 1;
+        line.tokens += tokens;
+    }
+
+    // The model that used the most tokens.
+    pub fn main_model(&self) -> Option<&str> {
+        let most = self.by_model.iter().max_by_key(|(_, line)| line.tokens);
+        most.map(|(model, _)| model.as_str())
     }
 }
 
